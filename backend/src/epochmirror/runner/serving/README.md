@@ -22,6 +22,8 @@ Executes predictions and chat on a model loaded in the runner. This is how users
 - Generation options: temperature, length limit, system prompt.
 - Stepped mode: a prediction or chat reply is an ordinary run under the [kernel](../kernel/README.md), so it can be paused at any token or layer and inspected.
 - Batch prediction over a dataset.
+- Play: an agent from the gym acting in its environment for a user to watch, continuously or a step at a time, greedily or sampled, with the user able to take over and choose actions.
+- Answering the cases of a prompt evaluation on a hosted model, with tokens and time per case, and running any one case in stepped mode. Generating with a diffusion model, one denoising step at a time when stepped.
 
 ## Not responsible for
 
@@ -39,6 +41,8 @@ graph, frameworks, kernel, probes
 | INF-1, INF-2 | 1 |
 | INF-3, INF-4, INF-6 | Model 2 |
 | INF-8 | Model 4 |
+| GYM-39 | Gym 2 |
+| PRM-3, PRM-8 (a prompt run on a hosted model; a case in stepped mode) | Refine 2 |
 
 ## Open design points
 

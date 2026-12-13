@@ -1,0 +1,668 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EpochMirror — Evaluation: linreg-housing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4FDBC8',
+        'on-primary': '#003731',
+        'primary-container': '#005048',
+        'on-primary-container': '#71F8E4',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#3C0091',
+        'secondary-container': '#5516BE',
+        'on-secondary-container': '#E9DDFF',
+        'tertiary': '#FFB95F',
+        'on-tertiary': '#472A00',
+        'tertiary-container': '#653E00',
+        'on-tertiary-container': '#FFDDB8',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'teal': '#4FDBC8',
+        'on-teal': '#003731',
+        'teal-container': '#005048',
+        'on-teal-container': '#71F8E4',
+        'amber': '#FFB95F',
+        'on-amber': '#472A00',
+        'amber-container': '#653E00',
+        'on-amber-container': '#FFDDB8',
+        'violet': '#D0BCFF',
+        'on-violet': '#3C0091',
+        'violet-container': '#5516BE',
+        'on-violet-container': '#E9DDFF',
+        'background': '#0D141E',
+        'on-background': '#DCE3F2',
+        'surface': '#0D141E',
+        'surface-dim': '#070E19',
+        'surface-bright': '#333A45',
+        'surface-container-lowest': '#070E19',
+        'surface-container-low': '#151C27',
+        'surface-container': '#19202B',
+        'surface-container-high': '#232A35',
+        'surface-container-highest': '#2E3541',
+        'on-surface': '#DCE3F2',
+        'surface-variant': '#2A313C',
+        'on-surface-variant': '#A5ABBA',
+        'outline': '#859490',
+        'outline-variant': '#2E3541',
+        'inverse-surface': '#DCE3F2',
+        'inverse-on-surface': '#151C27',
+        'inverse-primary': '#006B5F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-toggle': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] w-full flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Bar (Full Width, matching app shell) -->
+    <header class="h-12 w-full bg-surface-container-low border-b border-outline-variant px-md flex items-center justify-between gap-sm shrink-0">
+      <div class="flex items-center gap-sm shrink-0">
+        <div class="flex items-center gap-xs pr-sm border-r border-outline-variant">
+          <span class="material-symbols-outlined text-[18px] text-teal" aria-hidden="true">deployed_code</span>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">EpochMirror</span>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Evaluation · Regression</span>
+      </div>
+
+      <!-- Far Right: Alerts Bell + Assistant Question Box -->
+      <div class="flex items-center gap-xs shrink-0">
+        <button type="button" aria-label="Alerts (3)" class="relative inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]">notifications</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[16px] h-[16px] px-xs rounded-full bg-error-container text-on-error-container">
+            <span class="font-mono text-mono-xs tabular-nums" data-design-text-token="mono-xs">3</span>
+          </span>
+        </button>
+
+        <button type="button" class="w-[240px] xl:w-[280px] h-7 px-sm rounded bg-surface-container-lowest border border-outline-variant hover:border-outline flex items-center justify-between gap-xs transition-colors duration-state-change">
+          <span class="flex items-center gap-xs text-on-surface-variant min-w-0">
+            <span class="material-symbols-outlined text-[15px] text-teal shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="font-body text-body-sm truncate" data-design-text-token="body-sm">Ask about your models…</span>
+          </span>
+          <kbd class="font-mono text-mono-xs text-on-surface-variant px-xs py-0.5 rounded-sm bg-surface-container border border-outline-variant shrink-0" data-design-text-token="mono-xs">Ctrl K</kbd>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workbench Body -->
+    <div class="flex-1 flex min-h-0">
+
+      <!-- Far Left: 56px Navigation Rail (Evaluation selected) -->
+      <nav aria-label="Primary navigation" class="w-[56px] shrink-0 bg-surface-container-low border-r border-outline-variant py-sm flex flex-col items-center gap-xs">
+        <a href="#home" title="Home" aria-label="Home" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">home</span>
+        </a>
+        <a href="#dashboard" title="Dashboard" aria-label="Dashboard" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        </a>
+        <a href="#runs" title="Runs" aria-label="Runs" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">play_circle</span>
+        </a>
+        <a href="#workspace" title="Workspace" aria-label="Workspace" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">account_tree</span>
+        </a>
+        <a href="#playground" title="Playground" aria-label="Playground" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">chat</span>
+        </a>
+        <a href="#gym" title="Gym" aria-label="Gym" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+        </a>
+        <a href="#evaluation" title="Evaluation" aria-label="Evaluation" aria-current="page" class="w-10 h-10 rounded flex items-center justify-center bg-teal-container text-on-teal-container border border-teal">
+          <span class="material-symbols-outlined text-[20px]">fact_check</span>
+        </a>
+        <a href="#data" title="Data" aria-label="Data" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">database</span>
+        </a>
+        <a href="#registry" title="Registry" aria-label="Registry" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+        </a>
+        <a href="#compute" title="Compute" aria-label="Compute" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">memory</span>
+        </a>
+        <a href="#pipelines" title="Pipelines" aria-label="Pipelines" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">alt_route</span>
+        </a>
+        <a href="#billing" title="Billing" aria-label="Billing" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+        </a>
+        <div class="flex-1"></div>
+        <a href="#settings" title="Settings" aria-label="Settings" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+        </a>
+        <button type="button" title="Dana Okafor (Account / Sign out)" aria-label="User account menu" class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant hover:border-teal flex items-center justify-center text-on-surface transition-colors duration-state-change">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">DO</span>
+        </button>
+      </nav>
+
+      <!-- Page Content -->
+      <main class="flex-1 bg-surface p-lg flex flex-col gap-md min-w-0">
+
+        <!-- Header -->
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-md">
+            <h1 class="font-mono text-headline-lg text-on-surface" data-design-text-token="headline-lg">linreg-housing · version 2</h1>
+
+            <button type="button" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">At:</span>
+              <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">final</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <button type="button" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Split:</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">test · 3,096 rows</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center h-7 px-md rounded bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Evaluate now</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" title="See error as a parameter changes" aria-label="Tune — See error as a parameter changes" class="inline-flex items-center justify-center h-7 px-md rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Tune</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-7 px-md rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Compare with...</span>
+            </button>
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" title="Sync to external repository" aria-label="Sync to external repository" class="inline-flex items-center justify-center gap-xs h-7 px-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[15px] text-teal" aria-hidden="true">sync</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Sync</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row of Four Stat Tiles -->
+        <section aria-label="Evaluation summary metrics" class="grid grid-cols-4 gap-md items-stretch">
+          <article class="rounded bg-surface-container border border-outline-variant p-md flex flex-col justify-between gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">RMSE</span>
+            <div class="flex items-baseline gap-xs">
+              <span class="font-mono text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">48,200</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">± 1,900</span>
+            </div>
+          </article>
+
+          <article class="rounded bg-surface-container border border-outline-variant p-md flex flex-col justify-between gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">MAE</span>
+            <div class="flex items-baseline gap-xs">
+              <span class="font-mono text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">33,100</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">± 1,100</span>
+            </div>
+          </article>
+
+          <article class="rounded bg-surface-container border border-outline-variant p-md flex flex-col justify-between gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">R²</span>
+            <div class="flex items-baseline gap-xs">
+              <span class="font-mono text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">0.71</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">± 0.02</span>
+            </div>
+          </article>
+
+          <article class="rounded bg-surface-container border border-outline-variant p-md flex flex-col justify-between gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Median error</span>
+            <span class="font-mono text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">9.8%</span>
+          </article>
+        </section>
+
+        <!-- Main Grid (2x2) + Right Column (300px) -->
+        <div class="flex gap-md items-start">
+
+          <!-- Main 2x2 Charts Grid -->
+          <div class="flex-1 grid grid-cols-2 gap-md min-w-0">
+
+            <!-- Chart 1: Predicted against actual -->
+            <section class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Predicted against actual</h2>
+                <button type="button" class="inline-flex items-center gap-xs h-6 px-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">table_chart</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">table</span>
+                </button>
+              </div>
+
+              <div class="w-full h-[210px] bg-surface-container-lowest border border-outline-variant rounded p-xs">
+                <svg viewBox="0 0 380 190" class="w-full h-full" aria-label="Predicted against actual scatter plot">
+                  <!-- Axes -->
+                  <line x1="40" y1="165" x2="365" y2="165" stroke="#2E3541" stroke-width="1"></line>
+                  <line x1="40" y1="12" x2="40" y2="165" stroke="#2E3541" stroke-width="1"></line>
+                  <!-- Dashed diagonal labelled perfect -->
+                  <line x1="40" y1="165" x2="355" y2="15" stroke="#859490" stroke-width="1.2" stroke-dasharray="4 3"></line>
+                  <text x="315" y="24" fill="#A5ABBA" font-family="Commissioner, sans-serif" font-size="9">perfect</text>
+
+                  <!-- Scatter points (tighter at low values, fanning out at high values) -->
+                  <g fill="#4FDBC8" fill-opacity="0.65">
+                    <circle cx="62" cy="154" r="2.2"></circle><circle cx="70" cy="148" r="2.2"></circle><circle cx="78" cy="151" r="2.2"></circle>
+                    <circle cx="88" cy="139" r="2.2"></circle><circle cx="96" cy="144" r="2.2"></circle><circle cx="104" cy="132" r="2.2"></circle>
+                    <circle cx="115" cy="128" r="2.2"></circle><circle cx="122" cy="135" r="2.2"></circle><circle cx="132" cy="118" r="2.2"></circle>
+                    <circle cx="140" cy="126" r="2.2"></circle><circle cx="150" cy="112" r="2.2"></circle><circle cx="158" cy="119" r="2.2"></circle>
+                    <circle cx="166" cy="105" r="2.2"></circle><circle cx="176" cy="114" r="2.2"></circle><circle cx="184" cy="96" r="2.2"></circle>
+                    <circle cx="192" cy="104" r="2.2"></circle><circle cx="202" cy="88" r="2.2"></circle><circle cx="212" cy="98" r="2.2"></circle>
+                    <circle cx="220" cy="82" r="2.2"></circle><circle cx="228" cy="92" r="2.2"></circle><circle cx="238" cy="70" r="2.2"></circle>
+                    <circle cx="246" cy="84" r="2.2"></circle><circle cx="256" cy="60" r="2.2"></circle><circle cx="264" cy="76" r="2.2"></circle>
+                    <circle cx="272" cy="54" r="2.2"></circle><circle cx="282" cy="68" r="2.2"></circle><circle cx="290" cy="42" r="2.2"></circle>
+                    <circle cx="298" cy="62" r="2.2"></circle><circle cx="308" cy="36" r="2.2"></circle><circle cx="316" cy="52" r="2.2"></circle>
+                    <circle cx="324" cy="28" r="2.2"></circle><circle cx="332" cy="48" r="2.2"></circle><circle cx="340" cy="34" r="2.2"></circle>
+                  </g>
+
+                  <!-- Selection box around highest prices -->
+                  <rect x="280" y="18" width="76" height="54" fill="#005048" fill-opacity="0.2" stroke="#4FDBC8" stroke-width="1.2" stroke-dasharray="3 2"></rect>
+                  <!-- Picked point (412k predicted, 455k actual) -->
+                  <circle cx="310" cy="34" r="4" fill="#FFB95F" stroke="#070E19" stroke-width="1.5"></circle>
+
+                  <text x="38" y="179" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">100k</text>
+                  <text x="190" y="179" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">300k</text>
+                  <text x="336" y="179" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">500k</text>
+                  <text x="34" y="165" text-anchor="end" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">100k</text>
+                  <text x="34" y="22" text-anchor="end" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">500k</text>
+                </svg>
+              </div>
+            </section>
+
+            <!-- Chart 2: Residuals against predicted -->
+            <section class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-sm">
+                  <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Residuals against predicted</h2>
+                  <span class="font-body text-body-sm text-amber" data-design-text-token="body-sm">errors grow with price</span>
+                </div>
+                <button type="button" class="inline-flex items-center gap-xs h-6 px-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">table_chart</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">table</span>
+                </button>
+              </div>
+
+              <div class="w-full h-[210px] bg-surface-container-lowest border border-outline-variant rounded p-xs">
+                <svg viewBox="0 0 380 190" class="w-full h-full" aria-label="Residuals against predicted scatter plot">
+                  <!-- Zero line -->
+                  <line x1="40" y1="90" x2="365" y2="90" stroke="#859490" stroke-width="1" stroke-dasharray="3 3"></line>
+                  <line x1="40" y1="12" x2="40" y2="165" stroke="#2E3541" stroke-width="1"></line>
+                  <line x1="40" y1="165" x2="365" y2="165" stroke="#2E3541" stroke-width="1"></line>
+
+                  <!-- Fanning out points -->
+                  <g fill="#D0BCFF" fill-opacity="0.65">
+                    <circle cx="60" cy="88" r="2.2"></circle><circle cx="72" cy="94" r="2.2"></circle><circle cx="84" cy="84" r="2.2"></circle>
+                    <circle cx="96" cy="96" r="2.2"></circle><circle cx="108" cy="82" r="2.2"></circle><circle cx="120" cy="100" r="2.2"></circle>
+                    <circle cx="132" cy="78" r="2.2"></circle><circle cx="144" cy="104" r="2.2"></circle><circle cx="156" cy="74" r="2.2"></circle>
+                    <circle cx="168" cy="108" r="2.2"></circle><circle cx="180" cy="68" r="2.2"></circle><circle cx="192" cy="114" r="2.2"></circle>
+                    <circle cx="204" cy="62" r="2.2"></circle><circle cx="216" cy="118" r="2.2"></circle><circle cx="228" cy="56" r="2.2"></circle>
+                    <circle cx="240" cy="124" r="2.2"></circle><circle cx="252" cy="48" r="2.2"></circle><circle cx="264" cy="130" r="2.2"></circle>
+                    <circle cx="276" cy="42" r="2.2"></circle><circle cx="288" cy="138" r="2.2"></circle><circle cx="300" cy="34" r="2.2"></circle>
+                    <circle cx="312" cy="144" r="2.2"></circle><circle cx="324" cy="26" r="2.2"></circle><circle cx="336" cy="150" r="2.2"></circle>
+                    <circle cx="348" cy="30" r="2.2"></circle><circle cx="294" cy="68" r="2.2"></circle><circle cx="318" cy="112" r="2.2"></circle>
+                  </g>
+
+                  <text x="34" y="93" text-anchor="end" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">0</text>
+                  <text x="34" y="22" text-anchor="end" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">+120k</text>
+                  <text x="34" y="162" text-anchor="end" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">-120k</text>
+                  <text x="40" y="179" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">100k</text>
+                  <text x="336" y="179" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">500k</text>
+                </svg>
+              </div>
+            </section>
+
+            <!-- Chart 3: Distribution of residuals -->
+            <section class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Distribution of residuals</h2>
+                <button type="button" class="inline-flex items-center gap-xs h-6 px-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">table_chart</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">table</span>
+                </button>
+              </div>
+
+              <div class="w-full h-[180px] bg-surface-container-lowest border border-outline-variant rounded p-xs">
+                <svg viewBox="0 0 380 160" class="w-full h-full" aria-label="Distribution of residuals histogram">
+                  <line x1="20" y1="135" x2="365" y2="135" stroke="#2E3541" stroke-width="1"></line>
+                  <line x1="158" y1="10" x2="158" y2="135" stroke="#859490" stroke-width="1" stroke-dasharray="3 3"></line>
+
+                  <!-- Histogram bars centred near zero with long right tail -->
+                  <rect x="44" y="128" width="16" height="7" fill="#006B5F"></rect>
+                  <rect x="64" y="118" width="16" height="17" fill="#008678"></rect>
+                  <rect x="84" y="96" width="16" height="39" fill="#00A392"></rect>
+                  <rect x="104" y="64" width="16" height="71" fill="#25BFAD"></rect>
+                  <rect x="124" y="34" width="16" height="101" fill="#4FDBC8"></rect>
+                  <rect x="144" y="18" width="16" height="117" fill="#4FDBC8"></rect>
+                  <rect x="164" y="26" width="16" height="109" fill="#4FDBC8"></rect>
+                  <rect x="184" y="54" width="16" height="81" fill="#25BFAD"></rect>
+                  <rect x="204" y="82" width="16" height="53" fill="#00A392"></rect>
+                  <rect x="224" y="102" width="16" height="33" fill="#008678"></rect>
+                  <rect x="244" y="115" width="16" height="20" fill="#006B5F"></rect>
+                  <rect x="264" y="122" width="16" height="13" fill="#006B5F"></rect>
+                  <rect x="284" y="127" width="16" height="8" fill="#005048"></rect>
+                  <rect x="304" y="130" width="16" height="5" fill="#005048"></rect>
+                  <rect x="324" y="132" width="16" height="3" fill="#005048"></rect>
+
+                  <text x="44" y="150" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">-100k</text>
+                  <text x="155" y="150" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">0</text>
+                  <text x="320" y="150" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">+180k</text>
+                </svg>
+              </div>
+            </section>
+
+            <!-- Chart 4: Error by segment -->
+            <section class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Error by segment</h2>
+                <div class="flex items-center gap-xs">
+                  <button type="button" class="inline-flex items-center gap-xs h-6 px-xs rounded bg-surface-container-high text-on-surface border border-outline-variant">
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Segment by: region</span>
+                    <span class="material-symbols-outlined text-[14px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center gap-xs h-6 px-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">table_chart</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">table</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex-1 flex flex-col justify-center gap-sm py-xs">
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">coastal</span>
+                    <span class="font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">MAE 46,800</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-sm bg-surface-container-lowest overflow-hidden">
+                    <div class="h-full bg-primary-container" style="width: 88%"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">over 40 years old</span>
+                    <span class="font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">MAE 38,400</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-sm bg-surface-container-lowest overflow-hidden">
+                    <div class="h-full bg-primary-container" style="width: 72%"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">inland</span>
+                    <span class="font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">MAE 28,900</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-sm bg-surface-container-lowest overflow-hidden">
+                    <div class="h-full bg-primary-container" style="width: 54%"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">new build</span>
+                    <span class="font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">MAE 21,200</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-sm bg-surface-container-lowest overflow-hidden">
+                    <div class="h-full bg-primary-container" style="width: 40%"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- Right Column (300px): Bias-Variance Balance, Coefficients & One Prediction -->
+          <aside class="w-[300px] shrink-0 flex flex-col gap-md">
+
+            <!-- Bias–Variance Balance -->
+            <section aria-label="Bias–variance balance" class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-xs">
+              <div class="flex items-center justify-between gap-xs">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Bias–variance balance</h2>
+                <span class="inline-flex items-center gap-xs text-amber">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">High bias</span>
+                </span>
+              </div>
+              <div class="w-full h-2.5 rounded-sm bg-surface-container-lowest border border-outline-variant relative overflow-hidden">
+                <div class="absolute top-0 bottom-0 bg-teal-container" style="left: 38%; width: 24%"></div>
+                <div class="absolute top-0 bottom-0 w-1.5 bg-amber" style="left: 20%"></div>
+              </div>
+              <div class="flex items-center justify-between text-on-surface-variant">
+                <span class="font-label text-label-sm text-amber" data-design-text-token="label-sm">High bias</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Balanced</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">High variance</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Linear fit · low variance, underfits non-linear patterns.</p>
+            </section>
+
+            <!-- Coefficients -->
+            <section class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Coefficients</h2>
+                <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">standardised</span>
+              </div>
+
+              <div class="flex flex-col gap-sm">
+                <!-- Positive: median_income -->
+                <div class="flex flex-col gap-0.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">median_income</span>
+                    <span class="font-mono text-mono-xs text-teal tabular-nums" data-design-text-token="mono-xs">+82,400</span>
+                  </div>
+                  <div class="w-full h-2 bg-surface-container-lowest relative rounded-sm overflow-hidden">
+                    <div class="absolute left-1/2 top-0 bottom-0 w-px bg-outline"></div>
+                    <div class="absolute left-1/2 top-0 bottom-0 bg-teal" style="width: 44%"></div>
+                  </div>
+                </div>
+
+                <!-- Positive: rooms -->
+                <div class="flex flex-col gap-0.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">rooms</span>
+                    <span class="font-mono text-mono-xs text-teal tabular-nums" data-design-text-token="mono-xs">+31,200</span>
+                  </div>
+                  <div class="w-full h-2 bg-surface-container-lowest relative rounded-sm overflow-hidden">
+                    <div class="absolute left-1/2 top-0 bottom-0 w-px bg-outline"></div>
+                    <div class="absolute left-1/2 top-0 bottom-0 bg-teal" style="width: 24%"></div>
+                  </div>
+                </div>
+
+                <!-- Positive: age -->
+                <div class="flex flex-col gap-0.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">age</span>
+                    <span class="font-mono text-mono-xs text-teal tabular-nums" data-design-text-token="mono-xs">+14,600</span>
+                  </div>
+                  <div class="w-full h-2 bg-surface-container-lowest relative rounded-sm overflow-hidden">
+                    <div class="absolute left-1/2 top-0 bottom-0 w-px bg-outline"></div>
+                    <div class="absolute left-1/2 top-0 bottom-0 bg-teal" style="width: 12%"></div>
+                  </div>
+                </div>
+
+                <!-- Negative: latitude -->
+                <div class="flex flex-col gap-0.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">latitude</span>
+                    <span class="font-mono text-mono-xs text-violet tabular-nums" data-design-text-token="mono-xs">−42,100</span>
+                  </div>
+                  <div class="w-full h-2 bg-surface-container-lowest relative rounded-sm overflow-hidden">
+                    <div class="absolute left-1/2 top-0 bottom-0 w-px bg-outline"></div>
+                    <div class="absolute right-1/2 top-0 bottom-0 bg-violet" style="width: 30%"></div>
+                  </div>
+                </div>
+
+                <!-- Negative: population -->
+                <div class="flex flex-col gap-0.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">population</span>
+                    <span class="font-mono text-mono-xs text-violet tabular-nums" data-design-text-token="mono-xs">−18,900</span>
+                  </div>
+                  <div class="w-full h-2 bg-surface-container-lowest relative rounded-sm overflow-hidden">
+                    <div class="absolute left-1/2 top-0 bottom-0 w-px bg-outline"></div>
+                    <div class="absolute right-1/2 top-0 bottom-0 bg-violet" style="width: 16%"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- One Prediction -->
+            <section class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">One prediction</h2>
+                <span class="font-mono text-mono-xs text-amber" data-design-text-token="mono-xs">row #2,418</span>
+              </div>
+
+              <div class="rounded bg-surface-container-low border border-outline-variant p-sm flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Predicted</span>
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">412,000</span>
+                </div>
+                <div class="flex flex-col items-end">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Actual</span>
+                  <span class="font-mono text-mono-md text-teal tabular-nums" data-design-text-token="mono-md">455,000</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">median_income (7.8)</span>
+                  <span class="font-mono text-mono-xs text-teal tabular-nums" data-design-text-token="mono-xs">+164,000</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">rooms (6.4)</span>
+                  <span class="font-mono text-mono-xs text-teal tabular-nums" data-design-text-token="mono-xs">+48,000</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">age (32)</span>
+                  <span class="font-mono text-mono-xs text-teal tabular-nums" data-design-text-token="mono-xs">+12,000</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">latitude (34.1)</span>
+                  <span class="font-mono text-mono-xs text-violet tabular-nums" data-design-text-token="mono-xs">−24,000</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">population (1,120)</span>
+                  <span class="font-mono text-mono-xs text-violet tabular-nums" data-design-text-token="mono-xs">−8,000</span>
+                </div>
+              </div>
+            </section>
+
+          </aside>
+        </div>
+
+        <!-- Bottom Strip: Leaderboard -->
+        <section class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Leaderboard for this task and dataset version</h2>
+            <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">housing · v2</span>
+          </div>
+
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant text-on-surface-variant">
+                <th class="py-xs pr-sm font-label text-label-sm" data-design-text-token="label-sm">Model</th>
+                <th class="py-xs px-sm font-label text-label-sm text-right" data-design-text-token="label-sm">RMSE</th>
+                <th class="py-xs px-sm font-label text-label-sm text-right" data-design-text-token="label-sm">MAE</th>
+                <th class="py-xs pl-sm font-label text-label-sm text-right" data-design-text-token="label-sm">R²</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="bg-surface-container-high">
+                <td class="py-xs pr-sm font-mono text-mono-sm text-teal" data-design-text-token="mono-sm">linreg-housing v2 (current)</td>
+                <td class="py-xs px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">48,200</td>
+                <td class="py-xs px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">33,100</td>
+                <td class="py-xs pl-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">0.71</td>
+              </tr>
+              <tr>
+                <td class="py-xs pr-sm font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">gbm-housing v1</td>
+                <td class="py-xs px-sm font-mono text-mono-sm text-success text-right tabular-nums" data-design-text-token="mono-sm">36,400 ★</td>
+                <td class="py-xs px-sm font-mono text-mono-sm text-success text-right tabular-nums" data-design-text-token="mono-sm">24,800 ★</td>
+                <td class="py-xs pl-sm font-mono text-mono-sm text-success text-right tabular-nums" data-design-text-token="mono-sm">0.83 ★</td>
+              </tr>
+              <tr>
+                <td class="py-xs pr-sm font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">mlp-housing v1</td>
+                <td class="py-xs px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">39,100</td>
+                <td class="py-xs px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">27,200</td>
+                <td class="py-xs pl-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">0.80</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+
+
+</body></html>

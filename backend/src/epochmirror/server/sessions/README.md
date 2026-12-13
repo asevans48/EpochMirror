@@ -2,6 +2,8 @@
 
 ## Purpose
 
+A session here is a user's live connection to a run. Sign-in sessions are a different thing and belong to [auth](../auth/README.md).
+
 Connects users to live runs. It knows which runner holds which run, and relays commands one way and events the other.
 
 ## Responsibilities

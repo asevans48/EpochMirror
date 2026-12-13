@@ -182,4 +182,5 @@ Added to [02 — Requirements](../scope/02-requirements.md).
 - [Health rules and limits](health-rules.md): the rules that turn drift into a status.
 - [Dashboard design](dashboard.md): the model health dashboard this view sits beside.
 - [Traditional machine learning models](traditional-ml.md): dataset profiles and drift between dataset versions.
+- [Imbalance, augmentation and calibration](imbalance-augmentation-and-calibration.md): a calibration step is fitted on one mix of cases and drifts with it; rule M-4 watches it.
 - [Seeing inside an LLM, layer by layer](llm-layer-view.md): the per-layer views that internal drift builds on.

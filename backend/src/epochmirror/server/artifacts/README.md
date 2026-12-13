@@ -10,7 +10,7 @@ Manages the artifact store: where snapshots, exported models, evaluation outputs
 - Giving runners a short-lived, narrow permission to write and read their own artifacts directly, so large data does not pass through the server.
 - Retention rules: how long automatic snapshots, trial branches and logs are kept.
 - Reclaiming storage no longer referenced by any snapshot.
-- Reporting storage use per run and per project.
+- Reporting storage use per run and per project, and to [billing](../billing/README.md) at intervals so that storage can be costed. Giving billing the storage prices of the provider in use, and labelling what is stored so billed lines can be matched.
 
 ## Not responsible for
 

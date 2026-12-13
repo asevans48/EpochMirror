@@ -161,7 +161,7 @@ So: with a small LLM and a handful of actions, the layer can be tapped directly.
 
 - **It assumes reward is close to linear in the features.** When that is false, the estimates and the uncertainty are both wrong. This is what the choice of tap and the slow loop are for.
 - **Exploration means sometimes taking an action that looks worse.** Users must opt in knowingly, and shadow mode exists for when that is not acceptable.
-- **It learns from one-step rewards.** A bandit does not work out which of several earlier choices earned a later reward. It is not reinforcement learning over a whole conversation.
+- **It learns from one-step rewards.** A bandit does not work out which of several earlier choices earned a later reward. It is not reinforcement learning over a whole conversation. Learning over many steps, in an environment, is in [the gym](gym.md).
 - **Beliefs go stale when features change.** After any retraining beneath the tap, a rebuild is required, and the product should refuse to keep using the old beliefs.
 - **Missing rewards bias the result** if they are missing more often for some actions than others.
 - **Reward lost to exploration can only be estimated.**

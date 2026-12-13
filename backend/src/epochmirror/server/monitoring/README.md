@@ -24,10 +24,19 @@ Keeps a health status for everything, raises alerts when one worsens, and prepar
 - Drift over time for each model version: keeping input, output and performance drift by period, matching outcomes to predictions, and the reading of likely concept change.
 - Rule history: which rule set a status, the value, the limit in force, and when.
 - Per-rule counts of how often each rule tripped and how often it was acknowledged without action, so that poor limits can be found.
+- The home screen's lists, across the projects a user belongs to:
+  - Errors: every run that ended with an error, failed build or image build, failed pipeline stage or gate, lost run, job that could not be placed, and repository that could not be read. Grouped so that the same error from the same place is one entry with a first seen, a last seen and a count. Kept until marked as dealt with or quiet for 7 days.
+  - Building now: everything in progress or queued, with progress, who or what started it, where it runs, time elapsed and left, and spend so far from [billing](../billing/README.md).
+  - Finished in the last 24 hours, with results.
 - Summaries for the project dashboard: runs by status, items needing attention, latest builds, models by stage, compute in use, cost where recorded.
 - Pipeline statistics: success rate, duration trend, most frequent failing gate.
 - Scheduling drift checks and re-evaluations, as jobs given to the orchestrator.
+- Rules for agents in the gym (group G): not learning, return collapsed, impossible values, exploration ended early, updates too large, a time limit treated as an ending, invalid observations or rewards, actions clipped, an environment that does not replay, seeds that disagree. The signals come from the runner's [rl](../../runner/rl/README.md).
+- Rules for splits (D-12 to D-14): a group in two sets, time order broken, a test set used to choose. Set when a split is made or used.
+- Spend rules: budget use, forecast over budget, unusual spend, one costly item, paying for nothing, prices out of date. The figures come from [billing](../billing/README.md); the rules, statuses and alerts are applied here.
 - Alerts: one per change of status, sent to the owner of the thing, each linking to where it can be acted on. Acknowledging and muting.
+- Three later rules: clipping on most steps (R-12), a difference between groups beyond the project's limit (M-12), and safety checks lower than the parent's (M-13). The limits behind M-12 are set in [governance](../governance/README.md).
+- Two rules that arrive with Refine 5: waiting for data (R-13), from the timing the runner reports at each boundary; and a feature that leaks the target (D-15), from the runner's check on a dataset. Both are ordinary rules under DSH-11.
 
 ## Not responsible for
 
@@ -44,9 +53,11 @@ registry, sessions, orchestrator, pipelines, tuner
 
 | Id | Phase |
 |---|---|
-| DSH-1, DSH-3, DSH-11 to DSH-19 | 2 |
+| DSH-1, DSH-3, DSH-11 to DSH-19, HOM-4 to HOM-8 | 2 |
 | DSH-6 | Platform 1 |
 | DSH-4, DSH-5, DSH-7, DSH-21, DRF-1, DRF-3, DRF-4 | Platform 2 |
+| GYM-41 | Gym 2 |
+| GOV-9 (limits on group differences as health rules) | Refine 4 |
 | DSH-20 | Reach |
 
 ## Open design points

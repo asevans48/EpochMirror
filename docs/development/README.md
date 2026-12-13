@@ -31,6 +31,10 @@ The repository holds scope documents and a skeleton. The skeleton is a set of di
 4. In the runner, only `frameworks` imports a machine learning framework. Core modules depend on foundation modules, never the reverse.
 5. In the frontend, only `api` talks to the backend, and features do not import each other.
 6. The assistant reads and acts only through the published API, as the user who is asking. It gets no operations of its own, and the browser never calls a language model directly.
+7. Credentials are handled only by the server's `auth` component and the frontend's `account` feature. No other code reads a password, a code, a session secret or a stored secret.
+8. Environment packages and a team's environment code are imported only by the runner's `environments` component. Like all user code, they never load in the server.
+9. Document collections are read, embedded and searched only in the runner's `retrieval` component. The server keeps prompt versions, cases and grades, and calls a model over the network for a prompt run; it never loads an embedding model or reads a team's documents.
+10. A figure on a model card or in a report is a reference to a recorded value. No component writes a number into either by hand, and nothing in the product states that a model is safe or fair.
 
 ## From requirement to change
 

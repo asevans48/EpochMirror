@@ -1,0 +1,535 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EpochMirror — Settings: Billing, Fixed Costs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4FDBC8',
+        'on-primary': '#003731',
+        'primary-container': '#005048',
+        'on-primary-container': '#71F8E4',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#3C0091',
+        'secondary-container': '#5516BE',
+        'on-secondary-container': '#E9DDFF',
+        'tertiary': '#FFB95F',
+        'on-tertiary': '#472A00',
+        'tertiary-container': '#653E00',
+        'on-tertiary-container': '#FFDDB8',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'teal': '#4FDBC8',
+        'on-teal': '#003731',
+        'teal-container': '#005048',
+        'on-teal-container': '#71F8E4',
+        'amber': '#FFB95F',
+        'on-amber': '#472A00',
+        'amber-container': '#653E00',
+        'on-amber-container': '#FFDDB8',
+        'violet': '#D0BCFF',
+        'on-violet': '#3C0091',
+        'violet-container': '#5516BE',
+        'on-violet-container': '#E9DDFF',
+        'background': '#0D141E',
+        'on-background': '#DCE3F2',
+        'surface': '#0D141E',
+        'surface-dim': '#070E19',
+        'surface-bright': '#333A45',
+        'surface-container-lowest': '#070E19',
+        'surface-container-low': '#151C27',
+        'surface-container': '#19202B',
+        'surface-container-high': '#232A35',
+        'surface-container-highest': '#2E3541',
+        'on-surface': '#DCE3F2',
+        'surface-variant': '#2A313C',
+        'on-surface-variant': '#A5ABBA',
+        'outline': '#859490',
+        'outline-variant': '#2E3541',
+        'inverse-surface': '#DCE3F2',
+        'inverse-on-surface': '#151C27',
+        'inverse-primary': '#006B5F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-toggle': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] w-full flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Bar (Full Width, matching app shell) -->
+    <header class="h-12 w-full bg-surface-container-low border-b border-outline-variant px-md flex items-center justify-between gap-sm shrink-0">
+      <div class="flex items-center gap-sm shrink-0">
+        <div class="flex items-center gap-xs pr-sm border-r border-outline-variant">
+          <span class="material-symbols-outlined text-[18px] text-teal" aria-hidden="true">deployed_code</span>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">EpochMirror</span>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Settings · Billing</span>
+      </div>
+
+      <!-- Far Right: Alerts Bell + Assistant Question Box -->
+      <div class="flex items-center gap-xs shrink-0">
+        <button type="button" aria-label="Alerts (3)" class="relative inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]">notifications</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[16px] h-[16px] px-xs rounded-full bg-error-container text-on-error-container">
+            <span class="font-mono text-mono-xs tabular-nums" data-design-text-token="mono-xs">3</span>
+          </span>
+        </button>
+
+        <button type="button" class="w-[240px] xl:w-[280px] h-7 px-sm rounded bg-surface-container-lowest border border-outline-variant hover:border-outline flex items-center justify-between gap-xs transition-colors duration-state-change">
+          <span class="flex items-center gap-xs text-on-surface-variant min-w-0">
+            <span class="material-symbols-outlined text-[15px] text-teal shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="font-body text-body-sm truncate" data-design-text-token="body-sm">Ask about your models…</span>
+          </span>
+          <kbd class="font-mono text-mono-xs text-on-surface-variant px-xs py-0.5 rounded-sm bg-surface-container border border-outline-variant shrink-0" data-design-text-token="mono-xs">Ctrl K</kbd>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workbench Body -->
+    <div class="flex-1 flex min-h-0">
+
+      <!-- Far Left: 56px Navigation Rail (Settings selected) -->
+      <nav aria-label="Primary navigation" class="w-[56px] shrink-0 bg-surface-container-low border-r border-outline-variant py-sm flex flex-col items-center gap-xs">
+        <a href="#home" title="Home" aria-label="Home" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">home</span>
+        </a>
+        <a href="#dashboard" title="Dashboard" aria-label="Dashboard" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        </a>
+        <a href="#runs" title="Runs" aria-label="Runs" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">play_circle</span>
+        </a>
+        <a href="#workspace" title="Workspace" aria-label="Workspace" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">account_tree</span>
+        </a>
+        <a href="#playground" title="Playground" aria-label="Playground" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">chat</span>
+        </a>
+        <a href="#gym" title="Gym" aria-label="Gym" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+        </a>
+        <a href="#evaluation" title="Evaluation" aria-label="Evaluation" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">fact_check</span>
+        </a>
+        <a href="#data" title="Data" aria-label="Data" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">database</span>
+        </a>
+        <a href="#registry" title="Registry" aria-label="Registry" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+        </a>
+        <a href="#compute" title="Compute" aria-label="Compute" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">memory</span>
+        </a>
+        <a href="#pipelines" title="Pipelines" aria-label="Pipelines" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">alt_route</span>
+        </a>
+        <a href="#billing" title="Billing" aria-label="Billing" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+        </a>
+        <div class="flex-1"></div>
+        <a href="#settings" title="Settings" aria-label="Settings" aria-current="page" class="w-10 h-10 rounded flex items-center justify-center bg-teal-container text-on-teal-container border border-teal">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+        </a>
+        <button type="button" title="Dana Okafor (Account / Sign out)" aria-label="User account menu" class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant hover:border-teal flex items-center justify-center text-on-surface transition-colors duration-state-change">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">DO</span>
+        </button>
+      </nav>
+
+      <!-- Settings Sub-Navigation (200px) -->
+      <aside aria-label="Settings navigation" class="w-[200px] shrink-0 bg-surface-container-low border-r border-outline-variant p-md flex flex-col gap-xs">
+        <h2 class="font-headline text-label-md text-on-surface-variant uppercase tracking-wider px-sm pb-xs" data-design-text-token="label-md">Settings</h2>
+        <a href="#members" class="px-sm py-xs rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change" data-design-text-token="label-lg">Members</a>
+        <a href="#sign-in-sessions" class="px-sm py-xs rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change" data-design-text-token="label-lg">Sign-in and sessions</a>
+        <a href="#repositories" class="px-sm py-xs rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change" data-design-text-token="label-lg">Repositories</a>
+        <a href="#api-tokens" class="px-sm py-xs rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change" data-design-text-token="label-lg">API tokens</a>
+        <a href="#secrets" class="px-sm py-xs rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change" data-design-text-token="label-lg">Secrets</a>
+        <a href="#retention" class="px-sm py-xs rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change" data-design-text-token="label-lg">Retention</a>
+        <a href="#billing-settings" aria-current="page" class="px-sm py-xs rounded bg-surface-container-high border border-teal font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Billing</a>
+        <a href="#assistant-settings" class="px-sm py-xs rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change" data-design-text-token="label-lg">Assistant</a>
+        <a href="#audit-log" class="px-sm py-xs rounded font-label text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change" data-design-text-token="label-lg">Audit log</a>
+      </aside>
+
+      <!-- Main Settings Content -->
+      <main class="flex-1 bg-surface p-lg flex flex-col gap-md min-w-0">
+
+        <!-- Header & Tabs -->
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-md">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Billing</h1>
+            <a href="#billing-dashboard" class="font-label text-label-md text-teal hover:underline" data-design-text-token="label-md">Open billing dashboard</a>
+          </div>
+
+          <!-- Billing Settings Tabs -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Billing settings tabs" class="flex items-center gap-lg border-b border-outline-variant">
+              <button role="tab" aria-selected="false" class="pb-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Accounts and prices</span>
+              </button>
+              <button role="tab" aria-selected="true" class="pb-sm border-b-2 border-teal text-on-surface">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Fixed costs</span>
+              </button>
+              <button role="tab" aria-selected="false" class="pb-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Billed amounts</span>
+              </button>
+              <button role="tab" aria-selected="false" class="pb-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Budgets</span>
+              </button>
+              <button role="tab" aria-selected="false" class="pb-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Who can see</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Shared hardware and flat fees. You enter the amount and decide how it is counted. EpochMirror does the arithmetic you choose.
+          </p>
+        </div>
+
+        <!-- Split View: Left 55% Fixed Costs Table | Right 45% Selected Fixed Cost Detail -->
+        <div class="grid grid-cols-12 gap-lg items-start">
+
+          <!-- Left 55% (~7 cols): Fixed costs table -->
+          <section class="col-span-7 rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Fixed costs</h2>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-7 px-md rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Add fixed cost</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant text-on-surface-variant">
+                    <th class="py-xs pr-sm font-label text-label-sm" data-design-text-token="label-sm">Name</th>
+                    <th class="py-xs px-sm font-label text-label-sm" data-design-text-token="label-sm">Service</th>
+                    <th class="py-xs px-sm font-label text-label-sm text-right" data-design-text-token="label-sm">Amount</th>
+                    <th class="py-xs px-sm font-label text-label-sm" data-design-text-token="label-sm">Period</th>
+                    <th class="py-xs px-sm font-label text-label-sm" data-design-text-token="label-sm">From</th>
+                    <th class="py-xs pl-sm font-label text-label-sm" data-design-text-token="label-sm">How it is spread</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <!-- Row 1: Rack lease (selected) -->
+                  <tr class="bg-surface-container-high border-l-2 border-teal cursor-pointer">
+                    <td class="py-sm pr-sm pl-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Rack lease</td>
+                    <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Local and rack</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$2,400.00</td>
+                    <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per month</td>
+                    <td class="py-sm px-sm font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">1 Jan 2026</td>
+                    <td class="py-sm pl-sm">
+                      <span class="px-xs py-0.5 rounded bg-teal-container text-on-teal-container font-label text-label-sm" data-design-text-token="label-sm">By use</span>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2: Rack power and cooling -->
+                  <tr class="hover:bg-surface-container-low cursor-pointer">
+                    <td class="py-sm pr-sm pl-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Rack power and cooling</td>
+                    <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Local and rack</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$380.00</td>
+                    <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per month</td>
+                    <td class="py-sm px-sm font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">1 Jan 2026</td>
+                    <td class="py-sm pl-sm">
+                      <span class="px-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label text-label-sm border border-outline-variant" data-design-text-token="label-sm">By use</span>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3: Monitoring licence -->
+                  <tr class="hover:bg-surface-container-low cursor-pointer">
+                    <td class="py-sm pr-sm pl-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Monitoring licence</td>
+                    <td class="py-sm px-sm">
+                      <div class="flex flex-wrap items-center gap-xs">
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Licences</span>
+                        <span class="px-xs py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">your own service</span>
+                      </div>
+                    </td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$588.00</td>
+                    <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">per year</td>
+                    <td class="py-sm px-sm font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">1 Mar 2026</td>
+                    <td class="py-sm pl-sm">
+                      <span class="px-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label text-label-sm border border-outline-variant" data-design-text-token="label-sm">Not spread</span>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4: Storage array -->
+                  <tr class="hover:bg-surface-container-low cursor-pointer">
+                    <td class="py-sm pr-sm pl-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">Storage array</td>
+                    <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Local and rack</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$9,000.00</td>
+                    <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">once, over 36 months</td>
+                    <td class="py-sm px-sm font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">1 Jun 2025</td>
+                    <td class="py-sm pl-sm">
+                      <span class="px-xs py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label text-label-sm border border-outline-variant" data-design-text-token="label-sm">By shares</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="pt-sm border-t border-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Fixed costs this month:</span>
+              <span class="font-mono text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$3,079.00</span>
+            </div>
+          </section>
+
+          <!-- Right 45% (~5 cols): Selected Fixed Cost Detail (Rack lease) -->
+          <section class="col-span-5 rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-sm">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Rack lease</h2>
+              <span class="font-mono text-mono-xs text-teal" data-design-text-token="mono-xs">Local and rack</span>
+            </div>
+
+            <!-- Fields Grid -->
+            <div class="grid grid-cols-2 gap-sm">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Name</span>
+                <input type="text" value="Rack lease" class="h-8 px-sm rounded bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface focus:border-teal focus:ring-0">
+              </label>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Amount</span>
+                <input type="text" value="$2,400.00" class="h-8 px-sm rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-md text-on-surface tabular-nums focus:border-teal focus:ring-0">
+              </label>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Period</span>
+                <select class="h-8 px-sm rounded bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface focus:border-teal focus:ring-0">
+                  <option selected>per month</option>
+                  <option>per year</option>
+                  <option>once, over 36 months</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Service</span>
+                <select class="h-8 px-sm rounded bg-surface-container-lowest border border-outline-variant font-body text-body-md text-on-surface focus:border-teal focus:ring-0">
+                  <option selected>Local and rack</option>
+                  <option>Licences</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">From</span>
+                <input type="text" value="1 Jan 2026" class="h-8 px-sm rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface tabular-nums focus:border-teal focus:ring-0">
+              </label>
+
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Until</span>
+                <input type="text" value="none" class="h-8 px-sm rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface-variant focus:border-teal focus:ring-0">
+              </label>
+            </div>
+
+            <!-- How is it spread? -->
+            <fieldset class="flex flex-col gap-sm pt-xs border-t border-outline-variant">
+              <legend class="font-label text-label-md text-on-surface pb-xs" data-design-text-token="label-md">How is it spread?</legend>
+
+              <label class="flex items-start gap-sm cursor-pointer">
+                <input type="radio" name="spread-mode" class="mt-0.5 bg-surface-container-lowest border-outline text-teal focus:ring-0">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Not spread</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">shown as its own line, Fixed costs.</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-sm cursor-pointer">
+                <input type="radio" name="spread-mode" checked class="mt-0.5 bg-surface-container-lowest border-outline text-teal focus:ring-0">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-teal" data-design-text-token="label-md">By use</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">divided among jobs by the GPU hours each used on the rack.</span>
+                </div>
+              </label>
+
+              <!-- Sub-choice under By use: Unused capacity -->
+              <div class="ml-xl pl-sm border-l border-outline-variant flex flex-col gap-xs py-xs">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Unused capacity:</span>
+                <label class="flex items-center gap-sm cursor-pointer">
+                  <input type="radio" name="unused-cap" class="bg-surface-container-lowest border-outline text-teal focus:ring-0">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Share it among the jobs</span>
+                </label>
+                <label class="flex items-center gap-sm cursor-pointer">
+                  <input type="radio" name="unused-cap" checked class="bg-surface-container-lowest border-outline text-teal focus:ring-0">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Show it as its own line</span>
+                </label>
+              </div>
+
+              <label class="flex items-start gap-sm cursor-pointer">
+                <input type="radio" name="spread-mode" class="mt-0.5 bg-surface-container-lowest border-outline text-teal focus:ring-0">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">By shares I set</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">divided among projects by percentages I enter.</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-sm cursor-pointer">
+                <input type="radio" name="spread-mode" class="mt-0.5 bg-surface-container-lowest border-outline text-teal focus:ring-0">
+                <div class="flex flex-col">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">As a rate I set</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">I enter a price per GPU hour.</span>
+                </div>
+              </label>
+            </fieldset>
+
+            <!-- Card: What that gives for November -->
+            <div class="rounded bg-surface-container-low border border-outline-variant p-sm flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">What that gives for November</h3>
+                <button type="button" class="inline-flex items-center gap-xs h-6 px-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">table_chart</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">table</span>
+                </button>
+              </div>
+
+              <table class="w-full text-left border-collapse">
+                <tbody class="divide-y divide-outline-variant">
+                  <tr>
+                    <td class="py-xs font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Used</td>
+                    <td class="py-xs font-mono text-mono-xs text-on-surface-variant text-right tabular-nums" data-design-text-token="mono-xs">3,140 GPU hours</td>
+                    <td class="py-xs font-mono text-mono-xs text-on-surface-variant text-right tabular-nums" data-design-text-token="mono-xs">54.5%</td>
+                    <td class="py-xs font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$1,308.33</td>
+                  </tr>
+                  <tr>
+                    <td class="py-xs font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Unused</td>
+                    <td class="py-xs font-mono text-mono-xs text-on-surface-variant text-right tabular-nums" data-design-text-token="mono-xs">2,620 GPU hours</td>
+                    <td class="py-xs font-mono text-mono-xs text-on-surface-variant text-right tabular-nums" data-design-text-token="mono-xs">45.5%</td>
+                    <td class="py-xs font-mono text-mono-sm text-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">$1,091.67</td>
+                  </tr>
+                  <tr class="border-t border-outline-variant">
+                    <td class="py-xs font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Total</td>
+                    <td class="py-xs font-mono text-mono-xs text-on-surface text-right tabular-nums" data-design-text-token="mono-xs">5,760 GPU hours</td>
+                    <td class="py-xs"></td>
+                    <td class="py-xs font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$2,400.00</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Horizontal bar divided in two shades of one colour -->
+              <div class="flex flex-col gap-xs">
+                <div class="w-full h-3 rounded-sm overflow-hidden flex border border-outline-variant" role="img" aria-label="54.5% used, 45.5% unused">
+                  <div class="h-full bg-primary-container" style="width: 54.5%"></div>
+                  <div class="h-full bg-surface-container-highest" style="width: 45.5%"></div>
+                </div>
+                <div class="flex items-center justify-between text-on-surface-variant">
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="w-2 h-2 rounded-sm bg-primary-container"></span>used (54.5%)
+                  </span>
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="w-2 h-2 rounded-sm bg-surface-container-highest"></span>unused (45.5%)
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-0.5 pt-xs border-t border-outline-variant">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">That is $0.42 per GPU hour used.</span>
+                <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">8 GPUs × 24 hours × 30 days = 5,760 GPU hours</span>
+              </div>
+            </div>
+
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Changing how a cost is spread changes the breakdown, not the total. Usage is always recorded and can be exported.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-sm pt-xs border-t border-outline-variant">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center h-7 px-md rounded bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Save</span>
+              </button>
+
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-7 px-md rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Export usage for my own calculation</span>
+              </button>
+
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center h-7 px-md rounded bg-error-container text-on-error-container border border-error hover:opacity-90 transition-colors duration-state-change ml-auto">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Delete</span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+
+
+</body></html>

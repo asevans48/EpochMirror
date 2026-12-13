@@ -1,0 +1,706 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EpochMirror — Main Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4FDBC8',
+        'on-primary': '#003731',
+        'primary-container': '#005048',
+        'on-primary-container': '#71F8E4',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#3C0091',
+        'secondary-container': '#5516BE',
+        'on-secondary-container': '#E9DDFF',
+        'tertiary': '#FFB95F',
+        'on-tertiary': '#472A00',
+        'tertiary-container': '#653E00',
+        'on-tertiary-container': '#FFDDB8',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'teal': '#4FDBC8',
+        'on-teal': '#003731',
+        'teal-container': '#005048',
+        'on-teal-container': '#71F8E4',
+        'amber': '#FFB95F',
+        'on-amber': '#472A00',
+        'amber-container': '#653E00',
+        'on-amber-container': '#FFDDB8',
+        'violet': '#D0BCFF',
+        'on-violet': '#3C0091',
+        'violet-container': '#5516BE',
+        'on-violet-container': '#E9DDFF',
+        'background': '#0D141E',
+        'on-background': '#DCE3F2',
+        'surface': '#0D141E',
+        'surface-dim': '#070E19',
+        'surface-bright': '#333A45',
+        'surface-container-lowest': '#070E19',
+        'surface-container-low': '#151C27',
+        'surface-container': '#19202B',
+        'surface-container-high': '#232A35',
+        'surface-container-highest': '#2E3541',
+        'on-surface': '#DCE3F2',
+        'surface-variant': '#2A313C',
+        'on-surface-variant': '#A5ABBA',
+        'outline': '#859490',
+        'outline-variant': '#2E3541',
+        'inverse-surface': '#DCE3F2',
+        'inverse-on-surface': '#151C27',
+        'inverse-primary': '#006B5F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-toggle': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] w-full flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Bar (Full Width) -->
+    <header class="h-12 w-full bg-surface-container-low border-b border-outline-variant px-md flex items-center justify-between gap-sm shrink-0">
+      <!-- Left: Wordmark + Run Selector + Status + Compute -->
+      <div class="flex items-center gap-sm shrink-0">
+        <div class="flex items-center gap-xs pr-sm border-r border-outline-variant">
+          <span class="material-symbols-outlined text-[18px] text-teal" aria-hidden="true">deployed_code</span>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">EpochMirror</span>
+        </div>
+
+        <button type="button" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+          <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">mlp-churn · training</span>
+          <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+        </button>
+
+        <!-- COMPONENT: badge-warning -->
+        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-amber-container text-on-amber-container border border-amber">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber"></span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Paused</span>
+        </span>
+
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant">
+          <span class="font-mono text-mono-xs" data-design-text-token="mono-xs">local · cpu</span>
+        </span>
+      </div>
+
+      <!-- Centre: Transport Controls + Step By -->
+      <div class="flex items-center gap-sm shrink-0">
+        <div class="flex items-center gap-xs" role="group" aria-label="Execution transport controls">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Resume" aria-label="Resume" class="inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]">play_arrow</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Pause" aria-label="Pause" class="inline-flex items-center justify-center w-7 h-7 rounded bg-amber-container text-on-amber-container border border-amber transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]">pause</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Step" aria-label="Step" class="inline-flex items-center justify-center w-7 h-7 rounded bg-teal-container text-on-teal-container border border-teal hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]">step_into</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Stop" aria-label="Stop" class="inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]">stop</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-xs pl-xs border-l border-outline-variant">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Step by</span>
+          <div class="inline-flex items-center h-7 rounded bg-surface-container-lowest border border-outline-variant p-0.5" role="group" aria-label="Step granularity">
+            <button type="button" class="px-xs h-6 rounded-sm bg-teal-container text-on-teal-container font-label text-label-sm" data-design-text-token="label-sm">Layer</button>
+            <button type="button" class="px-xs h-6 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Phase</button>
+            <button type="button" class="px-xs h-6 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Iteration</button>
+            <button type="button" class="px-xs h-6 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Epoch</button>
+            <button type="button" class="px-xs h-6 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Interval</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right of Centre: Position Readout -->
+      <div class="hidden xl:flex items-center h-7 px-sm rounded bg-surface-container-lowest border border-outline-variant min-w-0">
+        <span class="font-mono text-mono-xs text-teal tabular-nums whitespace-nowrap" data-design-text-token="mono-xs">Epoch 3 · Step 1,842 · Forward · Layer 4 of 6</span>
+      </div>
+
+      <!-- Right: Snapshot, Rewind, Alerts Bell, Assistant Question Box -->
+      <div class="flex items-center gap-xs shrink-0">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center h-7 px-sm rounded bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Snapshot</span>
+        </button>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-7 px-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Rewind</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" title="Sync to external repository" aria-label="Sync to external repository" class="inline-flex items-center justify-center gap-xs h-7 px-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[15px] text-teal" aria-hidden="true">sync</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Sync</span>
+        </button>
+
+        <div class="flex items-center gap-xs pl-xs border-l border-outline-variant">
+          <button type="button" aria-label="Alerts (3)" class="relative inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[16px] h-[16px] px-xs rounded-full bg-error-container text-on-error-container">
+              <span class="font-mono text-mono-xs tabular-nums" data-design-text-token="mono-xs">3</span>
+            </span>
+          </button>
+
+          <button type="button" class="w-[210px] 2xl:w-[280px] h-7 px-sm rounded bg-surface-container-lowest border border-outline-variant hover:border-outline flex items-center justify-between gap-xs transition-colors duration-state-change">
+            <span class="flex items-center gap-xs text-on-surface-variant min-w-0">
+              <span class="material-symbols-outlined text-[15px] text-teal shrink-0" aria-hidden="true">auto_awesome</span>
+              <span class="font-body text-body-sm truncate" data-design-text-token="body-sm">Ask about your models…</span>
+            </span>
+            <kbd class="font-mono text-mono-xs text-on-surface-variant px-xs py-0.5 rounded-sm bg-surface-container border border-outline-variant shrink-0" data-design-text-token="mono-xs">Ctrl K</kbd>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workbench Area -->
+    <div class="flex-1 flex min-h-0">
+
+      <!-- Far Left: 56px Navigation Rail -->
+      <nav aria-label="Primary navigation" class="w-[56px] shrink-0 bg-surface-container-low border-r border-outline-variant py-sm flex flex-col items-center gap-xs">
+        <a href="#home" title="Home" aria-label="Home" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">home</span>
+        </a>
+        <a href="#dashboard" title="Dashboard" aria-label="Dashboard" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        </a>
+        <a href="#runs" title="Runs" aria-label="Runs" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">play_circle</span>
+        </a>
+        <a href="#workspace" title="Workspace" aria-label="Workspace" aria-current="page" class="w-10 h-10 rounded flex items-center justify-center bg-teal-container text-on-teal-container border border-teal">
+          <span class="material-symbols-outlined text-[20px]">account_tree</span>
+        </a>
+        <a href="#playground" title="Playground" aria-label="Playground" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">chat</span>
+        </a>
+        <a href="#gym" title="Gym" aria-label="Gym" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+        </a>
+        <a href="#evaluation" title="Evaluation" aria-label="Evaluation" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">fact_check</span>
+        </a>
+        <a href="#data" title="Data" aria-label="Data" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">database</span>
+        </a>
+        <a href="#registry" title="Registry" aria-label="Registry" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+        </a>
+        <a href="#compute" title="Compute" aria-label="Compute" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">memory</span>
+        </a>
+        <a href="#pipelines" title="Pipelines" aria-label="Pipelines" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">alt_route</span>
+        </a>
+        <a href="#billing" title="Billing" aria-label="Billing" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+        </a>
+        <div class="flex-1"></div>
+        <a href="#settings" title="Settings" aria-label="Settings" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+        </a>
+        <button type="button" title="Dana Okafor (Account / Sign out)" aria-label="User account menu" class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant hover:border-teal flex items-center justify-center text-on-surface transition-colors duration-state-change">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">DO</span>
+        </button>
+      </nav>
+
+      <!-- Workspace Columns + Bottom Timeline -->
+      <div class="flex-1 flex flex-col min-w-0">
+
+        <!-- Upper 3-Panel Row -->
+        <div class="flex-1 flex min-h-0">
+
+          <!-- Left Panel (240px): Runs & Breakpoints -->
+          <aside class="w-[240px] shrink-0 bg-surface-container-low border-r border-outline-variant flex flex-col">
+            <!-- Section: Runs -->
+            <section class="p-md border-b border-outline-variant flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Runs</h2>
+                <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">3</span>
+              </div>
+
+              <ul class="flex flex-col gap-xs">
+                <li>
+                  <button type="button" class="w-full text-left px-sm py-sm rounded bg-surface-container-high border border-teal flex items-center justify-between gap-xs">
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">mlp-churn</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">training · paused</span>
+                    </div>
+                    <span class="w-2 h-2 rounded-full bg-amber shrink-0" title="Paused"></span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="w-full text-left px-sm py-sm rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant flex items-center justify-between gap-xs transition-colors duration-state-change">
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">linreg-housing</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">training · completed</span>
+                    </div>
+                    <span class="w-2 h-2 rounded-full bg-success shrink-0" title="Completed"></span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="w-full text-left px-sm py-sm rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant flex items-center justify-between gap-xs transition-colors duration-state-change">
+                    <div class="flex flex-col min-w-0">
+                      <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">gpt2-small</span>
+                      <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">chat · running</span>
+                    </div>
+                    <span class="w-2 h-2 rounded-full bg-success shrink-0" title="Running"></span>
+                  </button>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Section: Breakpoints -->
+            <section class="p-md flex flex-col gap-sm flex-1">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Breakpoints</h2>
+                <button type="button" class="font-label text-label-md text-teal hover:underline" data-design-text-token="label-md">Add breakpoint</button>
+              </div>
+
+              <ul class="flex flex-col gap-sm">
+                <li class="flex items-center gap-sm">
+                  <input type="checkbox" checked id="bp-nan" class="w-3.5 h-3.5 rounded-sm bg-surface-container-lowest border-outline text-teal focus:ring-0">
+                  <label for="bp-nan" class="font-mono text-mono-sm text-on-surface cursor-pointer" data-design-text-token="mono-sm">loss is NaN</label>
+                </li>
+                <li class="flex items-center justify-between gap-sm">
+                  <div class="flex items-center gap-sm">
+                    <input type="checkbox" checked id="bp-h2" class="w-3.5 h-3.5 rounded-sm bg-surface-container-lowest border-outline text-teal focus:ring-0">
+                    <label for="bp-h2" class="font-mono text-mono-sm text-on-surface cursor-pointer" data-design-text-token="mono-sm">hidden_2 output</label>
+                  </div>
+                  <span class="w-2 h-2 rounded-full bg-amber shrink-0" title="Hit"></span>
+                </li>
+                <li class="flex items-center gap-sm">
+                  <input type="checkbox" id="bp-epoch" class="w-3.5 h-3.5 rounded-sm bg-surface-container-lowest border-outline text-teal focus:ring-0">
+                  <label for="bp-epoch" class="font-mono text-mono-sm text-on-surface-variant cursor-pointer" data-design-text-token="mono-sm">end of epoch</label>
+                </li>
+              </ul>
+            </section>
+          </aside>
+
+          <!-- Centre Panel: Model Graph -->
+          <main class="flex-1 bg-surface p-lg flex flex-col min-w-0 overflow-y-auto">
+            <div class="flex items-center justify-between mb-md">
+              <div class="flex items-center gap-sm">
+                <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Model graph</h1>
+                <span class="font-mono text-mono-xs text-on-surface-variant px-xs py-0.5 rounded bg-surface-container border border-outline-variant" data-design-text-token="mono-xs">Forward pass · 6 layers</span>
+              </div>
+              <div class="flex items-center gap-md text-on-surface-variant">
+                <span class="inline-flex items-center gap-xs font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-2 h-2 rounded-sm bg-surface-container-high border border-outline-variant"></span>Executed
+                </span>
+                <span class="inline-flex items-center gap-xs font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-2 h-2 rounded-sm border border-teal bg-teal-container"></span>Paused
+                </span>
+                <span class="inline-flex items-center gap-xs font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="w-2 h-2 rounded-full bg-amber"></span>Breakpoint
+                </span>
+              </div>
+            </div>
+
+            <!-- Vertical Flow of Connected Nodes -->
+            <div class="flex-1 flex flex-col items-center justify-center py-xs">
+              <div class="w-full max-w-[340px] flex flex-col items-center">
+
+                <!-- Node 1: input (executed, filled) -->
+                <article data-component-id="card-outlined" data-component-type="card" data-component-variant="filled" class="w-full rounded bg-surface-container-high border border-outline-variant px-md py-sm flex items-center justify-between">
+                  <div class="flex items-center gap-sm">
+                    <span class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">input</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">32 features</span>
+                  </div>
+                  <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">[64, 32]</span>
+                </article>
+
+                <div class="w-px h-3 bg-outline"></div>
+
+                <!-- Node 2: hidden_1 (executed, filled, frozen lock icon) -->
+                <article data-component-id="card-outlined" data-component-type="card" data-component-variant="filled" class="w-full rounded bg-surface-container-high border border-outline-variant px-md py-sm flex items-center justify-between">
+                  <div class="flex flex-col">
+                    <div class="flex items-center gap-xs">
+                      <span class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">hidden_1</span>
+                      <span class="material-symbols-outlined text-[14px] text-on-surface-variant" title="Frozen">lock</span>
+                    </div>
+                    <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">Linear 32→128</span>
+                  </div>
+                  <div class="flex flex-col items-end">
+                    <span class="font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">[64, 128]</span>
+                    <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">4,224 params</span>
+                  </div>
+                </article>
+
+                <div class="w-px h-3 bg-outline"></div>
+
+                <!-- Node 3: relu_1 (executed, filled) -->
+                <article data-component-id="card-outlined" data-component-type="card" data-component-variant="filled" class="w-full rounded bg-surface-container-high border border-outline-variant px-md py-sm flex items-center justify-between">
+                  <div class="flex items-center gap-sm">
+                    <span class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">relu_1</span>
+                    <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">ReLU</span>
+                  </div>
+                  <div class="flex items-center gap-md">
+                    <span class="font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">[64, 128]</span>
+                    <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0 params</span>
+                  </div>
+                </article>
+
+                <div class="w-px h-3 bg-teal"></div>
+
+                <!-- Node 4: hidden_2 (CURRENT POSITION: teal outline, paused here tag, amber breakpoint dot on left) -->
+                <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="relative w-full rounded bg-surface-container-high border-2 border-teal px-md py-sm flex items-center justify-between cursor-pointer">
+                  <span class="absolute -left-[5px] top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-amber border border-surface" title="Breakpoint set"></span>
+                  <div class="flex flex-col">
+                    <div class="flex items-center gap-sm">
+                      <span class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">hidden_2</span>
+                      <span class="px-xs py-0.5 rounded-sm bg-teal-container text-on-teal-container font-label text-label-sm" data-design-text-token="label-sm">paused here</span>
+                    </div>
+                    <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">Linear 128→64</span>
+                  </div>
+                  <div class="flex flex-col items-end">
+                    <span class="font-mono text-mono-xs text-teal tabular-nums" data-design-text-token="mono-xs">[64, 64]</span>
+                    <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">8,256 params</span>
+                  </div>
+                </div>
+
+                <div class="w-px h-3 bg-outline-variant"></div>
+
+                <!-- Node 5: relu_2 (not yet run, outlined and dimmed) -->
+                <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full rounded bg-surface-dim border border-outline-variant px-md py-sm flex items-center justify-between">
+                  <div class="flex items-center gap-sm">
+                    <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">relu_2</span>
+                    <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">ReLU</span>
+                  </div>
+                  <div class="flex items-center gap-md">
+                    <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">[64, 64]</span>
+                    <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0 params</span>
+                  </div>
+                </article>
+
+                <div class="w-px h-3 bg-outline-variant"></div>
+
+                <!-- Node 6: output (not yet run, outlined and dimmed) -->
+                <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full rounded bg-surface-dim border border-outline-variant px-md py-sm flex items-center justify-between">
+                  <div class="flex flex-col">
+                    <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">output</span>
+                    <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">Linear 64→1</span>
+                  </div>
+                  <div class="flex flex-col items-end">
+                    <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">[64, 1]</span>
+                    <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">65 params</span>
+                  </div>
+                </article>
+
+                <div class="w-px h-3 bg-outline-variant"></div>
+
+                <!-- Node 7: loss (not yet run, outlined and dimmed) -->
+                <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full rounded bg-surface-dim border border-outline-variant px-md py-sm flex items-center justify-between">
+                  <div class="flex items-center gap-sm">
+                    <span class="font-mono text-mono-md text-on-surface-variant" data-design-text-token="mono-md">loss</span>
+                    <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">BCE</span>
+                  </div>
+                  <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">[1]</span>
+                </article>
+
+              </div>
+            </div>
+          </main>
+
+          <!-- Right Panel (360px): Inspect / Predict -->
+          <aside class="w-[360px] shrink-0 bg-surface-container-low border-l border-outline-variant flex flex-col">
+            <!-- Top-level Tabs: Inspect (selected) | Predict -->
+            <div class="px-md pt-sm border-b border-outline-variant flex items-center justify-between">
+              <div role="tablist" aria-label="Right panel mode" class="flex items-center gap-lg">
+                <button role="tab" aria-selected="true" class="pb-sm border-b-2 border-teal text-on-surface">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Inspect</span>
+                </button>
+                <button role="tab" aria-selected="false" class="pb-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Predict</span>
+                </button>
+              </div>
+              <span class="font-mono text-mono-xs text-on-surface-variant pb-sm" data-design-text-token="mono-xs">Layer 4/6</span>
+            </div>
+
+            <!-- Inspect Content -->
+            <div class="p-md flex flex-col gap-md flex-1 overflow-y-auto">
+              <!-- Address Header -->
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-md text-teal" data-design-text-token="mono-md">mlp-churn/hidden_2</span>
+                <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">float32</span>
+              </div>
+
+              <!-- Sub-tabs: Activations | Weights | Gradients -->
+              <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+                <div role="tablist" aria-label="Tensor views" class="flex items-center gap-md border-b border-outline-variant">
+                  <button role="tab" aria-selected="true" class="pb-xs border-b-2 border-teal text-on-surface">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Activations</span>
+                  </button>
+                  <button role="tab" aria-selected="false" class="pb-xs border-b-2 border-transparent text-on-surface-variant hover:text-on-surface">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Weights</span>
+                  </button>
+                  <button role="tab" aria-selected="false" class="pb-xs border-b-2 border-transparent text-on-surface-variant hover:text-on-surface">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Gradients</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Stats Grid -->
+              <div class="grid grid-cols-4 gap-xs">
+                <div class="rounded bg-surface-container border border-outline-variant p-sm flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">shape</span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">[64, 64]</span>
+                </div>
+                <div class="rounded bg-surface-container border border-outline-variant p-sm flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">mean</span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.042</span>
+                </div>
+                <div class="rounded bg-surface-container border border-outline-variant p-sm flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">std</span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.318</span>
+                </div>
+                <div class="rounded bg-surface-container border border-outline-variant p-sm flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">norm</span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">20.6</span>
+                </div>
+                <div class="rounded bg-surface-container border border-outline-variant p-sm flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">min</span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">-1.21</span>
+                </div>
+                <div class="rounded bg-surface-container border border-outline-variant p-sm flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">max</span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">1.87</span>
+                </div>
+                <div class="rounded bg-surface-container border border-outline-variant p-sm flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">NaN</span>
+                  <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">0</span>
+                </div>
+                <div class="rounded bg-surface-container border border-outline-variant p-sm flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Inf</span>
+                  <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">0</span>
+                </div>
+              </div>
+
+              <!-- Histogram of Values -->
+              <div class="rounded bg-surface-container border border-outline-variant p-sm flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Distribution</span>
+                  <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">32 bins</span>
+                </div>
+                <svg viewBox="0 0 300 64" class="w-full h-16" aria-label="Activation value histogram">
+                  <line x1="0" y1="54" x2="300" y2="54" stroke="#2E3541" stroke-width="1"></line>
+                  <line x1="138" y1="0" x2="138" y2="54" stroke="#859490" stroke-width="1" stroke-dasharray="2 2"></line>
+                  <rect x="12" y="50" width="10" height="4" fill="#005048"></rect>
+                  <rect x="26" y="47" width="10" height="7" fill="#005048"></rect>
+                  <rect x="40" y="43" width="10" height="11" fill="#006B5F"></rect>
+                  <rect x="54" y="38" width="10" height="16" fill="#006B5F"></rect>
+                  <rect x="68" y="30" width="10" height="24" fill="#008678"></rect>
+                  <rect x="82" y="21" width="10" height="33" fill="#00A392"></rect>
+                  <rect x="96" y="14" width="10" height="40" fill="#25BFAD"></rect>
+                  <rect x="110" y="8" width="10" height="46" fill="#4FDBC8"></rect>
+                  <rect x="124" y="5" width="10" height="49" fill="#4FDBC8"></rect>
+                  <rect x="138" y="4" width="10" height="50" fill="#4FDBC8"></rect>
+                  <rect x="152" y="9" width="10" height="45" fill="#4FDBC8"></rect>
+                  <rect x="166" y="16" width="10" height="38" fill="#25BFAD"></rect>
+                  <rect x="180" y="25" width="10" height="29" fill="#00A392"></rect>
+                  <rect x="194" y="34" width="10" height="20" fill="#008678"></rect>
+                  <rect x="208" y="40" width="10" height="14" fill="#006B5F"></rect>
+                  <rect x="222" y="45" width="10" height="9" fill="#006B5F"></rect>
+                  <rect x="236" y="49" width="10" height="5" fill="#005048"></rect>
+                  <rect x="250" y="51" width="10" height="3" fill="#005048"></rect>
+                  <rect x="264" y="52" width="10" height="2" fill="#005048"></rect>
+                  <text x="4" y="63" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="8">-1.21</text>
+                  <text x="134" y="63" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="8">0</text>
+                  <text x="272" y="63" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="8">1.87</text>
+                </svg>
+              </div>
+
+              <!-- Tensor Heatmap -->
+              <div class="rounded bg-surface-container border border-outline-variant p-sm flex flex-col gap-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Tensor slice [0:16, 0:24]</span>
+                  <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">batch × unit</span>
+                </div>
+                <svg viewBox="0 0 288 72" class="w-full h-[72px] rounded-sm bg-surface-container-lowest" aria-label="Activation tensor heatmap">
+                  <!-- Row 0 -->
+                  <rect x="0" y="0" width="18" height="12" fill="#151C27"></rect><rect x="18" y="0" width="18" height="12" fill="#003731"></rect><rect x="36" y="0" width="18" height="12" fill="#006B5F"></rect><rect x="54" y="0" width="18" height="12" fill="#232A35"></rect><rect x="72" y="0" width="18" height="12" fill="#008678"></rect><rect x="90" y="0" width="18" height="12" fill="#4FDBC8"></rect><rect x="108" y="0" width="18" height="12" fill="#19202B"></rect><rect x="126" y="0" width="18" height="12" fill="#005048"></rect><rect x="144" y="0" width="18" height="12" fill="#25BFAD"></rect><rect x="162" y="0" width="18" height="12" fill="#151C27"></rect><rect x="180" y="0" width="18" height="12" fill="#006B5F"></rect><rect x="198" y="0" width="18" height="12" fill="#003731"></rect><rect x="216" y="0" width="18" height="12" fill="#232A35"></rect><rect x="234" y="0" width="18" height="12" fill="#00A392"></rect><rect x="252" y="0" width="18" height="12" fill="#19202B"></rect><rect x="270" y="0" width="18" height="12" fill="#005048"></rect>
+                  <!-- Row 1 -->
+                  <rect x="0" y="12" width="18" height="12" fill="#005048"></rect><rect x="18" y="12" width="18" height="12" fill="#25BFAD"></rect><rect x="36" y="12" width="18" height="12" fill="#151C27"></rect><rect x="54" y="12" width="18" height="12" fill="#008678"></rect><rect x="72" y="12" width="18" height="12" fill="#232A35"></rect><rect x="90" y="12" width="18" height="12" fill="#003731"></rect><rect x="108" y="12" width="18" height="12" fill="#4FDBC8"></rect><rect x="126" y="12" width="18" height="12" fill="#006B5F"></rect><rect x="144" y="12" width="18" height="12" fill="#19202B"></rect><rect x="162" y="12" width="18" height="12" fill="#00A392"></rect><rect x="180" y="12" width="18" height="12" fill="#151C27"></rect><rect x="198" y="12" width="18" height="12" fill="#008678"></rect><rect x="216" y="12" width="18" height="12" fill="#4FDBC8"></rect><rect x="234" y="12" width="18" height="12" fill="#19202B"></rect><rect x="252" y="12" width="18" height="12" fill="#003731"></rect><rect x="270" y="12" width="18" height="12" fill="#232A35"></rect>
+                  <!-- Row 2 -->
+                  <rect x="0" y="24" width="18" height="12" fill="#232A35"></rect><rect x="18" y="24" width="18" height="12" fill="#003731"></rect><rect x="36" y="24" width="18" height="12" fill="#4FDBC8"></rect><rect x="54" y="24" width="18" height="12" fill="#005048"></rect><rect x="72" y="24" width="18" height="12" fill="#151C27"></rect><rect x="90" y="24" width="18" height="12" fill="#00A392"></rect><rect x="108" y="24" width="18" height="12" fill="#006B5F"></rect><rect x="126" y="24" width="18" height="12" fill="#19202B"></rect><rect x="144" y="24" width="18" height="12" fill="#008678"></rect><rect x="162" y="24" width="18" height="12" fill="#25BFAD"></rect><rect x="180" y="24" width="18" height="12" fill="#232A35"></rect><rect x="198" y="24" width="18" height="12" fill="#151C27"></rect><rect x="216" y="24" width="18" height="12" fill="#005048"></rect><rect x="234" y="24" width="18" height="12" fill="#003731"></rect><rect x="252" y="24" width="18" height="12" fill="#25BFAD"></rect><rect x="270" y="24" width="18" height="12" fill="#006B5F"></rect>
+                  <!-- Row 3 -->
+                  <rect x="0" y="36" width="18" height="12" fill="#008678"></rect><rect x="18" y="36" width="18" height="12" fill="#19202B"></rect><rect x="36" y="36" width="18" height="12" fill="#005048"></rect><rect x="54" y="36" width="18" height="12" fill="#25BFAD"></rect><rect x="72" y="36" width="18" height="12" fill="#006B5F"></rect><rect x="90" y="36" width="18" height="12" fill="#151C27"></rect><rect x="108" y="36" width="18" height="12" fill="#232A35"></rect><rect x="126" y="36" width="18" height="12" fill="#4FDBC8"></rect><rect x="144" y="36" width="18" height="12" fill="#003731"></rect><rect x="162" y="36" width="18" height="12" fill="#008678"></rect><rect x="180" y="36" width="18" height="12" fill="#00A392"></rect><rect x="198" y="36" width="18" height="12" fill="#19202B"></rect><rect x="216" y="36" width="18" height="12" fill="#006B5F"></rect><rect x="234" y="36" width="18" height="12" fill="#4FDBC8"></rect><rect x="252" y="36" width="18" height="12" fill="#151C27"></rect><rect x="270" y="36" width="18" height="12" fill="#005048"></rect>
+                  <!-- Row 4 -->
+                  <rect x="0" y="48" width="18" height="12" fill="#151C27"></rect><rect x="18" y="48" width="18" height="12" fill="#00A392"></rect><rect x="36" y="48" width="18" height="12" fill="#232A35"></rect><rect x="54" y="48" width="18" height="12" fill="#003731"></rect><rect x="72" y="48" width="18" height="12" fill="#4FDBC8"></rect><rect x="90" y="48" width="18" height="12" fill="#005048"></rect><rect x="108" y="48" width="18" height="12" fill="#008678"></rect><rect x="126" y="48" width="18" height="12" fill="#151C27"></rect><rect x="144" y="48" width="18" height="12" fill="#25BFAD"></rect><rect x="162" y="48" width="18" height="12" fill="#006B5F"></rect><rect x="180" y="48" width="18" height="12" fill="#19202B"></rect><rect x="198" y="48" width="18" height="12" fill="#005048"></rect><rect x="216" y="48" width="18" height="12" fill="#232A35"></rect><rect x="234" y="48" width="18" height="12" fill="#008678"></rect><rect x="252" y="48" width="18" height="12" fill="#4FDBC8"></rect><rect x="270" y="48" width="18" height="12" fill="#151C27"></rect>
+                  <!-- Row 5 -->
+                  <rect x="0" y="60" width="18" height="12" fill="#006B5F"></rect><rect x="18" y="60" width="18" height="12" fill="#232A35"></rect><rect x="36" y="60" width="18" height="12" fill="#008678"></rect><rect x="54" y="60" width="18" height="12" fill="#19202B"></rect><rect x="72" y="60" width="18" height="12" fill="#003731"></rect><rect x="90" y="60" width="18" height="12" fill="#25BFAD"></rect><rect x="108" y="60" width="18" height="12" fill="#151C27"></rect><rect x="126" y="60" width="18" height="12" fill="#005048"></rect><rect x="144" y="60" width="18" height="12" fill="#00A392"></rect><rect x="162" y="60" width="18" height="12" fill="#4FDBC8"></rect><rect x="180" y="60" width="18" height="12" fill="#006B5F"></rect><rect x="198" y="60" width="18" height="12" fill="#232A35"></rect><rect x="216" y="60" width="18" height="12" fill="#008678"></rect><rect x="234" y="60" width="18" height="12" fill="#151C27"></rect><rect x="252" y="60" width="18" height="12" fill="#005048"></rect><rect x="270" y="60" width="18" height="12" fill="#25BFAD"></rect>
+                </svg>
+              </div>
+
+              <!-- Inspector Action Buttons -->
+              <div class="grid grid-cols-2 gap-sm pt-xs">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs px-sm py-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Add watch</span>
+                </button>
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-xs px-sm py-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px] text-amber" aria-hidden="true">fiber_manual_record</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Set breakpoint</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+
+        <!-- Bottom Panel (200px tall, full width): Timeline -->
+        <section aria-label="Timeline" class="h-[200px] shrink-0 bg-surface-container-low border-t border-outline-variant px-lg py-sm flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-md">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Timeline</h2>
+              <span class="font-mono text-mono-xs text-teal tabular-nums" data-design-text-token="mono-xs">main · step 1,842 / 3,000</span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-xs text-violet" data-design-text-token="mono-xs">
+                <span class="w-2 h-0.5 bg-violet"></span>
+                branch: lr 0.001 → 0.0003
+              </span>
+            </div>
+            <div class="flex items-center gap-md">
+              <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">loss 0.348</span>
+              <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">4 snapshots</span>
+            </div>
+          </div>
+
+          <!-- Timeline Track SVG (0 to 3,000) -->
+          <div class="flex-1 w-full bg-surface-container-lowest border border-outline-variant rounded px-md py-xs flex items-center">
+            <svg viewBox="0 0 1300 132" class="w-full h-full" preserveAspectRatio="none" aria-label="Training timeline from step 0 to 3,000">
+              <!-- Vertical grid ticks -->
+              <line x1="20" y1="10" x2="20" y2="110" stroke="#2E3541" stroke-width="1"></line>
+              <line x1="226" y1="10" x2="226" y2="110" stroke="#2E3541" stroke-width="1"></line>
+              <line x1="433" y1="10" x2="433" y2="110" stroke="#2E3541" stroke-width="1"></line>
+              <line x1="516" y1="10" x2="516" y2="110" stroke="#2E3541" stroke-width="1"></line>
+              <line x1="640" y1="10" x2="640" y2="110" stroke="#2E3541" stroke-width="1"></line>
+              <line x1="846" y1="10" x2="846" y2="110" stroke="#2E3541" stroke-width="1"></line>
+              <line x1="1053" y1="10" x2="1053" y2="110" stroke="#2E3541" stroke-width="1"></line>
+              <line x1="1260" y1="10" x2="1260" y2="110" stroke="#2E3541" stroke-width="1"></line>
+
+              <!-- Main loss curve (0 to 1,842 => x=20 to x=781) -->
+              <polyline fill="none" stroke="#4FDBC8" stroke-width="1.5" points="20,20 120,34 226,46 330,52 433,57 516,60 640,65 781,69"></polyline>
+
+              <!-- Main track horizontal rail -->
+              <line x1="20" y1="74" x2="1260" y2="74" stroke="#2E3541" stroke-width="1.5"></line>
+              <line x1="20" y1="74" x2="781" y2="74" stroke="#4FDBC8" stroke-width="2"></line>
+
+              <!-- Branch fork at step 1,200 (x=516) in violet -->
+              <path d="M 516 74 L 546 102 L 1094 102" fill="none" stroke="#D0BCFF" stroke-width="2"></path>
+              <!-- Branch loss curve -->
+              <polyline fill="none" stroke="#D0BCFF" stroke-width="1.5" stroke-dasharray="4 2" points="516,60 640,68 781,77 920,84 1094,90"></polyline>
+              <text x="556" y="116" fill="#D0BCFF" font-family="Spline Sans Mono, monospace" font-size="10">branch: lr 0.001 → 0.0003</text>
+
+              <!-- Diamond snapshot markers at 500 (226), 1000 (433), 1200 (516), 1500 (640) -->
+              <polygon points="226,68 232,74 226,80 220,74" fill="#19202B" stroke="#DCE3F2" stroke-width="1.5"></polygon>
+              <text x="216" y="92" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">500</text>
+
+              <polygon points="433,68 439,74 433,80 427,74" fill="#19202B" stroke="#DCE3F2" stroke-width="1.5"></polygon>
+              <text x="420" y="92" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">1,000</text>
+
+              <polygon points="516,68 522,74 516,80 510,74" fill="#5516BE" stroke="#D0BCFF" stroke-width="1.5"></polygon>
+              <text x="502" y="92" fill="#D0BCFF" font-family="Spline Sans Mono, monospace" font-size="9">1,200</text>
+
+              <polygon points="640,68 646,74 640,80 634,74" fill="#19202B" stroke="#DCE3F2" stroke-width="1.5"></polygon>
+              <text x="626" y="92" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">1,500</text>
+
+              <!-- Teal vertical playhead at step 1,842 (x=781) -->
+              <line x1="781" y1="6" x2="781" y2="114" stroke="#4FDBC8" stroke-width="2"></line>
+              <rect x="752" y="2" width="58" height="14" rx="2" fill="#005048" stroke="#4FDBC8" stroke-width="1"></rect>
+              <text x="763" y="12" fill="#71F8E4" font-family="Spline Sans Mono, monospace" font-size="9">1,842</text>
+
+              <!-- Axis labels -->
+              <text x="16" y="128" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">0</text>
+              <text x="218" y="128" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">500</text>
+              <text x="420" y="128" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">1,000</text>
+              <text x="626" y="128" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">1,500</text>
+              <text x="832" y="128" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">2,000</text>
+              <text x="1038" y="128" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">2,500</text>
+              <text x="1244" y="128" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">3,000</text>
+            </svg>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </div>
+
+
+
+</body></html>

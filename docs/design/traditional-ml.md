@@ -128,8 +128,8 @@ Added to [02 — Requirements](../scope/02-requirements.md).
 | EVL-6 | Per-prediction explanation | P1 |
 | EVL-7 | Adjustable, saved classification threshold | P1 |
 | EVL-8 | Leaderboard for a task and dataset version | P1 |
-| EVL-9 | Measures by segment of the data | P2 |
-| EVL-10 | Measure against training-set size | P2 |
+| EVL-9 | Measures by segment of the data (raised from P2 with [the error browser](error-browser.md)) | P1 |
+| EVL-10 | Measure against training-set size (raised to P1 by the later note on bias and variance) | P1 |
 | DAT-1 | Dataset profile | P1 |
 | DAT-2 | Drift between dataset versions and against prediction inputs | P1 |
 | DAT-3 | Fitted preprocessing stored with the model | P1 |
@@ -148,6 +148,20 @@ Added to [02 — Requirements](../scope/02-requirements.md).
 - How preprocessing steps are defined: a fixed set of built-in steps, or any transformer from the underlying library.
 - How drift is scored, and what default limits are.
 - Whether cross-validation folds run one after another or at the same time on several machines by default.
+
+## Since this note
+
+Later notes build on this one:
+
+- [Bias, variance and tuning](bias-variance-and-tuning.md) turns the split in section 2 into a split creator with checks and a protected test set, and adds the tuning view, the learning curve (EVL-10, now P1) and the bias and variance reading.
+- [The model catalogue](model-catalogue.md) plans each model in section 7 individually, and says how the assistant helps choose.
+- [Neural network views](neural-network-views.md) adds views for convolutional and recurrent networks.
+- [Search and training set-up](search-and-training-setup.md) lets the searches in section 5 stop poor trials early, and adds an automatic comparison of the suggested models.
+- [The error browser](error-browser.md) opens the charts in section 1 as cases, and raises the breakdown by segment (EVL-9) to P1.
+- [Governance](governance.md) adds results by group, model cards and experiment reports.
+- [Search insight](search-insight.md) adds a search that learns to the grid and random search in section 5, and shows which settings mattered.
+- [Imbalance, augmentation and calibration](imbalance-augmentation-and-calibration.md) adds remedies for a rare class, a fitted calibration step behind the calibration chart in section 1, a threshold chosen from costs, and a check for leaking features.
+- [Interpretability](interpretability.md) adds dependence curves and what-if to the explanations in section 4.
 
 ## Related
 

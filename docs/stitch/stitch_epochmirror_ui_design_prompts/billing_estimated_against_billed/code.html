@@ -1,0 +1,734 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EpochMirror — Billing: Estimated Against Billed</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4FDBC8',
+        'on-primary': '#003731',
+        'primary-container': '#005048',
+        'on-primary-container': '#71F8E4',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#3C0091',
+        'secondary-container': '#5516BE',
+        'on-secondary-container': '#E9DDFF',
+        'tertiary': '#FFB95F',
+        'on-tertiary': '#472A00',
+        'tertiary-container': '#653E00',
+        'on-tertiary-container': '#FFDDB8',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'teal': '#4FDBC8',
+        'on-teal': '#003731',
+        'teal-container': '#005048',
+        'on-teal-container': '#71F8E4',
+        'amber': '#FFB95F',
+        'on-amber': '#472A00',
+        'amber-container': '#653E00',
+        'on-amber-container': '#FFDDB8',
+        'violet': '#D0BCFF',
+        'on-violet': '#3C0091',
+        'violet-container': '#5516BE',
+        'on-violet-container': '#E9DDFF',
+        'background': '#0D141E',
+        'on-background': '#DCE3F2',
+        'surface': '#0D141E',
+        'surface-dim': '#070E19',
+        'surface-bright': '#333A45',
+        'surface-container-lowest': '#070E19',
+        'surface-container-low': '#151C27',
+        'surface-container': '#19202B',
+        'surface-container-high': '#232A35',
+        'surface-container-highest': '#2E3541',
+        'on-surface': '#DCE3F2',
+        'surface-variant': '#2A313C',
+        'on-surface-variant': '#A5ABBA',
+        'outline': '#859490',
+        'outline-variant': '#2E3541',
+        'inverse-surface': '#DCE3F2',
+        'inverse-on-surface': '#151C27',
+        'inverse-primary': '#006B5F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-toggle': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] w-full flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Bar (Full Width, matching app shell) -->
+    <header class="h-12 w-full bg-surface-container-low border-b border-outline-variant px-md flex items-center justify-between gap-sm shrink-0">
+      <div class="flex items-center gap-sm shrink-0">
+        <div class="flex items-center gap-xs pr-sm border-r border-outline-variant">
+          <span class="material-symbols-outlined text-[18px] text-teal" aria-hidden="true">deployed_code</span>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">EpochMirror</span>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Billing · Cost reconciliation</span>
+      </div>
+
+      <!-- Far Right: Alerts Bell + Assistant Question Box -->
+      <div class="flex items-center gap-xs shrink-0">
+        <button type="button" aria-label="Alerts (3)" class="relative inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]">notifications</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[16px] h-[16px] px-xs rounded-full bg-error-container text-on-error-container">
+            <span class="font-mono text-mono-xs tabular-nums" data-design-text-token="mono-xs">3</span>
+          </span>
+        </button>
+
+        <button type="button" class="w-[240px] xl:w-[280px] h-7 px-sm rounded bg-surface-container-lowest border border-outline-variant hover:border-outline flex items-center justify-between gap-xs transition-colors duration-state-change">
+          <span class="flex items-center gap-xs text-on-surface-variant min-w-0">
+            <span class="material-symbols-outlined text-[15px] text-teal shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="font-body text-body-sm truncate" data-design-text-token="body-sm">Ask about your models…</span>
+          </span>
+          <kbd class="font-mono text-mono-xs text-on-surface-variant px-xs py-0.5 rounded-sm bg-surface-container border border-outline-variant shrink-0" data-design-text-token="mono-xs">Ctrl K</kbd>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workbench Body -->
+    <div class="flex-1 flex min-h-0">
+
+      <!-- Far Left: 56px Navigation Rail (Billing selected) -->
+      <nav aria-label="Primary navigation" class="w-[56px] shrink-0 bg-surface-container-low border-r border-outline-variant py-sm flex flex-col items-center gap-xs">
+        <a href="#home" title="Home" aria-label="Home" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">home</span>
+        </a>
+        <a href="#dashboard" title="Dashboard" aria-label="Dashboard" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        </a>
+        <a href="#runs" title="Runs" aria-label="Runs" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">play_circle</span>
+        </a>
+        <a href="#workspace" title="Workspace" aria-label="Workspace" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">account_tree</span>
+        </a>
+        <a href="#playground" title="Playground" aria-label="Playground" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">chat</span>
+        </a>
+        <a href="#gym" title="Gym" aria-label="Gym" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+        </a>
+        <a href="#evaluation" title="Evaluation" aria-label="Evaluation" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">fact_check</span>
+        </a>
+        <a href="#data" title="Data" aria-label="Data" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">database</span>
+        </a>
+        <a href="#registry" title="Registry" aria-label="Registry" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+        </a>
+        <a href="#compute" title="Compute" aria-label="Compute" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">memory</span>
+        </a>
+        <a href="#pipelines" title="Pipelines" aria-label="Pipelines" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">alt_route</span>
+        </a>
+        <a href="#billing" title="Billing" aria-label="Billing" aria-current="page" class="w-10 h-10 rounded flex items-center justify-center bg-teal-container text-on-teal-container border border-teal">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+        </a>
+        <div class="flex-1"></div>
+        <a href="#settings" title="Settings" aria-label="Settings" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+        </a>
+        <button type="button" title="Dana Okafor (Account / Sign out)" aria-label="User account menu" class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant hover:border-teal flex items-center justify-center text-on-surface transition-colors duration-state-change">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">DO</span>
+        </button>
+      </nav>
+
+      <!-- Page Content -->
+      <main class="flex-1 bg-surface p-lg flex flex-col gap-md min-w-0">
+
+        <!-- Page Header -->
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-md">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Billing · all projects</h1>
+
+            <!-- Showing: Estimated | Billed | Both -->
+            <div class="flex items-center gap-xs">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Showing:</span>
+              <div class="inline-flex items-center h-7 rounded bg-surface-container-lowest border border-outline-variant p-0.5" role="group" aria-label="Showing">
+                <button type="button" class="px-sm h-6 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Estimated</button>
+                <button type="button" class="px-sm h-6 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Billed</button>
+                <button type="button" class="px-sm h-6 rounded-sm bg-teal-container text-on-teal-container font-label text-label-sm" data-design-text-token="label-sm">Both</button>
+              </div>
+            </div>
+
+            <!-- Grey Tag: Billed through 9 Dec -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center h-7 px-sm rounded bg-surface-container-high text-on-surface-variant border border-outline-variant">
+              <span class="font-mono text-mono-xs" data-design-text-token="mono-xs">Billed through 9 Dec</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-7 px-md rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Export</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-7 px-md rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Billing settings</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- One Line of Filters -->
+        <div class="flex flex-wrap items-center gap-lg py-sm px-md rounded bg-surface-container-low border border-outline-variant">
+          <div class="flex items-center gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Time range:</span>
+            <button type="button" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high">
+              <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">November 2026</span>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Aggregate:</span>
+            <div class="inline-flex items-center h-7 rounded bg-surface-container-lowest border border-outline-variant p-0.5" role="group" aria-label="Aggregate">
+              <button type="button" class="px-sm h-6 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Hour</button>
+              <button type="button" class="px-sm h-6 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Day</button>
+              <button type="button" class="px-sm h-6 rounded-sm bg-teal-container text-on-teal-container font-label text-label-sm" data-design-text-token="label-sm">Week</button>
+              <button type="button" class="px-sm h-6 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Month</button>
+              <button type="button" class="px-sm h-6 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Year</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Group by:</span>
+            <span class="inline-flex items-center h-7 px-sm rounded bg-surface-container border border-outline-variant font-label text-label-md text-on-surface" data-design-text-token="label-md">Service</span>
+          </div>
+
+          <div class="flex items-center gap-sm ml-auto">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Include fixed costs</span>
+            <button type="button" role="switch" aria-checked="false" aria-label="Include fixed costs" class="w-9 h-5 rounded-full bg-surface-container-highest border border-outline-variant p-0.5 flex items-center transition-colors duration-state-change">
+              <span class="w-3.5 h-3.5 rounded-full bg-on-surface-variant"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row of Four Stat Tiles -->
+        <section aria-label="Summary metrics" class="grid grid-cols-4 gap-md items-stretch">
+          <article class="rounded bg-surface-container border border-outline-variant p-md flex flex-col justify-between gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Estimated</span>
+            <span class="font-mono text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">$3,912.40</span>
+          </article>
+
+          <article class="rounded bg-surface-container border border-outline-variant p-md flex flex-col justify-between gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Billed, started by EpochMirror</span>
+            <span class="font-mono text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">$3,604.10</span>
+          </article>
+
+          <article class="rounded bg-surface-container border border-outline-variant p-md flex flex-col justify-between gap-xs">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Difference</span>
+              <span class="inline-flex items-center gap-xs font-label text-label-sm text-success" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                within 10%
+              </span>
+            </div>
+            <span class="font-mono text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">−$308.30 (−7.9%)</span>
+          </article>
+
+          <article class="rounded bg-surface-container border border-outline-variant p-md flex flex-col justify-between gap-xs">
+            <div class="flex items-center justify-between gap-xs">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Billed, not started by EpochMirror</span>
+              <span class="material-symbols-outlined text-[16px] text-amber" title="Unattributed spend" aria-hidden="true">warning</span>
+            </div>
+            <span class="font-mono text-headline-lg text-amber tabular-nums" data-design-text-token="headline-lg">$486.20</span>
+          </article>
+        </section>
+
+        <!-- Main Card (Full Width, 340px tall): Estimated and billed, by week -->
+        <section class="h-[340px] rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex items-center gap-md">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Estimated and billed, by week</h2>
+              <!-- Legend -->
+              <div class="flex flex-wrap items-center gap-md">
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background-color:#3B9A8C"></span>Google Cloud
+                </span>
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background-color:#5B8FB9"></span>AWS
+                </span>
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background-color:#6BA38A"></span>Node provider
+                </span>
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background-color:#7E88C9"></span>Claude
+                </span>
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background-color:#9E7BB5"></span>OpenAI
+                </span>
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  <span class="w-2.5 h-2.5 rounded-sm inline-block" style="background-color:#7A8291"></span>Object storage
+                </span>
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  <svg width="10" height="10" class="rounded-sm" aria-hidden="true">
+                    <defs>
+                      <pattern id="legendHatch" width="4" height="4" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                        <rect width="4" height="4" fill="#2E3541"></rect>
+                        <line x1="0" y1="0" x2="0" y2="4" stroke="#A5ABBA" stroke-width="1.5"></line>
+                      </pattern>
+                    </defs>
+                    <rect width="10" height="10" fill="url(#legendHatch)"></rect>
+                  </svg>
+                  not started by EpochMirror
+                </span>
+              </div>
+            </div>
+
+            <button type="button" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">table_chart</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">table</span>
+            </button>
+          </div>
+
+          <!-- Paired Stacked Bar Chart (One vertical scale in dollars from zero) -->
+          <div class="flex-1 w-full bg-surface-container-lowest border border-outline-variant rounded p-sm">
+            <svg viewBox="0 0 1280 245" class="w-full h-full" preserveAspectRatio="xMidYMid meet" aria-label="Estimated and billed spend by week in November">
+              <defs>
+                <pattern id="unattributedHatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                  <rect width="6" height="6" fill="#232A35"></rect>
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="#859490" stroke-width="2"></line>
+                </pattern>
+              </defs>
+
+              <!-- Horizontal gridlines ($0, $300, $600, $900, $1,200) -->
+              <line x1="60" y1="205" x2="1250" y2="205" stroke="#2E3541" stroke-width="1"></line>
+              <line x1="60" y1="158" x2="1250" y2="158" stroke="#1E2530" stroke-width="1"></line>
+              <line x1="60" y1="111" x2="1250" y2="111" stroke="#1E2530" stroke-width="1"></line>
+              <line x1="60" y1="64" x2="1250" y2="64" stroke="#1E2530" stroke-width="1"></line>
+              <line x1="60" y1="17" x2="1250" y2="17" stroke="#1E2530" stroke-width="1"></line>
+
+              <!-- Y-axis labels -->
+              <text x="50" y="209" text-anchor="end" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">$0</text>
+              <text x="50" y="162" text-anchor="end" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">$300</text>
+              <text x="50" y="115" text-anchor="end" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">$600</text>
+              <text x="50" y="68" text-anchor="end" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">$900</text>
+              <text x="50" y="21" text-anchor="end" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">$1,200</text>
+
+              <!-- Week 1 (1–7 Nov) -->
+              <g transform="translate(130,0)">
+                <!-- est. ($790 total) -->
+                <rect x="0" y="143" width="44" height="62" fill="#3B9A8C"></rect>
+                <rect x="0" y="113" width="44" height="29" fill="#5B8FB9"></rect>
+                <rect x="0" y="102" width="44" height="10" fill="#6BA38A"></rect>
+                <rect x="0" y="86" width="44" height="15" fill="#7E88C9"></rect>
+                <rect x="0" y="82" width="44" height="3" fill="#9E7BB5"></rect>
+                <rect x="0" y="78" width="44" height="3" fill="#7A8291"></rect>
+                <text x="22" y="220" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">est.</text>
+
+                <!-- billed ($730 EpochMirror + $92 not started = $822) -->
+                <rect x="52" y="149" width="44" height="56" fill="#3B9A8C"></rect>
+                <rect x="52" y="119" width="44" height="29" fill="#5B8FB9"></rect>
+                <rect x="52" y="108" width="44" height="10" fill="#6BA38A"></rect>
+                <rect x="52" y="95" width="44" height="12" fill="#7E88C9"></rect>
+                <rect x="52" y="91" width="44" height="3" fill="#9E7BB5"></rect>
+                <rect x="52" y="87" width="44" height="3" fill="#7A8291"></rect>
+                <rect x="52" y="72" width="44" height="14" fill="url(#unattributedHatch)" stroke="#859490" stroke-width="0.5"></rect>
+                <text x="74" y="220" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">billed</text>
+                <text x="48" y="237" text-anchor="middle" fill="#DCE3F2" font-family="Commissioner, sans-serif" font-size="11">Week 1 (1–7 Nov)</text>
+              </g>
+
+              <!-- Week 2 (8–14 Nov) -->
+              <g transform="translate(360,0)">
+                <!-- est. ($920) -->
+                <rect x="0" y="132" width="44" height="73" fill="#3B9A8C"></rect>
+                <rect x="0" y="97" width="44" height="34" fill="#5B8FB9"></rect>
+                <rect x="0" y="84" width="44" height="12" fill="#6BA38A"></rect>
+                <rect x="0" y="65" width="44" height="18" fill="#7E88C9"></rect>
+                <rect x="0" y="60" width="44" height="4" fill="#9E7BB5"></rect>
+                <rect x="0" y="56" width="44" height="3" fill="#7A8291"></rect>
+                <text x="22" y="220" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">est.</text>
+
+                <!-- billed -->
+                <rect x="52" y="139" width="44" height="66" fill="#3B9A8C"></rect>
+                <rect x="52" y="104" width="44" height="34" fill="#5B8FB9"></rect>
+                <rect x="52" y="91" width="44" height="12" fill="#6BA38A"></rect>
+                <rect x="52" y="76" width="44" height="14" fill="#7E88C9"></rect>
+                <rect x="52" y="71" width="44" height="4" fill="#9E7BB5"></rect>
+                <rect x="52" y="67" width="44" height="3" fill="#7A8291"></rect>
+                <rect x="52" y="50" width="44" height="16" fill="url(#unattributedHatch)" stroke="#859490" stroke-width="0.5"></rect>
+                <text x="74" y="220" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">billed</text>
+                <text x="48" y="237" text-anchor="middle" fill="#DCE3F2" font-family="Commissioner, sans-serif" font-size="11">Week 2 (8–14 Nov)</text>
+              </g>
+
+              <!-- Week 3 (15–21 Nov) -->
+              <g transform="translate(590,0)">
+                <!-- est. ($1,060) -->
+                <rect x="0" y="121" width="44" height="84" fill="#3B9A8C"></rect>
+                <rect x="0" y="81" width="44" height="39" fill="#5B8FB9"></rect>
+                <rect x="0" y="66" width="44" height="14" fill="#6BA38A"></rect>
+                <rect x="0" y="45" width="44" height="20" fill="#7E88C9"></rect>
+                <rect x="0" y="40" width="44" height="4" fill="#9E7BB5"></rect>
+                <rect x="0" y="35" width="44" height="4" fill="#7A8291"></rect>
+                <text x="22" y="220" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">est.</text>
+
+                <!-- billed -->
+                <rect x="52" y="130" width="44" height="75" fill="#3B9A8C"></rect>
+                <rect x="52" y="90" width="44" height="39" fill="#5B8FB9"></rect>
+                <rect x="52" y="75" width="44" height="14" fill="#6BA38A"></rect>
+                <rect x="52" y="58" width="44" height="16" fill="#7E88C9"></rect>
+                <rect x="52" y="53" width="44" height="4" fill="#9E7BB5"></rect>
+                <rect x="52" y="48" width="44" height="4" fill="#7A8291"></rect>
+                <rect x="52" y="26" width="44" height="21" fill="url(#unattributedHatch)" stroke="#859490" stroke-width="0.5"></rect>
+                <text x="74" y="220" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">billed</text>
+                <text x="48" y="237" text-anchor="middle" fill="#DCE3F2" font-family="Commissioner, sans-serif" font-size="11">Week 3 (15–21 Nov)</text>
+              </g>
+
+              <!-- Week 4 (22–28 Nov) -->
+              <g transform="translate(820,0)">
+                <!-- est. ($850) -->
+                <rect x="0" y="138" width="44" height="67" fill="#3B9A8C"></rect>
+                <rect x="0" y="105" width="44" height="32" fill="#5B8FB9"></rect>
+                <rect x="0" y="93" width="44" height="11" fill="#6BA38A"></rect>
+                <rect x="0" y="76" width="44" height="16" fill="#7E88C9"></rect>
+                <rect x="0" y="71" width="44" height="4" fill="#9E7BB5"></rect>
+                <rect x="0" y="67" width="44" height="3" fill="#7A8291"></rect>
+                <text x="22" y="220" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">est.</text>
+
+                <!-- billed -->
+                <rect x="52" y="144" width="44" height="61" fill="#3B9A8C"></rect>
+                <rect x="52" y="111" width="44" height="32" fill="#5B8FB9"></rect>
+                <rect x="52" y="99" width="44" height="11" fill="#6BA38A"></rect>
+                <rect x="52" y="86" width="44" height="12" fill="#7E88C9"></rect>
+                <rect x="52" y="81" width="44" height="4" fill="#9E7BB5"></rect>
+                <rect x="52" y="77" width="44" height="3" fill="#7A8291"></rect>
+                <rect x="52" y="61" width="44" height="15" fill="url(#unattributedHatch)" stroke="#859490" stroke-width="0.5"></rect>
+                <text x="74" y="220" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">billed</text>
+                <text x="48" y="237" text-anchor="middle" fill="#DCE3F2" font-family="Commissioner, sans-serif" font-size="11">Week 4 (22–28 Nov)</text>
+              </g>
+
+              <!-- Week 5 (29–30 Nov) -->
+              <g transform="translate(1050,0)">
+                <!-- est. ($292) -->
+                <rect x="0" y="182" width="44" height="23" fill="#3B9A8C"></rect>
+                <rect x="0" y="170" width="44" height="11" fill="#5B8FB9"></rect>
+                <rect x="0" y="165" width="44" height="4" fill="#6BA38A"></rect>
+                <rect x="0" y="159" width="44" height="5" fill="#7E88C9"></rect>
+                <rect x="0" y="156" width="44" height="2" fill="#9E7BB5"></rect>
+                <rect x="0" y="153" width="44" height="2" fill="#7A8291"></rect>
+                <text x="22" y="220" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">est.</text>
+
+                <!-- billed -->
+                <rect x="52" y="184" width="44" height="21" fill="#3B9A8C"></rect>
+                <rect x="52" y="172" width="44" height="11" fill="#5B8FB9"></rect>
+                <rect x="52" y="167" width="44" height="4" fill="#6BA38A"></rect>
+                <rect x="52" y="162" width="44" height="4" fill="#7E88C9"></rect>
+                <rect x="52" y="159" width="44" height="2" fill="#9E7BB5"></rect>
+                <rect x="52" y="156" width="44" height="2" fill="#7A8291"></rect>
+                <rect x="52" y="147" width="44" height="8" fill="url(#unattributedHatch)" stroke="#859490" stroke-width="0.5"></rect>
+                <text x="74" y="220" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">billed</text>
+                <text x="48" y="237" text-anchor="middle" fill="#DCE3F2" font-family="Commissioner, sans-serif" font-size="11">Week 5 (29–30 Nov)</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Bottom Split: Left 64% Table | Right 36% Two Stacked Cards -->
+        <div class="grid grid-cols-12 gap-md items-start">
+
+          <!-- Left 64% (~8 cols): By service · November -->
+          <section class="col-span-8 rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">By service · November</h2>
+              <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">6 services</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant text-on-surface-variant">
+                    <th class="py-xs pr-sm font-label text-label-sm" data-design-text-token="label-sm">Service</th>
+                    <th class="py-xs px-sm font-label text-label-sm" data-design-text-token="label-sm">Usage</th>
+                    <th class="py-xs px-sm font-label text-label-sm text-right" data-design-text-token="label-sm">Estimated</th>
+                    <th class="py-xs px-sm font-label text-label-sm text-right" data-design-text-token="label-sm">Billed</th>
+                    <th class="py-xs px-sm font-label text-label-sm text-right" data-design-text-token="label-sm">Difference</th>
+                    <th class="py-xs pl-sm font-label text-label-sm" data-design-text-token="label-sm">Likely reason</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <!-- Google Cloud -->
+                  <tr class="align-top">
+                    <td class="py-sm pr-sm">
+                      <span class="inline-flex items-center gap-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                        <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background-color:#3B9A8C"></span>
+                        Google Cloud
+                      </span>
+                    </td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1,640 GPU hours</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$1,968.00</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$1,771.20</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-success text-right tabular-nums" data-design-text-token="mono-sm">−$196.80 (−10%)</td>
+                    <td class="py-sm pl-sm">
+                      <div class="flex flex-col items-start gap-xs">
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">committed-use discount</span>
+                        <button type="button" class="inline-flex items-center h-6 px-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright">
+                          <span class="font-label text-label-sm" data-design-text-token="label-sm">Set adjustment of −10%</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- AWS -->
+                  <tr class="align-top">
+                    <td class="py-sm pr-sm">
+                      <span class="inline-flex items-center gap-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                        <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background-color:#5B8FB9"></span>
+                        AWS
+                      </span>
+                    </td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">520 GPU hours</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$936.00</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$936.00</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">$0.00</td>
+                    <td class="py-sm pl-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">—</td>
+                  </tr>
+
+                  <!-- Node provider -->
+                  <tr class="align-top">
+                    <td class="py-sm pr-sm">
+                      <span class="inline-flex items-center gap-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                        <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background-color:#6BA38A"></span>
+                        Node provider
+                      </span>
+                    </td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">410 GPU hours</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$328.00</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$331.40</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">+$3.40</td>
+                    <td class="py-sm pl-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">billed by the minute, rounded up</td>
+                  </tr>
+
+                  <!-- Claude -->
+                  <tr class="align-top">
+                    <td class="py-sm pr-sm">
+                      <span class="inline-flex items-center gap-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                        <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background-color:#7E88C9"></span>
+                        Claude
+                      </span>
+                    </td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">31.2 million tokens</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$486.40</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$372.30</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-amber text-right tabular-nums" data-design-text-token="mono-sm">−$114.10 (−23%)</td>
+                    <td class="py-sm pl-sm">
+                      <div class="flex flex-col items-start gap-xs">
+                        <span class="inline-flex items-center gap-xs font-body text-body-sm text-amber" data-design-text-token="body-sm">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+                          Warning: price entered by hand may be out of date
+                        </span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">billed amounts imply $3.85 per million tokens in</span>
+                        <button type="button" class="inline-flex items-center h-6 px-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright">
+                          <span class="font-label text-label-sm" data-design-text-token="label-sm">Use this price</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- OpenAI -->
+                  <tr class="align-top">
+                    <td class="py-sm pr-sm">
+                      <span class="inline-flex items-center gap-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                        <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background-color:#9E7BB5"></span>
+                        OpenAI
+                      </span>
+                    </td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">8.4 million tokens</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$96.20</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$95.40</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">−$0.80</td>
+                    <td class="py-sm pl-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">—</td>
+                  </tr>
+
+                  <!-- Object storage -->
+                  <tr class="align-top">
+                    <td class="py-sm pr-sm">
+                      <span class="inline-flex items-center gap-xs font-body text-body-md text-on-surface" data-design-text-token="body-md">
+                        <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background-color:#7A8291"></span>
+                        Object storage
+                      </span>
+                    </td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4,260 GB-months</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$97.80</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">$97.80</td>
+                    <td class="py-sm px-sm font-mono text-mono-sm text-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">$0.00</td>
+                    <td class="py-sm pl-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">—</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr class="border-t-2 border-outline-variant bg-surface-container-low">
+                    <td class="py-sm pr-sm font-label text-label-md text-on-surface" data-design-text-token="label-md">Total</td>
+                    <td class="py-sm px-sm"></td>
+                    <td class="py-sm px-sm font-mono text-mono-md text-on-surface text-right tabular-nums" data-design-text-token="mono-md">$3,912.40</td>
+                    <td class="py-sm px-sm font-mono text-mono-md text-on-surface text-right tabular-nums" data-design-text-token="mono-md">$3,604.10</td>
+                    <td class="py-sm px-sm font-mono text-mono-md text-success text-right tabular-nums" data-design-text-token="mono-md">−$308.30</td>
+                    <td class="py-sm pl-sm"></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </section>
+
+          <!-- Right 36% (~4 cols): Two Stacked Cards -->
+          <div class="col-span-4 flex flex-col gap-md">
+
+            <!-- Card 1: Billed, but not started by EpochMirror -->
+            <section class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Billed, but not started by EpochMirror</h2>
+                <span class="font-mono text-mono-sm text-amber tabular-nums" data-design-text-token="mono-sm">$486.20</span>
+              </div>
+
+              <ul class="divide-y divide-outline-variant">
+                <li class="py-xs flex items-center justify-between gap-sm">
+                  <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">Google Cloud · machine gpu-debug-7 · no label</span>
+                  <span class="font-mono text-mono-xs text-on-surface tabular-nums shrink-0" data-design-text-token="mono-xs">$402.00</span>
+                </li>
+                <li class="py-xs flex items-center justify-between gap-sm">
+                  <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">AWS · data transfer out</span>
+                  <span class="font-mono text-mono-xs text-on-surface tabular-nums shrink-0" data-design-text-token="mono-xs">$61.80</span>
+                </li>
+                <li class="py-xs flex items-center justify-between gap-sm">
+                  <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">Google Cloud · snapshot disk</span>
+                  <span class="font-mono text-mono-xs text-on-surface tabular-nums shrink-0" data-design-text-token="mono-xs">$22.40</span>
+                </li>
+              </ul>
+
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                These are on the same accounts and are not in the estimate.
+              </p>
+
+              <div>
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-7 px-md rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Write a rule on this</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Card 2: Sources -->
+            <section class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Sources</h2>
+
+              <ul class="divide-y divide-outline-variant">
+                <li class="py-xs flex items-center justify-between gap-sm">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Google Cloud · prices fetched today · billed through 9 Dec</span>
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm text-success shrink-0" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>OK
+                  </span>
+                </li>
+                <li class="py-xs flex items-center justify-between gap-sm">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">AWS · prices fetched today · billed through 10 Dec</span>
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm text-success shrink-0" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>OK
+                  </span>
+                </li>
+                <li class="py-xs flex items-center justify-between gap-sm">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Node provider · prices fetched today · billed through 11 Dec</span>
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm text-success shrink-0" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>OK
+                  </span>
+                </li>
+                <li class="py-xs flex items-center justify-between gap-sm">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Claude · price entered by hand · usage report through 11 Dec</span>
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm text-amber shrink-0" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>Warning
+                  </span>
+                </li>
+                <li class="py-xs flex items-center justify-between gap-sm">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">OpenAI · price entered by hand · usage report through 11 Dec</span>
+                  <span class="inline-flex items-center gap-xs font-label text-label-sm text-success shrink-0" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>OK
+                  </span>
+                </li>
+              </ul>
+            </section>
+
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+
+
+</body></html>

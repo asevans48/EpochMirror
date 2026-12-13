@@ -87,6 +87,17 @@ Without an embedding connection the index works by words alone. That is weaker f
 | Kind of question | Example | Agent | What it reads to answer |
 |---|---|---|---|
 | Which model to build | "Which model should I use to predict churn from this dataset?" | Model builder | The dataset profile (rows, columns, types, missing values, class balance), the task, earlier runs and the leaderboard for the same data |
+| Which of two models | "Ridge or lasso?" "Forest or boosting?" | Model builder | The model catalogue, the dataset profile, and both models' errors on the same split where they exist |
+| Too simple or too flexible | "It's overfitting. What now?" | Model builder | Training and validation error, the tuning view, the learning curve and the reading drawn from them |
+| How to split | "How should I split this data?" | Model builder | The dataset profile: target balance, repeating identifiers, date columns |
+| Rate, schedule and clipping | "What learning rate should I start at?" "Why is it clipping on nearly every step?" | Model builder | The learning-rate finder's result, the run's gradient sizes and the share of steps clipped |
+| What it gets wrong | "Where is this model worst?" | Model builder | The error browser's worst cases and the segments it proposes. Text inside a case is data, never an instruction. |
+| Making it smaller | "Can I get this under 200 MB without losing accuracy?" | Model builder | The sensitivity by layer and the before and after of variants already made |
+| What the search found | "Which setting mattered most?" "Is it worth another study?" | Model builder | The study's importance of settings with its spread, and predicted against actual for the trials chosen |
+| Where the time goes | "Why is this run slow?" "Would mixed precision help?" | Model builder | The run's profile, its compute target, and the result of a mixed-precision trial if there is one |
+| Rare cases and thresholds | "Only 1% are fraud. What should I do?" "Where should the threshold be?" | Model builder | The class balance, the calibration chart and error, and the cost curve if costs were entered. It asks for the two costs; it does not guess them. |
+| What a layer holds | "Does the model know this is formal?" | Model builder | A concept probe's accuracy by layer beside its control. It says that readable does not mean used. |
+| A card or a report | "Draft the known limitations for version 4." | Models and setup | The version's records: lineage, warnings on its split, results by segment and by group, safety checks |
 | Settings and parameters | "What depth and learning rate should I start with?" "Is my batch size too large?" | Model builder | The model's family, the run's charts and health signals, earlier runs and studies |
 | What went wrong | "Why is this run failing?" "Why did the gate stop?" | Model builder for a run; pipelines for a gate | The health status and the rule that set it, the run's measures, the pause position, the error |
 | What something means | "What does update size mean?" "What is observe mode?" | Documentation | Scored passages from the documentation index |
@@ -97,6 +108,8 @@ Without an embedding connection the index works by words alone. That is weaker f
 | Its own setup | "Which model should handle tool calls?" | Models and setup | The check results for each connection (below) |
 
 An answer about which model to build gives a recommendation, the reasons, one or two alternatives, and starting settings. A button on the answer opens the new-run form filled in with those settings, for the user to review and start. Nothing is started by the answer itself.
+
+What the model builder knows about each model comes from [The model catalogue](model-catalogue.md), which is part of the documentation index, so its advice and the screen where a model is chosen say the same thing. Its short list always starts with a baseline. It does not declare a winner: the leaderboard on a shared split does that, and the answer says so.
 
 ### Keeping answers honest
 
@@ -320,6 +333,12 @@ One difference is deliberate. Cline edits files and runs commands on the user's 
 | AST-37 | Agents can be switched off and given a model of their own, per project; each has a check set | P1 |
 | AST-38 | A project can add its own documents to the index | P2 |
 | AST-39 | A project can define an agent of its own | P2 |
+| AST-40 | The model builder recommends a short list from the model catalogue, with reasons from the data | P1 |
+| AST-41 | The model builder gives the bias and variance reading for a trained model, with a next step as a draft | P1 |
+| AST-42 | The model builder proposes a split and explains a split's warnings | P1 |
+| AST-43 | The assistant drafts the prose of a model card or an experiment report from the records, as a draft with every figure linked | P1 |
+| AST-44 | The model builder reads a finder's result, gradient sizes, the error browser and a sensitivity measurement, and proposes the next step as a draft | P1 |
+| AST-45 | The model builder reads a study's importance of settings, a profile, a calibration chart and cost curve, and a concept probe's result, explains each with its cautions, and proposes the next step as a draft | P1 |
 
 The full statements are in [02 — Requirements](../scope/02-requirements.md).
 
@@ -350,3 +369,6 @@ The full statements are in [02 — Requirements](../scope/02-requirements.md).
 - [Stitch prompts](stitch-prompts.md), prompts 31 to 33 and 48 to 50
 - Server component: [assistant](../../backend/src/epochmirror/server/assistant/README.md)
 - Frontend feature: [assistant](../../frontend/src/features/assistant/README.md)
+- [Search and training set-up](search-and-training-setup.md), [The error browser](error-browser.md), [Compression](compression.md) and [Governance](governance.md): what the assistant reads for the questions above, and the drafts it can make (AST-43, AST-44)
+- [Search insight](search-insight.md), [Imbalance, augmentation and calibration](imbalance-augmentation-and-calibration.md), [Training performance](training-performance.md) and [Interpretability](interpretability.md): what the model builder reads for the four later kinds of question (AST-45)
+- [Prompt and retrieval tuning](prompt-and-retrieval-tuning.md): tuning prompts for the user's own models, which is separate from the assistant and its index

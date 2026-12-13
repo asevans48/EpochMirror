@@ -1,0 +1,714 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EpochMirror — Gradient Boosting Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4FDBC8',
+        'on-primary': '#003731',
+        'primary-container': '#005048',
+        'on-primary-container': '#71F8E4',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#3C0091',
+        'secondary-container': '#5516BE',
+        'on-secondary-container': '#E9DDFF',
+        'tertiary': '#FFB95F',
+        'on-tertiary': '#472A00',
+        'tertiary-container': '#653E00',
+        'on-tertiary-container': '#FFDDB8',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'teal': '#4FDBC8',
+        'on-teal': '#003731',
+        'teal-container': '#005048',
+        'on-teal-container': '#71F8E4',
+        'amber': '#FFB95F',
+        'on-amber': '#472A00',
+        'amber-container': '#653E00',
+        'on-amber-container': '#FFDDB8',
+        'violet': '#D0BCFF',
+        'on-violet': '#3C0091',
+        'violet-container': '#5516BE',
+        'on-violet-container': '#E9DDFF',
+        'background': '#0D141E',
+        'on-background': '#DCE3F2',
+        'surface': '#0D141E',
+        'surface-dim': '#070E19',
+        'surface-bright': '#333A45',
+        'surface-container-lowest': '#070E19',
+        'surface-container-low': '#151C27',
+        'surface-container': '#19202B',
+        'surface-container-high': '#232A35',
+        'surface-container-highest': '#2E3541',
+        'on-surface': '#DCE3F2',
+        'surface-variant': '#2A313C',
+        'on-surface-variant': '#A5ABBA',
+        'outline': '#859490',
+        'outline-variant': '#2E3541',
+        'inverse-surface': '#DCE3F2',
+        'inverse-on-surface': '#151C27',
+        'inverse-primary': '#006B5F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-toggle': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] w-full flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Bar (Full Width, matching MainWorkspace) -->
+    <header class="h-12 w-full bg-surface-container-low border-b border-outline-variant px-md flex items-center justify-between gap-sm shrink-0">
+      <!-- Left: Wordmark + Run Selector + Status + Compute -->
+      <div class="flex items-center gap-sm shrink-0">
+        <div class="flex items-center gap-xs pr-sm border-r border-outline-variant">
+          <span class="material-symbols-outlined text-[18px] text-teal" aria-hidden="true">deployed_code</span>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">EpochMirror</span>
+        </div>
+
+        <button type="button" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+          <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">gbm-churn · training</span>
+          <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+        </button>
+
+        <!-- COMPONENT: badge-warning -->
+        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs h-7 px-sm rounded-full bg-amber-container text-on-amber-container border border-amber">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber"></span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Paused</span>
+        </span>
+
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container-high text-on-surface-variant border border-outline-variant">
+          <span class="font-mono text-mono-xs" data-design-text-token="mono-xs">docker-local · cpu</span>
+        </span>
+      </div>
+
+      <!-- Centre: Transport Controls + Step By (Round, Split, Interval) -->
+      <div class="flex items-center gap-sm shrink-0">
+        <div class="flex items-center gap-xs" role="group" aria-label="Execution transport controls">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Resume" aria-label="Resume" class="inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]">play_arrow</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Pause" aria-label="Pause" class="inline-flex items-center justify-center w-7 h-7 rounded bg-amber-container text-on-amber-container border border-amber transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]">pause</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Step" aria-label="Step" class="inline-flex items-center justify-center w-7 h-7 rounded bg-teal-container text-on-teal-container border border-teal hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]">step_into</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" title="Stop" aria-label="Stop" class="inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container text-on-surface border border-outline-variant hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]">stop</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-xs pl-xs border-l border-outline-variant">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Step by</span>
+          <div class="inline-flex items-center h-7 rounded bg-surface-container-lowest border border-outline-variant p-0.5" role="group" aria-label="Step granularity">
+            <button type="button" class="px-sm h-6 rounded-sm bg-teal-container text-on-teal-container font-label text-label-sm" data-design-text-token="label-sm">Round</button>
+            <button type="button" class="px-sm h-6 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Split</button>
+            <button type="button" class="px-sm h-6 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Interval</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right of Centre: Position Readout -->
+      <div class="hidden xl:flex items-center h-7 px-sm rounded bg-surface-container-lowest border border-outline-variant min-w-0">
+        <span class="font-mono text-mono-xs text-teal tabular-nums whitespace-nowrap" data-design-text-token="mono-xs">Round 37 of 200</span>
+      </div>
+
+      <!-- Right: Snapshot, Rewind, Alerts Bell, Assistant Question Box -->
+      <div class="flex items-center gap-xs shrink-0">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center h-7 px-sm rounded bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Snapshot</span>
+        </button>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-7 px-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Rewind</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" title="Sync to external repository" aria-label="Sync to external repository" class="inline-flex items-center justify-center gap-xs h-7 px-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[15px] text-teal" aria-hidden="true">sync</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Sync</span>
+        </button>
+
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" title="See error as a parameter changes" aria-label="Tune — See error as a parameter changes" class="inline-flex items-center justify-center h-7 px-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Tune</span>
+        </button>
+
+        <div class="flex items-center gap-xs pl-xs border-l border-outline-variant">
+          <button type="button" aria-label="Alerts (3)" class="relative inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[16px] h-[16px] px-xs rounded-full bg-error-container text-on-error-container">
+              <span class="font-mono text-mono-xs tabular-nums" data-design-text-token="mono-xs">3</span>
+            </span>
+          </button>
+
+          <button type="button" class="w-[220px] 2xl:w-[280px] h-7 px-sm rounded bg-surface-container-lowest border border-outline-variant hover:border-outline flex items-center justify-between gap-xs transition-colors duration-state-change">
+            <span class="flex items-center gap-xs text-on-surface-variant min-w-0">
+              <span class="material-symbols-outlined text-[15px] text-teal shrink-0" aria-hidden="true">auto_awesome</span>
+              <span class="font-body text-body-sm truncate" data-design-text-token="body-sm">Ask about your models…</span>
+            </span>
+            <kbd class="font-mono text-mono-xs text-on-surface-variant px-xs py-0.5 rounded-sm bg-surface-container border border-outline-variant shrink-0" data-design-text-token="mono-xs">Ctrl K</kbd>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workbench Area -->
+    <div class="flex-1 flex min-h-0">
+
+      <!-- Far Left: 56px Navigation Rail (Workspace selected) -->
+      <nav aria-label="Primary navigation" class="w-[56px] shrink-0 bg-surface-container-low border-r border-outline-variant py-sm flex flex-col items-center gap-xs">
+        <a href="#home" title="Home" aria-label="Home" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">home</span>
+        </a>
+        <a href="#dashboard" title="Dashboard" aria-label="Dashboard" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        </a>
+        <a href="#runs" title="Runs" aria-label="Runs" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">play_circle</span>
+        </a>
+        <a href="#workspace" title="Workspace" aria-label="Workspace" aria-current="page" class="w-10 h-10 rounded flex items-center justify-center bg-teal-container text-on-teal-container border border-teal">
+          <span class="material-symbols-outlined text-[20px]">account_tree</span>
+        </a>
+        <a href="#playground" title="Playground" aria-label="Playground" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">chat</span>
+        </a>
+        <a href="#gym" title="Gym" aria-label="Gym" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+        </a>
+        <a href="#evaluation" title="Evaluation" aria-label="Evaluation" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">fact_check</span>
+        </a>
+        <a href="#data" title="Data" aria-label="Data" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">database</span>
+        </a>
+        <a href="#registry" title="Registry" aria-label="Registry" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+        </a>
+        <a href="#compute" title="Compute" aria-label="Compute" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">memory</span>
+        </a>
+        <a href="#pipelines" title="Pipelines" aria-label="Pipelines" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">alt_route</span>
+        </a>
+        <a href="#billing" title="Billing" aria-label="Billing" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+        </a>
+        <div class="flex-1"></div>
+        <a href="#settings" title="Settings" aria-label="Settings" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+        </a>
+        <button type="button" title="Dana Okafor (Account / Sign out)" aria-label="User account menu" class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant hover:border-teal flex items-center justify-center text-on-surface transition-colors duration-state-change">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">DO</span>
+        </button>
+      </nav>
+
+      <!-- Workspace Columns + Bottom Timeline -->
+      <div class="flex-1 flex flex-col min-w-0">
+
+        <!-- Upper 3-Panel Row -->
+        <div class="flex-1 flex min-h-0">
+
+          <!-- Left Panel (240px): Rounds & Breakpoints -->
+          <aside class="w-[240px] shrink-0 bg-surface-container-low border-r border-outline-variant flex flex-col">
+            <!-- Section: Rounds (1 to 37, Round 37 selected) -->
+            <section class="p-md border-b border-outline-variant flex flex-col gap-sm flex-1 min-h-0">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Rounds</h2>
+                <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">1–37</span>
+              </div>
+
+              <div class="flex items-center justify-between text-on-surface-variant pb-xs border-b border-outline-variant">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Round</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Val error</span>
+              </div>
+
+              <ul class="flex flex-col gap-xs overflow-y-auto pr-xs">
+                <li>
+                  <button type="button" class="w-full px-sm py-xs rounded bg-surface-container-high border border-teal flex items-center justify-between gap-sm">
+                    <span class="font-mono text-mono-sm text-teal tabular-nums" data-design-text-token="mono-sm">Round 37</span>
+                    <div class="flex items-center gap-xs">
+                      <div class="w-12 h-1.5 rounded-sm bg-surface-container-lowest overflow-hidden">
+                        <div class="h-full bg-teal" style="width: 38%"></div>
+                      </div>
+                      <span class="font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">0.214</span>
+                    </div>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="w-full px-sm py-xs rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant flex items-center justify-between gap-sm">
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">Round 36</span>
+                    <div class="flex items-center gap-xs">
+                      <div class="w-12 h-1.5 rounded-sm bg-surface-container-lowest overflow-hidden">
+                        <div class="h-full bg-outline" style="width: 40%"></div>
+                      </div>
+                      <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.217</span>
+                    </div>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="w-full px-sm py-xs rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant flex items-center justify-between gap-sm">
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">Round 35</span>
+                    <div class="flex items-center gap-xs">
+                      <div class="w-12 h-1.5 rounded-sm bg-surface-container-lowest overflow-hidden">
+                        <div class="h-full bg-outline" style="width: 42%"></div>
+                      </div>
+                      <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.221</span>
+                    </div>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="w-full px-sm py-xs rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant flex items-center justify-between gap-sm">
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">Round 34</span>
+                    <div class="flex items-center gap-xs">
+                      <div class="w-12 h-1.5 rounded-sm bg-surface-container-lowest overflow-hidden">
+                        <div class="h-full bg-outline" style="width: 45%"></div>
+                      </div>
+                      <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.226</span>
+                    </div>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="w-full px-sm py-xs rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant flex items-center justify-between gap-sm">
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">Round 33</span>
+                    <div class="flex items-center gap-xs">
+                      <div class="w-12 h-1.5 rounded-sm bg-surface-container-lowest overflow-hidden">
+                        <div class="h-full bg-outline" style="width: 48%"></div>
+                      </div>
+                      <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.230</span>
+                    </div>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="w-full px-sm py-xs rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant flex items-center justify-between gap-sm">
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">Round 32</span>
+                    <div class="flex items-center gap-xs">
+                      <div class="w-12 h-1.5 rounded-sm bg-surface-container-lowest overflow-hidden">
+                        <div class="h-full bg-outline" style="width: 52%"></div>
+                      </div>
+                      <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.236</span>
+                    </div>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="w-full px-sm py-xs rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant flex items-center justify-between gap-sm">
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">Round 31</span>
+                    <div class="flex items-center gap-xs">
+                      <div class="w-12 h-1.5 rounded-sm bg-surface-container-lowest overflow-hidden">
+                        <div class="h-full bg-outline" style="width: 56%"></div>
+                      </div>
+                      <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.242</span>
+                    </div>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="w-full px-sm py-xs rounded bg-surface-container hover:bg-surface-container-high border border-outline-variant flex items-center justify-between gap-sm">
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">Round 30</span>
+                    <div class="flex items-center gap-xs">
+                      <div class="w-12 h-1.5 rounded-sm bg-surface-container-lowest overflow-hidden">
+                        <div class="h-full bg-outline" style="width: 60%"></div>
+                      </div>
+                      <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.249</span>
+                    </div>
+                  </button>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Section: Breakpoints -->
+            <section class="p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Breakpoints</h2>
+                <button type="button" class="font-label text-label-md text-teal hover:underline" data-design-text-token="label-md">Add</button>
+              </div>
+
+              <ul class="flex flex-col gap-sm">
+                <li class="flex items-start gap-sm">
+                  <input type="checkbox" checked id="bp-val-rise" class="mt-0.5 w-3.5 h-3.5 rounded-sm bg-surface-container-lowest border-outline text-teal focus:ring-0">
+                  <label for="bp-val-rise" class="font-body text-body-sm text-on-surface cursor-pointer" data-design-text-token="body-sm">validation error rises 3 rounds running</label>
+                </li>
+              </ul>
+            </section>
+          </aside>
+
+          <!-- Centre Panel: Tree added in round 37 (Depth 3 Decision Tree) -->
+          <main class="flex-1 bg-surface p-lg flex flex-col min-w-0 overflow-y-auto">
+            <div class="flex items-center justify-between mb-md">
+              <div class="flex items-center gap-sm">
+                <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Tree added in round 37</h1>
+                <span class="font-mono text-mono-xs text-on-surface-variant px-xs py-0.5 rounded bg-surface-container border border-outline-variant" data-design-text-token="mono-xs">depth 3 · 8 leaves</span>
+              </div>
+              <span class="inline-flex items-center gap-xs font-label text-label-sm text-teal" data-design-text-token="label-sm">
+                <span class="w-2 h-2 rounded-sm border border-teal bg-teal-container"></span>Most recent split
+              </span>
+            </div>
+
+            <!-- Decision Tree Diagram (Top-Down) -->
+            <div class="flex-1 flex flex-col items-center justify-center bg-surface-container-low border border-outline-variant rounded p-md relative min-h-[420px]">
+              <svg viewBox="0 0 760 390" class="w-full h-full max-w-[760px]" aria-label="Decision tree added in round 37">
+                <!-- Edges Depth 0 -> Depth 1 -->
+                <path d="M 380 48 L 380 70 L 195 70 L 195 92" fill="none" stroke="#859490" stroke-width="1.5"></path>
+                <path d="M 380 48 L 380 70 L 565 70 L 565 92" fill="none" stroke="#859490" stroke-width="1.5"></path>
+                <text x="275" y="65" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">yes</text>
+                <text x="470" y="65" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">no</text>
+
+                <!-- Edges Depth 1 -> Depth 2 -->
+                <path d="M 195 140 L 195 162 L 100 162 L 100 184" fill="none" stroke="#4FDBC8" stroke-width="1.5"></path>
+                <path d="M 195 140 L 195 162 L 290 162 L 290 184" fill="none" stroke="#859490" stroke-width="1.5"></path>
+                <path d="M 565 140 L 565 162 L 470 162 L 470 184" fill="none" stroke="#859490" stroke-width="1.5"></path>
+                <path d="M 565 140 L 565 162 L 660 162 L 660 184" fill="none" stroke="#859490" stroke-width="1.5"></path>
+
+                <!-- Edges Depth 2 -> Depth 3 Leaves -->
+                <path d="M 100 242 L 100 272 L 54 272 L 54 300" fill="none" stroke="#4FDBC8" stroke-width="1.5"></path>
+                <path d="M 100 242 L 100 272 L 146 272 L 146 300" fill="none" stroke="#4FDBC8" stroke-width="1.5"></path>
+                <path d="M 290 242 L 290 272 L 244 272 L 244 300" fill="none" stroke="#859490" stroke-width="1.5"></path>
+                <path d="M 290 242 L 290 272 L 336 272 L 336 300" fill="none" stroke="#859490" stroke-width="1.5"></path>
+                <path d="M 470 242 L 470 272 L 424 272 L 424 300" fill="none" stroke="#859490" stroke-width="1.5"></path>
+                <path d="M 470 242 L 470 272 L 516 272 L 516 300" fill="none" stroke="#859490" stroke-width="1.5"></path>
+                <path d="M 660 242 L 660 272 L 614 272 L 614 300" fill="none" stroke="#859490" stroke-width="1.5"></path>
+                <path d="M 660 242 L 660 272 L 706 272 L 706 300" fill="none" stroke="#859490" stroke-width="1.5"></path>
+
+                <!-- Depth 0: Root -->
+                <rect x="295" y="10" width="170" height="38" rx="4" fill="#232A35" stroke="#2E3541" stroke-width="1"></rect>
+                <text x="380" y="33" text-anchor="middle" fill="#DCE3F2" font-family="Spline Sans Mono, monospace" font-size="12">tenure &lt; 12</text>
+
+                <!-- Depth 1 -->
+                <rect x="105" y="92" width="180" height="48" rx="4" fill="#232A35" stroke="#2E3541" stroke-width="1"></rect>
+                <text x="195" y="114" text-anchor="middle" fill="#DCE3F2" font-family="Spline Sans Mono, monospace" font-size="12">monthly charge &gt; 70</text>
+                <text x="195" y="130" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">gain 18.4</text>
+
+                <rect x="475" y="92" width="180" height="48" rx="4" fill="#232A35" stroke="#2E3541" stroke-width="1"></rect>
+                <text x="565" y="114" text-anchor="middle" fill="#DCE3F2" font-family="Spline Sans Mono, monospace" font-size="12">support calls &gt; 2</text>
+                <text x="565" y="130" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">gain 11.2</text>
+
+                <!-- Depth 2: Most recent split has teal outline + paused here tag -->
+                <rect x="14" y="184" width="172" height="58" rx="4" fill="#232A35" stroke="#4FDBC8" stroke-width="2"></rect>
+                <rect x="52" y="175" width="96" height="16" rx="2" fill="#005048" stroke="#4FDBC8" stroke-width="1"></rect>
+                <text x="100" y="186" text-anchor="middle" fill="#71F8E4" font-family="Commissioner, sans-serif" font-size="10">paused here</text>
+                <text x="100" y="210" text-anchor="middle" fill="#DCE3F2" font-family="Spline Sans Mono, monospace" font-size="11">contract = monthly</text>
+                <text x="100" y="228" text-anchor="middle" fill="#4FDBC8" font-family="Spline Sans Mono, monospace" font-size="10">gain 9.8</text>
+
+                <rect x="204" y="184" width="172" height="58" rx="4" fill="#232A35" stroke="#2E3541" stroke-width="1"></rect>
+                <text x="290" y="210" text-anchor="middle" fill="#DCE3F2" font-family="Spline Sans Mono, monospace" font-size="11">tenure &lt; 4</text>
+                <text x="290" y="228" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">gain 6.1</text>
+
+                <rect x="384" y="184" width="172" height="58" rx="4" fill="#232A35" stroke="#2E3541" stroke-width="1"></rect>
+                <text x="470" y="210" text-anchor="middle" fill="#DCE3F2" font-family="Spline Sans Mono, monospace" font-size="11">monthly charge &gt; 95</text>
+                <text x="470" y="228" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">gain 5.4</text>
+
+                <rect x="574" y="184" width="172" height="58" rx="4" fill="#232A35" stroke="#2E3541" stroke-width="1"></rect>
+                <text x="660" y="210" text-anchor="middle" fill="#DCE3F2" font-family="Spline Sans Mono, monospace" font-size="11">payment = electronic</text>
+                <text x="660" y="228" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="10">gain 3.7</text>
+
+                <!-- Depth 3: 8 Leaves -->
+                <rect x="16" y="300" width="76" height="44" rx="4" fill="#003731" stroke="#4FDBC8" stroke-width="1"></rect>
+                <text x="54" y="320" text-anchor="middle" fill="#71F8E4" font-family="Spline Sans Mono, monospace" font-size="12">+0.14</text>
+                <text x="54" y="336" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">n=412</text>
+
+                <rect x="108" y="300" width="76" height="44" rx="4" fill="#19202B" stroke="#4FDBC8" stroke-width="1"></rect>
+                <text x="146" y="320" text-anchor="middle" fill="#DCE3F2" font-family="Spline Sans Mono, monospace" font-size="12">+0.08</text>
+                <text x="146" y="336" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">n=290</text>
+
+                <rect x="206" y="300" width="76" height="44" rx="4" fill="#19202B" stroke="#2E3541" stroke-width="1"></rect>
+                <text x="244" y="320" text-anchor="middle" fill="#DCE3F2" font-family="Spline Sans Mono, monospace" font-size="12">+0.05</text>
+                <text x="244" y="336" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">n=184</text>
+
+                <rect x="298" y="300" width="76" height="44" rx="4" fill="#19202B" stroke="#2E3541" stroke-width="1"></rect>
+                <text x="336" y="320" text-anchor="middle" fill="#DCE3F2" font-family="Spline Sans Mono, monospace" font-size="12">-0.03</text>
+                <text x="336" y="336" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">n=615</text>
+
+                <rect x="386" y="300" width="76" height="44" rx="4" fill="#19202B" stroke="#2E3541" stroke-width="1"></rect>
+                <text x="424" y="320" text-anchor="middle" fill="#DCE3F2" font-family="Spline Sans Mono, monospace" font-size="12">+0.11</text>
+                <text x="424" y="336" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">n=205</text>
+
+                <rect x="478" y="300" width="76" height="44" rx="4" fill="#19202B" stroke="#2E3541" stroke-width="1"></rect>
+                <text x="516" y="320" text-anchor="middle" fill="#DCE3F2" font-family="Spline Sans Mono, monospace" font-size="12">+0.02</text>
+                <text x="516" y="336" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">n=540</text>
+
+                <rect x="576" y="300" width="76" height="44" rx="4" fill="#19202B" stroke="#2E3541" stroke-width="1"></rect>
+                <text x="614" y="320" text-anchor="middle" fill="#DCE3F2" font-family="Spline Sans Mono, monospace" font-size="12">-0.05</text>
+                <text x="614" y="336" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">n=812</text>
+
+                <rect x="668" y="300" width="76" height="44" rx="4" fill="#19202B" stroke="#2E3541" stroke-width="1"></rect>
+                <text x="706" y="320" text-anchor="middle" fill="#DCE3F2" font-family="Spline Sans Mono, monospace" font-size="12">-0.09</text>
+                <text x="706" y="336" text-anchor="middle" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">n=1,190</text>
+              </svg>
+            </div>
+          </main>
+
+          <!-- Right Panel (360px): Inspector -->
+          <aside class="w-[360px] shrink-0 bg-surface-container-low border-l border-outline-variant flex flex-col">
+            <!-- Header + Tabs -->
+            <div class="px-md pt-sm border-b border-outline-variant flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Inspector</h2>
+                <span class="font-mono text-mono-xs text-teal" data-design-text-token="mono-xs">gbm-churn/round_37</span>
+              </div>
+
+              <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+                <div role="tablist" aria-label="Inspector tabs" class="flex items-center gap-md">
+                  <button role="tab" aria-selected="true" class="pb-sm border-b-2 border-teal text-on-surface">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Tree</span>
+                  </button>
+                  <button role="tab" aria-selected="false" class="pb-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Feature importance</span>
+                  </button>
+                  <button role="tab" aria-selected="false" class="pb-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Residuals</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inspector Content -->
+            <div class="p-md flex flex-col gap-md flex-1 overflow-y-auto">
+              <!-- Stats Grid -->
+              <div class="grid grid-cols-2 gap-xs">
+                <div class="rounded bg-surface-container border border-outline-variant p-sm flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">training error</span>
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">0.182</span>
+                </div>
+                <div class="rounded bg-surface-container border border-outline-variant p-sm flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">validation error</span>
+                  <span class="font-mono text-mono-md text-teal tabular-nums" data-design-text-token="mono-md">0.214</span>
+                </div>
+                <div class="rounded bg-surface-container border border-outline-variant p-sm flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">leaves</span>
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">8</span>
+                </div>
+                <div class="rounded bg-surface-container border border-outline-variant p-sm flex flex-col">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">depth</span>
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">3</span>
+                </div>
+              </div>
+
+              <!-- Bias–Variance Balance -->
+              <div class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-xs">
+                  <h3 class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">Bias–variance balance</h3>
+                  <span class="inline-flex items-center gap-xs text-success">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span class="font-label text-label-sm" data-design-text-token="label-sm">Balanced</span>
+                  </span>
+                </div>
+                <div class="w-full h-2.5 rounded-sm bg-surface-container-lowest border border-outline-variant relative overflow-hidden">
+                  <div class="absolute top-0 bottom-0 bg-teal-container" style="left: 38%; width: 24%"></div>
+                  <div class="absolute top-0 bottom-0 w-1.5 bg-teal" style="left: 48%"></div>
+                </div>
+                <div class="flex items-center justify-between text-on-surface-variant">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">High bias</span>
+                  <span class="font-label text-label-sm text-teal" data-design-text-token="label-sm">Balanced</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">High variance</span>
+                </div>
+                <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">gap 0.032 · depth 3, round 37</span>
+              </div>
+
+              <!-- Feature Importance So Far -->
+              <div class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+                <h3 class="font-headline text-label-lg text-on-surface" data-design-text-token="label-lg">Feature importance so far</h3>
+
+                <div class="flex flex-col gap-sm">
+                  <div class="flex flex-col gap-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">tenure</span>
+                      <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.41</span>
+                    </div>
+                    <div class="w-full h-2 rounded-sm bg-surface-container-lowest overflow-hidden">
+                      <div class="h-full bg-primary-container" style="width: 82%"></div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">monthly charge</span>
+                      <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.29</span>
+                    </div>
+                    <div class="w-full h-2 rounded-sm bg-surface-container-lowest overflow-hidden">
+                      <div class="h-full bg-primary-container" style="width: 58%"></div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">contract type</span>
+                      <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.19</span>
+                    </div>
+                    <div class="w-full h-2 rounded-sm bg-surface-container-lowest overflow-hidden">
+                      <div class="h-full bg-primary-container" style="width: 38%"></div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">support calls</span>
+                      <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.11</span>
+                    </div>
+                    <div class="w-full h-2 rounded-sm bg-surface-container-lowest overflow-hidden">
+                      <div class="h-full bg-primary-container" style="width: 22%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-col gap-xs pt-xs">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-xs h-8 px-md rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Add watch</span>
+                </button>
+
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-xs h-8 px-md rounded bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Predict with rounds 1 to 37</span>
+                </button>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+
+        <!-- Bottom Panel (200px tall, full width): Timeline (Rounds 0 to 200) -->
+        <section aria-label="Timeline" class="h-[200px] shrink-0 bg-surface-container-low border-t border-outline-variant px-lg py-sm flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-md">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Timeline</h2>
+              <span class="font-mono text-mono-xs text-teal tabular-nums" data-design-text-token="mono-xs">round 37 / 200</span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-xs text-teal" data-design-text-token="mono-xs">
+                <span class="w-3 h-0.5 bg-teal"></span>training error (0.182)
+              </span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-xs text-violet" data-design-text-token="mono-xs">
+                <span class="w-3 h-0.5 bg-violet"></span>validation error (0.214)
+              </span>
+            </div>
+            <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">snapshots every 10 rounds</span>
+          </div>
+
+          <div class="flex-1 w-full bg-surface-container-lowest border border-outline-variant rounded px-md py-xs flex items-center">
+            <svg viewBox="0 0 1300 132" class="w-full h-full" preserveAspectRatio="none" aria-label="Gradient boosting timeline from round 0 to 200">
+              <!-- Vertical grid ticks every 25 rounds (20 to 1260 => 6.2px per round) -->
+              <line x1="20" y1="10" x2="20" y2="110" stroke="#2E3541" stroke-width="1"></line>
+              <line x1="330" y1="10" x2="330" y2="110" stroke="#2E3541" stroke-width="1"></line>
+              <line x1="640" y1="10" x2="640" y2="110" stroke="#2E3541" stroke-width="1"></line>
+              <line x1="950" y1="10" x2="950" y2="110" stroke="#2E3541" stroke-width="1"></line>
+              <line x1="1260" y1="10" x2="1260" y2="110" stroke="#2E3541" stroke-width="1"></line>
+
+              <!-- Horizontal rail -->
+              <line x1="20" y1="92" x2="1260" y2="92" stroke="#2E3541" stroke-width="1.5"></line>
+              <line x1="20" y1="92" x2="249" y2="92" stroke="#4FDBC8" stroke-width="2"></line>
+
+              <!-- Validation error curve (0 to 37 => x=20 to x=249) -->
+              <polyline fill="none" stroke="#D0BCFF" stroke-width="1.5" points="20,18 82,36 144,50 206,60 249,65"></polyline>
+
+              <!-- Training error curve (0 to 37 => x=20 to x=249) -->
+              <polyline fill="none" stroke="#4FDBC8" stroke-width="1.5" points="20,22 82,42 144,58 206,70 249,76"></polyline>
+
+              <!-- Diamond snapshot markers every 10 rounds: 10 (82), 20 (144), 30 (206) -->
+              <polygon points="82,86 88,92 82,98 76,92" fill="#19202B" stroke="#DCE3F2" stroke-width="1.5"></polygon>
+              <text x="76" y="110" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">10</text>
+
+              <polygon points="144,86 150,92 144,98 138,92" fill="#19202B" stroke="#DCE3F2" stroke-width="1.5"></polygon>
+              <text x="138" y="110" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">20</text>
+
+              <polygon points="206,86 212,92 206,98 200,92" fill="#19202B" stroke="#DCE3F2" stroke-width="1.5"></polygon>
+              <text x="200" y="110" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">30</text>
+
+              <!-- Teal vertical playhead at round 37 (x=249) -->
+              <line x1="249" y1="6" x2="249" y2="114" stroke="#4FDBC8" stroke-width="2"></line>
+              <rect x="229" y="2" width="40" height="14" rx="2" fill="#005048" stroke="#4FDBC8" stroke-width="1"></rect>
+              <text x="249" y="12" text-anchor="middle" fill="#71F8E4" font-family="Spline Sans Mono, monospace" font-size="9">37</text>
+
+              <!-- Axis labels -->
+              <text x="16" y="128" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">0</text>
+              <text x="322" y="128" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">50</text>
+              <text x="630" y="128" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">100</text>
+              <text x="940" y="128" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">150</text>
+              <text x="1244" y="128" fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="9">200</text>
+            </svg>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+  </div>
+
+
+
+</body></html>

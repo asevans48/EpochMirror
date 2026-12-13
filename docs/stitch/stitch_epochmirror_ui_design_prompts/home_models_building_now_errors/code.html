@@ -1,0 +1,689 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EpochMirror — Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4FDBC8',
+        'on-primary': '#003731',
+        'primary-container': '#005048',
+        'on-primary-container': '#71F8E4',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#3C0091',
+        'secondary-container': '#5516BE',
+        'on-secondary-container': '#E9DDFF',
+        'tertiary': '#FFB95F',
+        'on-tertiary': '#472A00',
+        'tertiary-container': '#653E00',
+        'on-tertiary-container': '#FFDDB8',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'teal': '#4FDBC8',
+        'on-teal': '#003731',
+        'teal-container': '#005048',
+        'on-teal-container': '#71F8E4',
+        'amber': '#FFB95F',
+        'on-amber': '#472A00',
+        'amber-container': '#653E00',
+        'on-amber-container': '#FFDDB8',
+        'violet': '#D0BCFF',
+        'on-violet': '#3C0091',
+        'violet-container': '#5516BE',
+        'on-violet-container': '#E9DDFF',
+        'background': '#0D141E',
+        'on-background': '#DCE3F2',
+        'surface': '#0D141E',
+        'surface-dim': '#070E19',
+        'surface-bright': '#333A45',
+        'surface-container-lowest': '#070E19',
+        'surface-container-low': '#151C27',
+        'surface-container': '#19202B',
+        'surface-container-high': '#232A35',
+        'surface-container-highest': '#2E3541',
+        'on-surface': '#DCE3F2',
+        'surface-variant': '#2A313C',
+        'on-surface-variant': '#A5ABBA',
+        'outline': '#859490',
+        'outline-variant': '#2E3541',
+        'inverse-surface': '#DCE3F2',
+        'inverse-on-surface': '#151C27',
+        'inverse-primary': '#006B5F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-toggle': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] w-full flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Bar (Full Width, matching app shell) -->
+    <header class="h-12 w-full bg-surface-container-low border-b border-outline-variant px-md flex items-center justify-between gap-sm shrink-0">
+      <div class="flex items-center gap-sm shrink-0">
+        <div class="flex items-center gap-xs pr-sm border-r border-outline-variant">
+          <span class="material-symbols-outlined text-[18px] text-teal" aria-hidden="true">deployed_code</span>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">EpochMirror</span>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Northwind ML · all projects</span>
+      </div>
+
+      <!-- Far Right: Alerts Bell + Assistant Question Box -->
+      <div class="flex items-center gap-xs shrink-0">
+        <button type="button" aria-label="Alerts (3)" class="relative inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]">notifications</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[16px] h-[16px] px-xs rounded-full bg-error-container text-on-error-container">
+            <span class="font-mono text-mono-xs tabular-nums" data-design-text-token="mono-xs">3</span>
+          </span>
+        </button>
+
+        <button type="button" class="w-[240px] xl:w-[280px] h-7 px-sm rounded bg-surface-container-lowest border border-outline-variant hover:border-outline flex items-center justify-between gap-xs transition-colors duration-state-change">
+          <span class="flex items-center gap-xs text-on-surface-variant min-w-0">
+            <span class="material-symbols-outlined text-[15px] text-teal shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="font-body text-body-sm truncate" data-design-text-token="body-sm">Ask about your models…</span>
+          </span>
+          <kbd class="font-mono text-mono-xs text-on-surface-variant px-xs py-0.5 rounded-sm bg-surface-container border border-outline-variant shrink-0" data-design-text-token="mono-xs">Ctrl K</kbd>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workbench Body -->
+    <div class="flex-1 flex min-h-0">
+
+      <!-- Far Left: 56px Navigation Rail (Home selected + DO avatar) -->
+      <nav aria-label="Primary navigation" class="w-[56px] shrink-0 bg-surface-container-low border-r border-outline-variant py-sm flex flex-col items-center gap-xs">
+        <a href="#home" title="Home" aria-label="Home" aria-current="page" class="w-10 h-10 rounded flex items-center justify-center bg-teal-container text-on-teal-container border border-teal">
+          <span class="material-symbols-outlined text-[20px]">home</span>
+        </a>
+        <a href="#dashboard" title="Dashboard" aria-label="Dashboard" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        </a>
+        <a href="#runs" title="Runs" aria-label="Runs" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">play_circle</span>
+        </a>
+        <a href="#workspace" title="Workspace" aria-label="Workspace" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">account_tree</span>
+        </a>
+        <a href="#playground" title="Playground" aria-label="Playground" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">chat</span>
+        </a>
+        <a href="#gym" title="Gym" aria-label="Gym" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+        </a>
+        <a href="#evaluation" title="Evaluation" aria-label="Evaluation" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">fact_check</span>
+        </a>
+        <a href="#data" title="Data" aria-label="Data" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">database</span>
+        </a>
+        <a href="#registry" title="Registry" aria-label="Registry" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+        </a>
+        <a href="#compute" title="Compute" aria-label="Compute" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">memory</span>
+        </a>
+        <a href="#pipelines" title="Pipelines" aria-label="Pipelines" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">alt_route</span>
+        </a>
+        <a href="#billing" title="Billing" aria-label="Billing" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+        </a>
+        <div class="flex-1"></div>
+        <a href="#settings" title="Settings" aria-label="Settings" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+        </a>
+        <button type="button" title="Dana Okafor (Account / Sign out)" aria-label="User account menu" class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant hover:border-teal flex items-center justify-center text-on-surface transition-colors duration-state-change">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">DO</span>
+        </button>
+      </nav>
+
+      <!-- Page Content -->
+      <main class="flex-1 bg-surface p-lg flex flex-col gap-md min-w-0">
+
+        <!-- Header Row -->
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <h1 class="font-headline text-headline-lg text-on-surface mr-xs" data-design-text-token="headline-lg">Home</h1>
+
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Repositories:</span>
+            <button type="button" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high">
+              <span class="material-symbols-outlined text-[15px] text-teal" aria-hidden="true">commit</span>
+              <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">churn-models · main</span>
+              <span class="material-symbols-outlined text-[15px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high">
+              <span class="material-symbols-outlined text-[15px] text-amber" aria-hidden="true">commit</span>
+              <span class="font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">support-llm · main</span>
+              <span class="material-symbols-outlined text-[15px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <button type="button" class="font-label text-label-md text-teal hover:underline px-xs" data-design-text-token="label-md">+ Choose</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-xs">
+            <div class="relative">
+              <span class="material-symbols-outlined text-[15px] text-on-surface-variant absolute left-2 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input type="text" placeholder="Find a model…" aria-label="Find a model" class="h-7 w-44 pl-7 pr-sm rounded bg-surface-container-lowest border border-outline-variant font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-teal focus:ring-0">
+            </div>
+
+            <button type="button" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Project</span>
+              <span class="material-symbols-outlined text-[15px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Family</span>
+              <span class="material-symbols-outlined text-[15px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Status</span>
+              <span class="material-symbols-outlined text-[15px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div class="inline-flex items-center h-7 rounded bg-surface-container-lowest border border-outline-variant p-0.5" role="group" aria-label="View mode">
+              <button type="button" title="Rows" aria-label="Rows" class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-teal-container text-on-teal-container">
+                <span class="material-symbols-outlined text-[15px]">view_list</span>
+              </button>
+              <button type="button" title="Cards" aria-label="Cards" class="inline-flex items-center justify-center w-6 h-6 rounded-sm text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-[15px]">grid_view</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Four Stat Tiles in a Row -->
+        <section aria-label="Home summary" class="grid grid-cols-4 gap-md items-stretch">
+          <a href="#models" class="rounded bg-surface-container border border-outline-variant hover:border-outline p-md flex flex-col justify-between gap-xs transition-colors duration-state-change">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Models</span>
+            <span class="font-mono text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">14</span>
+          </a>
+
+          <a href="#building-now" class="rounded bg-surface-container border border-outline-variant hover:border-outline p-md flex flex-col justify-between gap-xs transition-colors duration-state-change">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Building now</span>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span class="font-mono text-headline-lg text-teal tabular-nums" data-design-text-token="headline-lg">5</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">4 running, 1 queued</span>
+            </div>
+          </a>
+
+          <a href="#errors" class="rounded bg-surface-container border border-outline-variant hover:border-outline p-md flex flex-col justify-between gap-xs transition-colors duration-state-change">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Errors, last 24 h</span>
+            <span class="font-mono text-headline-lg text-error tabular-nums" data-design-text-token="headline-lg">3</span>
+          </a>
+
+          <a href="#alerts" class="rounded bg-surface-container border border-outline-variant hover:border-outline p-md flex flex-col justify-between gap-xs transition-colors duration-state-change">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Needs attention</span>
+            <div class="flex items-baseline justify-between gap-sm">
+              <span class="font-mono text-headline-lg text-amber tabular-nums" data-design-text-token="headline-lg">4</span>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">3 alerts, 1 gate waiting for you</span>
+            </div>
+          </a>
+        </section>
+
+        <!-- Main Area: Left 58% Models (7 cols) | Right 42% Building Now & Errors (5 cols) -->
+        <div class="grid grid-cols-12 gap-md items-start">
+
+          <!-- Left 58% (7 cols): Models in 3 Groups -->
+          <section class="col-span-7 flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Models</h2>
+              <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">14 total across 2 repositories + local</span>
+            </div>
+
+            <!-- Group 1: churn-models -->
+            <div class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm pb-xs border-b border-outline-variant">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px] text-teal" aria-hidden="true">commit</span>
+                  <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">churn-models · main · 6 models · read 4 min ago at a41c9e2</span>
+                </div>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-outline-variant text-on-surface-variant">
+                      <th class="py-xs pr-sm font-label text-label-sm" data-design-text-token="label-sm">Model</th>
+                      <th class="py-xs px-sm font-label text-label-sm" data-design-text-token="label-sm">From</th>
+                      <th class="py-xs px-sm font-label text-label-sm" data-design-text-token="label-sm">Latest version</th>
+                      <th class="py-xs px-sm font-label text-label-sm" data-design-text-token="label-sm">Health</th>
+                      <th class="py-xs pl-sm font-label text-label-sm" data-design-text-token="label-sm">Activity</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    <!-- Row 1: gbm-churn (pinned) -->
+                    <tr class="align-top">
+                      <td class="py-sm pr-sm">
+                        <div class="flex items-center gap-xs">
+                          <span class="material-symbols-outlined text-[14px] text-teal" title="Pinned" aria-hidden="true">push_pin</span>
+                          <div class="flex flex-col">
+                            <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">gbm-churn</span>
+                            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">gradient boosting</span>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-sm px-sm font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">models/gbm · a41c9e2</td>
+                      <td class="py-sm px-sm font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">version 3 · production</td>
+                      <td class="py-sm px-sm">
+                        <span class="inline-flex items-center gap-xs font-label text-label-sm text-success" data-design-text-token="label-sm">
+                          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Healthy
+                        </span>
+                      </td>
+                      <td class="py-sm pl-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">retraining in pipeline run 43</td>
+                    </tr>
+
+                    <!-- Row 2: mlp-churn (hovered state with actions) -->
+                    <tr class="align-top bg-surface-container-high">
+                      <td class="py-sm pr-sm">
+                        <div class="flex flex-col">
+                          <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">mlp-churn</span>
+                          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">neural network</span>
+                        </div>
+                      </td>
+                      <td class="py-sm px-sm font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">models/mlp · a41c9e2</td>
+                      <td class="py-sm px-sm font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">version 2 · staging</td>
+                      <td class="py-sm px-sm">
+                        <span class="inline-flex items-center gap-xs font-label text-label-sm text-amber" data-design-text-token="label-sm">
+                          <span class="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">warning</span>Warning: input drift on 2 features
+                        </span>
+                      </td>
+                      <td class="py-sm pl-sm">
+                        <div class="flex flex-col gap-xs">
+                          <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">paused at step 1,842</span>
+                          <div class="flex items-center gap-xs">
+                            <button type="button" class="h-6 px-xs rounded bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Open</button>
+                            <button type="button" class="h-6 px-xs rounded bg-surface-container text-on-surface border border-outline-variant font-label text-label-sm" data-design-text-token="label-sm">New run</button>
+                            <button type="button" class="h-6 px-xs rounded bg-surface-container text-on-surface border border-outline-variant font-label text-label-sm" data-design-text-token="label-sm">Pipeline</button>
+                            <button type="button" title="Pin model" aria-label="Pin model" class="h-6 w-6 rounded bg-surface-container text-on-surface-variant border border-outline-variant inline-flex items-center justify-center">
+                              <span class="material-symbols-outlined text-[13px]">push_pin</span>
+                            </button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <!-- Row 3: mlp-churn-wide -->
+                    <tr class="align-top">
+                      <td class="py-sm pr-sm">
+                        <div class="flex flex-col">
+                          <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">mlp-churn-wide</span>
+                          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">neural network</span>
+                        </div>
+                      </td>
+                      <td class="py-sm px-sm font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">models/mlp-wide · a41c9e2</td>
+                      <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">no version yet</td>
+                      <td class="py-sm px-sm">
+                        <span class="inline-flex items-center gap-xs font-label text-label-sm text-error" data-design-text-token="label-sm">
+                          <span class="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">error</span>Failing: last run ended with an error
+                        </span>
+                      </td>
+                      <td class="py-sm pl-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">failed 14 min ago</td>
+                    </tr>
+
+                    <!-- Row 4: linreg-baseline -->
+                    <tr class="align-top">
+                      <td class="py-sm pr-sm">
+                        <div class="flex flex-col">
+                          <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">linreg-baseline</span>
+                          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">linear regression</span>
+                        </div>
+                      </td>
+                      <td class="py-sm px-sm font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">models/linreg · a41c9e2</td>
+                      <td class="py-sm px-sm font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">version 5 · archived</td>
+                      <td class="py-sm px-sm">
+                        <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                          <span class="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">help</span>Unknown: not run for 30 days
+                        </span>
+                      </td>
+                      <td class="py-sm pl-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">last ran 3 Nov</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div>
+                <button type="button" class="font-label text-label-md text-teal hover:underline" data-design-text-token="label-md">2 more</button>
+              </div>
+            </div>
+
+            <!-- Group 2: support-llm -->
+            <div class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+              <div class="flex flex-wrap items-center justify-between gap-sm pb-xs border-b border-outline-variant">
+                <div class="flex items-center gap-xs">
+                  <span class="material-symbols-outlined text-[16px] text-amber" aria-hidden="true">commit</span>
+                  <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">support-llm · main · 3 models</span>
+                </div>
+                <span class="inline-flex items-center gap-xs font-body text-body-sm text-amber" data-design-text-token="body-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>Last read failed 2 h ago. Showing commit 7be21f0.
+                </span>
+              </div>
+
+              <table class="w-full text-left border-collapse">
+                <tbody class="divide-y divide-outline-variant">
+                  <tr>
+                    <td class="py-sm pr-sm">
+                      <div class="flex flex-col">
+                        <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">support-llm-head</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">LLM, new head</span>
+                      </div>
+                    </td>
+                    <td class="py-sm px-sm font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">version 4 · staging</td>
+                    <td class="py-sm px-sm">
+                      <span class="inline-flex items-center gap-xs font-label text-label-sm text-success" data-design-text-token="label-sm">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Healthy
+                      </span>
+                    </td>
+                    <td class="py-sm pl-sm font-body text-body-sm text-on-surface-variant text-right" data-design-text-token="body-sm">training, epoch 2 of 3</td>
+                  </tr>
+                  <tr>
+                    <td class="py-sm pr-sm">
+                      <div class="flex flex-col">
+                        <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">gpt2-small</span>
+                        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">LLM</span>
+                      </div>
+                    </td>
+                    <td class="py-sm px-sm font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">version 1 · development</td>
+                    <td class="py-sm px-sm">
+                      <span class="inline-flex items-center gap-xs font-label text-label-sm text-success" data-design-text-token="label-sm">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Healthy
+                      </span>
+                    </td>
+                    <td class="py-sm pl-sm font-body text-body-sm text-on-surface-variant text-right" data-design-text-token="body-sm">last ran yesterday</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Group 3: In this installation (collapsed) -->
+            <button type="button" class="w-full rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high px-md py-sm flex items-center justify-between">
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">chevron_right</span>
+                <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">In this installation · 5 models</span>
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">not in a repository</span>
+              </div>
+            </button>
+          </section>
+
+          <!-- Right 42% (5 cols): Building now & Errors -->
+          <div class="col-span-5 flex flex-col gap-md">
+
+            <!-- Card: Building now · 5 -->
+            <section class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Building now · 5</h2>
+                <span class="font-mono text-mono-xs text-teal" data-design-text-token="mono-xs">live</span>
+              </div>
+
+              <ul class="divide-y divide-outline-variant">
+                <!-- 1. Pipeline run retrain-churn · run 43 -->
+                <li class="py-sm flex flex-col gap-xs">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span class="inline-flex items-center gap-xs font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">
+                      <span class="material-symbols-outlined text-[15px] text-teal" aria-hidden="true">alt_route</span>
+                      retrain-churn · run 43
+                    </span>
+                    <div class="flex items-center gap-xs">
+                      <span class="px-xs py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Build</span>
+                      <span class="px-xs py-0.5 rounded-sm bg-teal-container text-on-teal-container border border-teal font-label text-label-sm" data-design-text-token="label-sm">Train</span>
+                      <span class="px-xs py-0.5 rounded-sm bg-surface-container-low text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Evaluate</span>
+                      <span class="px-xs py-0.5 rounded-sm bg-surface-container-low text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Gate</span>
+                      <span class="px-xs py-0.5 rounded-sm bg-surface-container-low text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Register</span>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">source change a41c9e2 · cloud-gpu · 18 min, about 25 min left · est. $0.36</span>
+                </li>
+
+                <!-- 2. Training run support-llm-head -->
+                <li class="py-sm flex flex-col gap-xs">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span class="inline-flex items-center gap-xs font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">
+                      <span class="material-symbols-outlined text-[15px] text-teal" aria-hidden="true">play_circle</span>
+                      support-llm-head
+                    </span>
+                    <div class="flex items-center gap-sm">
+                      <div class="w-24 h-1.5 rounded-sm bg-surface-container-lowest overflow-hidden">
+                        <div class="h-full bg-teal" style="width: 58%"></div>
+                      </div>
+                      <span class="font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">58% · epoch 2 of 3</span>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">Dana Okafor · cloud-gpu · 2 h 10 min, about 1 h 30 min left · est. $2.60</span>
+                </li>
+
+                <!-- 3. Study 13 · gbm-churn -->
+                <li class="py-sm flex flex-col gap-xs">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span class="inline-flex items-center gap-xs font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">
+                      <span class="material-symbols-outlined text-[15px] text-violet" aria-hidden="true">science</span>
+                      study 13 · gbm-churn
+                    </span>
+                    <div class="flex items-center gap-sm">
+                      <div class="w-24 h-1.5 rounded-sm bg-surface-container-lowest overflow-hidden">
+                        <div class="h-full bg-violet" style="width: 35%"></div>
+                      </div>
+                      <span class="font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">14 of 40 trials</span>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">Sam Rivera · rack-01 · 41 min · no charge</span>
+                </li>
+
+                <!-- 4. Image build env-torch-2.5 -->
+                <li class="py-sm flex flex-col gap-xs">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span class="inline-flex items-center gap-xs font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">
+                      <span class="material-symbols-outlined text-[15px] text-on-surface-variant" aria-hidden="true">deployed_code</span>
+                      env-torch-2.5
+                    </span>
+                    <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">step 6 of 9, installing packages</span>
+                  </div>
+                  <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">pipeline retrain-llm · build-01 · 4 min</span>
+                </li>
+
+                <!-- 5. Batch job score-customers -->
+                <li class="py-sm flex flex-col gap-xs">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span class="inline-flex items-center gap-xs font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">
+                      <span class="material-symbols-outlined text-[15px] text-on-surface-variant" aria-hidden="true">schedule</span>
+                      score-customers
+                    </span>
+                    <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Queued: waiting for cloud-gpu, 1 job ahead</span>
+                  </div>
+                  <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">Assistant, for Dana Okafor</span>
+                </li>
+              </ul>
+
+              <!-- Finished in the last 24 hours -->
+              <div class="pt-sm border-t border-outline-variant flex flex-col gap-xs">
+                <h3 class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Finished in the last 24 hours</h3>
+                <ul class="flex flex-col gap-xs">
+                  <li class="flex items-center gap-xs font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">
+                    <span class="material-symbols-outlined text-[14px] text-success" aria-hidden="true">check_circle</span>
+                    Completed · retrain-churn run 42 · 09:40
+                  </li>
+                  <li class="flex items-center gap-xs font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">
+                    <span class="material-symbols-outlined text-[14px] text-error" aria-hidden="true">error</span>
+                    Failed · mlp-churn-wide, training · 13:58
+                  </li>
+                  <li class="flex items-center gap-xs font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">
+                    <span class="material-symbols-outlined text-[14px] text-success" aria-hidden="true">check_circle</span>
+                    Completed · study 12 · yesterday 22:15
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- Card: Errors · 3 -->
+            <section class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Errors · 3</h2>
+                <span class="font-mono text-mono-xs text-error" data-design-text-token="mono-xs">last 24 h</span>
+              </div>
+
+              <ul class="divide-y divide-outline-variant">
+                <!-- Error 1 -->
+                <li class="py-sm flex flex-col gap-xs">
+                  <div class="flex items-center gap-xs">
+                    <span class="inline-flex items-center gap-xs font-label text-label-sm text-error shrink-0" data-design-text-token="label-sm">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>Failed
+                    </span>
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Run mlp-churn-wide, training</span>
+                  </div>
+                  <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">loss is NaN at mlp-churn-wide/hidden_3 · epoch 2 · step 912</span>
+                  <div class="flex flex-wrap items-center justify-between gap-xs">
+                    <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">09:12 · 13:58 · 3 times</span>
+                    <div class="flex items-center gap-sm">
+                      <button type="button" class="font-label text-label-sm text-teal hover:underline" data-design-text-token="label-sm">Open</button>
+                      <button type="button" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">Ask about this</button>
+                      <button type="button" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">Rerun</button>
+                      <button type="button" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">Mark as dealt with</button>
+                    </div>
+                  </div>
+                </li>
+
+                <!-- Error 2 -->
+                <li class="py-sm flex flex-col gap-xs">
+                  <div class="flex items-center gap-xs">
+                    <span class="inline-flex items-center gap-xs font-label text-label-sm text-error shrink-0" data-design-text-token="label-sm">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>Failed
+                    </span>
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Pipeline retrain-churn, gate</span>
+                  </div>
+                  <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">accuracy 0.871 is below the gate 0.880</span>
+                  <div class="flex flex-wrap items-center justify-between gap-xs">
+                    <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">yesterday 16:20 · 08:05 · 2 times</span>
+                    <div class="flex items-center gap-sm">
+                      <button type="button" class="font-label text-label-sm text-teal hover:underline" data-design-text-token="label-sm">Open</button>
+                      <button type="button" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">Ask about this</button>
+                      <button type="button" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">Rerun</button>
+                      <button type="button" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">Mark as dealt with</button>
+                    </div>
+                  </div>
+                </li>
+
+                <!-- Error 3 -->
+                <li class="py-sm flex flex-col gap-xs">
+                  <div class="flex items-center gap-xs">
+                    <span class="inline-flex items-center gap-xs font-label text-label-sm text-error shrink-0" data-design-text-token="label-sm">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>Failed
+                    </span>
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Repository support-llm</span>
+                  </div>
+                  <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">could not be read: manifest line 14, unknown field</span>
+                  <div class="flex flex-wrap items-center justify-between gap-xs">
+                    <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">2 h ago · once</span>
+                    <div class="flex items-center gap-sm">
+                      <button type="button" class="font-label text-label-sm text-teal hover:underline" data-design-text-token="label-sm">Open</button>
+                      <button type="button" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">Ask about this</button>
+                      <button type="button" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">Rerun</button>
+                      <button type="button" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">Mark as dealt with</button>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </section>
+
+          </div>
+        </div>
+
+        <!-- Bottom Strip, Full Width: Continue where you left off -->
+        <section class="rounded bg-surface-container-low border border-outline-variant px-md py-sm flex flex-wrap items-center gap-md">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Continue where you left off</span>
+          <div class="flex flex-wrap items-center gap-sm">
+            <a href="#workspace" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container border border-outline-variant hover:border-teal font-mono text-mono-xs text-on-surface transition-colors duration-state-change" data-design-text-token="mono-xs">
+              mlp-churn · paused at step 1,842
+            </a>
+            <a href="#evaluation" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container border border-outline-variant hover:border-teal font-mono text-mono-xs text-on-surface transition-colors duration-state-change" data-design-text-token="mono-xs">
+              Evaluation · gbm-churn version 3
+            </a>
+            <a href="#assistant" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container border border-outline-variant hover:border-teal font-mono text-mono-xs text-on-surface transition-colors duration-state-change" data-design-text-token="mono-xs">
+              Assistant · Which model for churn?
+            </a>
+            <a href="#billing" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container border border-outline-variant hover:border-teal font-mono text-mono-xs text-on-surface transition-colors duration-state-change" data-design-text-token="mono-xs">
+              Billing · last 30 days
+            </a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+
+
+</body></html>

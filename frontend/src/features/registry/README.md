@@ -12,6 +12,7 @@ Shows what exists and where it came from.
 - Datasets and their versions
 - Provenance of a version: code, spec, data, image, compute target, parent, surgeries, trials
 - The audit log
+- On a model version: a button "Compress", and tabs for its card, its results by group and its safety checks, which the [compression](../compression/README.md) and [governance](../governance/README.md) features supply
 
 ## User actions
 

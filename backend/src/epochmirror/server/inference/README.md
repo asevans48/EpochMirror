@@ -16,6 +16,7 @@ Lets users use their models: routes prediction and chat requests to a runner tha
 - Prediction records: input, output and version for predictions made in the product, kept under the project's retention rules.
 - Offering a language model built in the product, served at an endpoint, as a connection for the assistant (AST-27).
 - Accepting prediction records, and outcomes that arrive later, for a model used elsewhere, through the API or as a dataset.
+- Routing the calls of a prompt evaluation to the runner that hosts the model, when [prompts](../prompts/README.md) asks, so that a case can be opened in stepped mode.
 
 ## Not responsible for
 

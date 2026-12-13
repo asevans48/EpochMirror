@@ -31,7 +31,7 @@ EpochMirror/
 │   ├── src/epochmirror/
 │   │   ├── server/           The coordinating process
 │   │   │   ├── api/              Public API and live stream
-│   │   │   ├── auth/             Sign-in, roles, tokens, secrets
+│   │   │   ├── auth/             Sign-in, sessions, roles, tokens, secrets
 │   │   │   ├── registry/         Metadata, provenance, audit log
 │   │   │   ├── artifacts/        Artifact store
 │   │   │   ├── orchestrator/     Job lifecycle, parking, recovery
@@ -41,6 +41,10 @@ EpochMirror/
 │   │   │   ├── inference/        Routing predictions and chat
 │   │   │   ├── tuner/            Failure rules and studies
 │   │   │   ├── assistant/        Chat assistant and its language models
+│   │   │   ├── prompts/          Prompt versions, cases, graders, prompt runs
+│   │   │   ├── governance/       Model cards, reports, groups, safety suites
+│   │   │   ├── billing/          Metering, prices, spend, budgets
+│   │   │   ├── repositories/     Connected source repositories and their models
 │   │   │   └── monitoring/       Health rules, drift, alerts, dashboard summaries
 │   │   ├── runner/           The process next to the model
 │   │   │   ├── agent/            Connection to the server
@@ -52,6 +56,11 @@ EpochMirror/
 │   │   │   ├── bridge/           Comparing and grafting between models
 │   │   │   ├── chains/           Chains of models
 │   │   │   ├── online/           Online learning layers
+│   │   │   ├── compression/      Quantisation, pruning, distillation
+│   │   │   ├── retrieval/        Chunks, embeddings, index, search
+│   │   │   ├── interpretability/ Probes for concepts, steering, patching
+│   │   │   ├── environments/     Gym environments and Markov chains
+│   │   │   ├── rl/               Agents: methods, replay buffers, evaluation
 │   │   │   ├── serving/          Predictions and chat
 │   │   │   ├── evaluation/       Measures, charts data, explanations
 │   │   │   ├── graph/            Model graph and addressing
@@ -75,7 +84,9 @@ EpochMirror/
 │   │                         playground, runs, registry, compute,
 │   │                         pipelines, settings, surgery, compare,
 │   │                         chains, online, tuning, dashboard,
-│   │                         evaluation, data, assistant
+│   │                         evaluation, data, assistant, billing,
+│   │                         home, account, gym, prompts,
+│   │                         compression, governance
 │   └── tests/
 ├── docs/
 │   ├── scope/                Scope documents

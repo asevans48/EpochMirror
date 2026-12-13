@@ -13,6 +13,7 @@ Captures and restores run state so that any earlier point can be returned to, br
 - Replay: re-executing from a snapshot to reach a later step.
 - Snapshot policies: every N iterations, on a breakpoint, before surgery, before parking.
 - Separate timelines for an online learning layer and the model underneath it.
+- For an agent in the gym: a snapshot holds the agent's models, optimiser state, replay buffer and every random source, and the environment's state where [environments](../environments/README.md) can give it. Where it cannot, the snapshot holds the episode's seed and the actions so far, and rewind repeats them; failing that, rewind goes to the start of an episode. The timeline shows which applies.
 
 ## Not responsible for
 
@@ -31,6 +32,7 @@ graph, frameworks, storage, kernel
 |---|---|
 | TML-1, TML-2, TML-3 | 1 |
 | TML-4, TML-5, TML-6 | 2 |
+| GYM-30, GYM-32, GYM-33 (snapshots, rewind and branches for agents) | Gym 1, extended in Gym 2 |
 | TML-8 | Reach |
 
 The timeline also provides the recording half of SRG-9, TRN-7 and INS-8, and the restore half of CMP-8, CMP-9 and CMP-10.

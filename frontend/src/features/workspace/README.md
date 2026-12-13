@@ -9,7 +9,7 @@ The main screen for one run. It hosts the step controls and cursor, and arranges
 - Step controls and the step unit selector, opened at the model family's default unit
 - The cursor
 - The run's status, compute target and cost while paused
-- The panels, arranged to suit the model family: a neural network shows iterations and a loss curve; an LLM that is generating shows the token sequence; a boosting model shows rounds
+- The panels, arranged to suit the model family: a neural network shows iterations and a loss curve; an LLM that is generating shows the token sequence; an agent in the gym shows its environment, the timestep and the episode, with panels supplied by [gym](../gym/README.md); a boosting model shows rounds
 
 ## User actions
 
@@ -21,7 +21,7 @@ The main screen for one run. It hosts the step controls and cursor, and arranges
 
 ## Requirements
 
-RUN-1 to RUN-12, TML-1, TML-2, INT-2
+RUN-1 to RUN-12, TML-1, TML-2, INT-2, GYM-23, RUN-17
 
 ## Phase
 

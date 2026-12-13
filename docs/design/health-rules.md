@@ -73,6 +73,8 @@ These apply to any model trained by gradient steps: linear models, neural networ
 | R-9 | Inactive units | More than 25% of a layer's units never activate | More than 50% | Standard window; standard warm-up | Notify |
 | R-10 | Slow | Iterations per second below half the run's median | — | 5 minutes | Notify |
 | R-11 | Stuck | — | No iteration finished in 20 times the median iteration time, and at least 2 minutes | Immediate | Notify |
+| R-12 | Clipping on most steps | Gradients were clipped on more than 50% of the last 200 iterations | On more than 90% | 200 iterations, after a warm-up of 100 | Notify, with the advice that the learning rate or the initialisation is the likelier cause. Applies only where clipping is on. |
+| R-13 | Waiting for data | More than 30% of iteration time is spent waiting for the next batch | More than 60% | 5 minutes; standard warm-up | Notify, with a link to the profile and the advice to look at the number of loader workers and where the data is read from |
 
 Notes on these:
 
@@ -80,6 +82,7 @@ Notes on these:
 - **R-6 and R-7** use update size because it is comparable across layers and models where raw gradient size is not. A value around 0.001 is commonly taken as healthy. Frozen layers are excluded.
 - **R-9** applies to layers whose units can switch off entirely.
 - **R-10 and R-11** do not apply while a run is paused.
+- **R-13** does not apply while a run is paused, or to runs whose whole dataset is in memory. It reads a timing the kernel records at every boundary, so it costs nothing extra. The warning limit of 30% was confirmed as the default by the product owner on 2026-12-12; the failing limit of 60% is still a proposal. See [Training performance](training-performance.md).
 
 ### LLM pretraining and fine-tuning
 
@@ -143,6 +146,27 @@ C-1 pausing at 50 rounds is not a failure; it is the product offering early stop
 | B-7 | No better than default | After 2,000 decisions, estimated reward is no higher than the default action alone | — | As stated | Notify |
 
 Rules B-1 to B-4 have no status until 200 decisions have been made.
+
+## Agents in environments
+
+For the runs of agents in [the gym](gym.md). The run rules above apply as well where the agent learns by gradient steps. "Evaluation return" is the average over the evaluation episodes, with exploration off.
+
+| Id | Rule | Warning | Failing | Window | Action |
+|---|---|---|---|---|---|
+| G-1 | Not learning | Evaluation return no better than the random policy's after 20% of the planned steps | After 50% | As stated | Notify. Pause when failing, if the run is set to. |
+| G-2 | Return collapsed | Evaluation return down 30% from its best | Down 60% | 2 evaluations in a row | Pause when failing |
+| G-3 | Impossible values | — | A value estimate more than 10% beyond the largest return possible, which is the largest reward divided by one minus the discount | 100 updates in a row | Pause |
+| G-4 | Stopped exploring early | Exploration at its floor, or a stochastic policy's entropy below a tenth of where it began, before half the planned steps, while return is still below halfway between random and best seen | — | As stated | Notify |
+| G-5 | Updates too large | A stochastic policy moved further in one update than the method's limit allows, in more than a quarter of updates | In more than half | Last 100 updates | Notify |
+| G-6 | Time limit treated as an ending | Every episode is being cut short by the time limit and the agent is learning from that as if the episode had truly ended | — | Last 50 episodes | Notify, with the setting to change |
+| G-7 | Invalid observation or reward | — | An observation that is not a number or lies outside the declared space, or a reward outside the declared range | Immediate | Pause |
+| G-8 | Actions clipped | More than 20% of actions were cut back to the edge of the action space | More than 60% | Last 1,000 timesteps | Notify |
+| G-9 | Does not replay | — | An environment registered as repeating exactly gave a different result when replayed | Immediate | Notify. Rewind by repeating actions is switched off for it. |
+| G-10 | Seeds disagree | Across a seed group, the spread of evaluation return is more than half the gap between the random baseline and the group's middle value | — | Last 3 evaluations | Notify. Comparisons with this agent are marked as not enough to tell. |
+
+G-1 and G-4 have no status until the first two evaluations are in. G-3 applies only where the environment declares a reward range and the discount is below one. G-10 needs at least three seeds. Like every limit in this note, these are judgement and have not been validated.
+
+A Markov chain or table-built environment whose probabilities do not add up to one is not a health matter: it is refused when built (GYM-8).
 
 ## Pipelines and builds
 
@@ -212,6 +236,8 @@ Every value of a key measure is shown with its noise, and every limit shows how 
 | M-9 | Evaluation set too small | Twice the noise is larger than the smallest change that matters | — | Notify, with the number of rows that would be enough |
 | M-10 | Behaviour change | More than 10% of predictions on the reference set differ from the previous version | — | Notify |
 | M-11 | Outcomes missing | Fewer than 20% of predictions in the current window have an outcome, once the expected delay has passed | — | Notify. Performance drift is unknown until outcomes arrive. |
+| M-12 | Difference between groups | A difference the project has set a limit on is beyond the limit, by less than the noise in it | Beyond the limit by more than the noise | Notify. Can be a gate. No limit is set by default: the rule applies only where a project has named groups and chosen a limit (GOV-9). |
+| M-13 | Safety checks lower than the parent | A suite's share passed is below the parent version's by more than the noise in the difference | A suite is below the floor the project set for it | Notify. Can be a gate. Run after fine-tuning, surgery and compression (GOV-12). |
 
 Notes on these:
 
@@ -244,10 +270,18 @@ Drift for a column is scored with the population stability index, a standard mea
 | D-9 | Duplicates | More than 5% of rows are exact duplicates | — | Notify |
 | D-10 | Constant column | A column holds a single value | — | Notify |
 | D-11 | Rare class | The smallest class is under 5% of rows | — | Notify, with advice on stratified splits and on choosing measures |
+| D-12 | Group in two sets | A column that looks like a repeating identifier has values in more than one set of a split not declared as grouped | A split declared as grouped has a group in more than one set | Notify. Results on the split carry the warning. |
+| D-13 | Time order broken | — | In a time-ordered split, training rows are later than validation or test rows | Notify. Results on the split carry the warning. |
+| D-14 | Test set used to choose | A split's test set has been evaluated on more than 5 times for models of one task | More than 20 times | Notify, with the advice to draw a new test set |
+| D-15 | A feature leaks the target | A single feature on its own predicts the target with a score above 0.95 on held-out rows, or matches it on more than 99% of rows | — | Notify, with the evidence for the feature. Results of models trained with it carry the warning until the flag is dismissed with a reason. |
 
 Drift rules have no status for fewer than 500 rows: the score is too noisy to trust.
 
 D-11 is advice, not a fault. Rare classes are common and legitimate.
+
+D-12 to D-14 apply to a split, and are set when it is made or used. The limits in D-14 are placeholders (design question D46). See [Bias, variance and tuning](bias-variance-and-tuning.md).
+
+D-15 is a warning only: some features really are that good, and only a person can say whether a column would be known at the time of prediction. The limit of 0.95 was confirmed as the default by the product owner on 2026-12-12; the 99% match is still a proposal. Like every limit in this note, neither has been validated against real data. See [Imbalance, augmentation and calibration](imbalance-augmentation-and-calibration.md).
 
 ## System
 
@@ -265,8 +299,27 @@ D-11 is advice, not a fault. Rare classes are common and legitimate.
 | S-10 | Version gap | A runner's version is outside the range the server supports | — | Notify |
 | S-11 | Device memory | A runner's device memory above 95% | A run ended because memory ran out | Notify |
 | S-12 | Old parked runs | A run parked for 30 days | — | Notify, with the storage it holds |
+| S-13 | Failed sign-ins | 10 failed sign-ins for one account in 15 minutes; the account is locked for 15 minutes | 50 failed sign-ins across accounts from one address in 15 minutes | Notify the account's owner and administrators. Lock as stated. |
+| S-14 | Repository not read | A connected repository has not been read successfully for 1 hour | For 24 hours | Notify the project's administrators. The last good reading stays in use. |
 
 S-3's warning limit is the responsiveness target in NFR-6. S-9 matters because an orphaned cloud machine costs money silently.
+
+## Spend
+
+Spend is a signal like any other. These rules use the estimated spend described in [Cost and billing](cost-and-billing.md). Budget itself is S-7; a budget can be set on a project, a tool, a service, a billing account or a user, and S-7 applies to each.
+
+| Id | Rule | Warning when | Failing when | Action |
+|---|---|---|---|---|
+| E-1 | Forecast over budget | The forecast for the billing period is above the budget | Above 120% of the budget | Notify the budget's owner |
+| E-2 | Unusual spend | An hour's or a day's spend is more than 3 times the usual for that hour or weekday over the last 4 weeks | More than 6 times | Notify administrators and the project's owner |
+| E-3 | One costly item | A single run, study or conversation has used more than 10% of its project's budget for the period | More than 25% | Notify its owner |
+| E-4 | Paying for nothing | Paid compute held by a run that has done no work is costing more than $5 since it last did any | More than $25 | Notify the owner. Parking (S-8) is the remedy. |
+| E-5 | Prices out of date | A fetched price in use has not been refreshed for 7 days, or a price entered by hand has not been confirmed for 90 days | A service in use has no price | Notify administrators. Spend for an unpriced service is unknown, not zero. |
+| E-6 | Estimate far from the bill | For a period that has been billed, estimated spend differs from the billed amount matched to the product by more than 10% | By more than 25% | Notify administrators |
+| E-7 | Charges from outside | Billed lines not started by the product are more than 10% of an account's billed amount for a period | More than 30% | Notify administrators |
+| E-8 | Billed amounts missing | No billed amounts have arrived from a provider for 3 days | For 7 days | Notify administrators. The estimate is unaffected. |
+
+E-2 needs four weeks of history before it applies. The dollar amounts in E-4 are placeholders for a team to set, in its own currency. Like every limit in this note, these are judgement and have not been validated.
 
 ## Changing the rules
 
@@ -289,7 +342,7 @@ Projects can define their own rules as well as change the limits of the built-in
 
 | Part | Choices |
 |---|---|
-| Applies to | Runs, added layers, online or bandit layers, pipelines, model versions, datasets, or the system. Narrowed by model family, by tag, or by name. |
+| Applies to | Runs, added layers, online or bandit layers, agents in environments, pipelines, model versions, datasets, or the system. Narrowed by model family, by tag, or by name. |
 | Signal | Anything the product records: any measure, any watch, any health signal, any drift score, any system reading, cost. For a segment of the data if wanted. |
 | Compared with | A fixed value; the best so far in this run; the previous window; the previous version; a reference snapshot or dataset version; the model's own noise |
 | Condition | Above, below, risen by, fallen by, or outside a range. As an amount or as a share. |
@@ -357,6 +410,8 @@ Added to [02 — Requirements](../scope/02-requirements.md).
 | DSH-21 | Model-version limits are worked out for each model from its noise and its smallest change that matters | P1 |
 | EVL-11 | The noise in every key measure is estimated and shown with it | P1 |
 
+Five rules were added later with their own notes and requirements: R-12 with gradient clipping (TRN-12, [Search and training set-up](search-and-training-setup.md)); M-12 and M-13 with group differences and safety checks (GOV-9, GOV-12, [Governance](governance.md)); R-13 with the profiler (TRN-14, [Training performance](training-performance.md)); and D-15 with the check for leaking features (DAT-13, [Imbalance, augmentation and calibration](imbalance-augmentation-and-calibration.md)).
+
 ## Open design points
 
 - The validation above has not been done. Every number here may change.
@@ -373,4 +428,7 @@ Added to [02 — Requirements](../scope/02-requirements.md).
 - [Dashboard design](dashboard.md): where statuses and alerts are shown.
 - [Seeing inside an LLM, layer by layer](llm-layer-view.md): the signals behind the added-layer rules.
 - [Neural linear bandits on LLM layers](neural-linear-bandits.md): the signals behind the bandit rules.
+- [The gym](gym.md): the signals behind the rules for agents in environments.
 - [Traditional machine learning models](traditional-ml.md): the measures and data checks behind the model and data rules.
+- [Bias, variance and tuning](bias-variance-and-tuning.md): the split checks behind D-12 to D-14, and the views behind overfitting (R-5) and large gap (C-2).
+- [Neural network views](neural-network-views.md): where the per-layer signals behind R-6 to R-9 are shown.

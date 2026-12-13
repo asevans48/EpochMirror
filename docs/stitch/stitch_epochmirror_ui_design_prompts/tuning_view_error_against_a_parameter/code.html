@@ -1,0 +1,729 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EpochMirror — Tuning View: gbm-churn</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4FDBC8',
+        'on-primary': '#003731',
+        'primary-container': '#005048',
+        'on-primary-container': '#71F8E4',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#3C0091',
+        'secondary-container': '#5516BE',
+        'on-secondary-container': '#E9DDFF',
+        'tertiary': '#FFB95F',
+        'on-tertiary': '#472A00',
+        'tertiary-container': '#653E00',
+        'on-tertiary-container': '#FFDDB8',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'teal': '#4FDBC8',
+        'on-teal': '#003731',
+        'teal-container': '#005048',
+        'on-teal-container': '#71F8E4',
+        'amber': '#FFB95F',
+        'on-amber': '#472A00',
+        'amber-container': '#653E00',
+        'on-amber-container': '#FFDDB8',
+        'violet': '#D0BCFF',
+        'on-violet': '#3C0091',
+        'violet-container': '#5516BE',
+        'on-violet-container': '#E9DDFF',
+        'background': '#0D141E',
+        'on-background': '#DCE3F2',
+        'surface': '#0D141E',
+        'surface-dim': '#070E19',
+        'surface-bright': '#333A45',
+        'surface-container-lowest': '#070E19',
+        'surface-container-low': '#151C27',
+        'surface-container': '#19202B',
+        'surface-container-high': '#232A35',
+        'surface-container-highest': '#2E3541',
+        'on-surface': '#DCE3F2',
+        'surface-variant': '#2A313C',
+        'on-surface-variant': '#A5ABBA',
+        'outline': '#859490',
+        'outline-variant': '#2E3541',
+        'inverse-surface': '#DCE3F2',
+        'inverse-on-surface': '#151C27',
+        'inverse-primary': '#006B5F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-toggle': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] w-full flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Bar (Full Width, matching app shell) -->
+    <header class="h-12 w-full bg-surface-container-low border-b border-outline-variant px-md flex items-center justify-between gap-sm shrink-0">
+      <div class="flex items-center gap-sm shrink-0">
+        <div class="flex items-center gap-xs pr-sm border-r border-outline-variant">
+          <span class="material-symbols-outlined text-[18px] text-teal" aria-hidden="true">deployed_code</span>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">EpochMirror</span>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Evaluation · Tuning</span>
+      </div>
+
+      <!-- Far Right: Alerts Bell + Assistant Question Box -->
+      <div class="flex items-center gap-xs shrink-0">
+        <button type="button" aria-label="Alerts (3)" class="relative inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]">notifications</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[16px] h-[16px] px-xs rounded-full bg-error-container text-on-error-container">
+            <span class="font-mono text-mono-xs tabular-nums" data-design-text-token="mono-xs">3</span>
+          </span>
+        </button>
+
+        <button type="button" class="w-[240px] xl:w-[280px] h-7 px-sm rounded bg-surface-container-lowest border border-outline-variant hover:border-outline flex items-center justify-between gap-xs transition-colors duration-state-change">
+          <span class="flex items-center gap-xs text-on-surface-variant min-w-0">
+            <span class="material-symbols-outlined text-[15px] text-teal shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="font-body text-body-sm truncate" data-design-text-token="body-sm">Ask about your models…</span>
+          </span>
+          <kbd class="font-mono text-mono-xs text-on-surface-variant px-xs py-0.5 rounded-sm bg-surface-container border border-outline-variant shrink-0" data-design-text-token="mono-xs">Ctrl K</kbd>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workbench Body -->
+    <div class="flex-1 flex min-h-0">
+
+      <!-- Far Left: 56px Navigation Rail (Evaluation selected + Gym + DO avatar) -->
+      <nav aria-label="Primary navigation" class="w-[56px] shrink-0 bg-surface-container-low border-r border-outline-variant py-sm flex flex-col items-center gap-xs">
+        <a href="#home" title="Home" aria-label="Home" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">home</span>
+        </a>
+        <a href="#dashboard" title="Dashboard" aria-label="Dashboard" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        </a>
+        <a href="#runs" title="Runs" aria-label="Runs" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">play_circle</span>
+        </a>
+        <a href="#workspace" title="Workspace" aria-label="Workspace" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">account_tree</span>
+        </a>
+        <a href="#playground" title="Playground" aria-label="Playground" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">chat</span>
+        </a>
+        <a href="#gym" title="Gym" aria-label="Gym" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+        </a>
+        <a href="#evaluation" title="Evaluation" aria-label="Evaluation" aria-current="page" class="w-10 h-10 rounded flex items-center justify-center bg-teal-container text-on-teal-container border border-teal">
+          <span class="material-symbols-outlined text-[20px]">fact_check</span>
+        </a>
+        <a href="#data" title="Data" aria-label="Data" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">database</span>
+        </a>
+        <a href="#registry" title="Registry" aria-label="Registry" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+        </a>
+        <a href="#compute" title="Compute" aria-label="Compute" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">memory</span>
+        </a>
+        <a href="#pipelines" title="Pipelines" aria-label="Pipelines" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">alt_route</span>
+        </a>
+        <a href="#billing" title="Billing" aria-label="Billing" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+        </a>
+        <div class="flex-1"></div>
+        <a href="#settings" title="Settings" aria-label="Settings" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+        </a>
+        <button type="button" title="Dana Okafor (Account / Sign out)" aria-label="User account menu" class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant hover:border-teal flex items-center justify-center text-on-surface transition-colors duration-state-change">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">DO</span>
+        </button>
+      </nav>
+
+      <!-- Page Content -->
+      <main class="flex-1 bg-surface p-lg flex flex-col gap-md min-w-0">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-on-surface-variant">
+          <a href="#evaluation" class="font-label text-label-sm hover:text-on-surface" data-design-text-token="label-sm">Evaluation</a>
+          <span class="font-mono text-mono-xs" data-design-text-token="mono-xs">/</span>
+          <a href="#gbm-churn" class="font-mono text-mono-xs hover:text-on-surface" data-design-text-token="mono-xs">gbm-churn</a>
+          <span class="font-mono text-mono-xs" data-design-text-token="mono-xs">/</span>
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Tune</span>
+        </nav>
+
+        <!-- Header Row -->
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-sm">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">gbm-churn · gradient boosted trees</h1>
+
+            <span class="inline-flex items-center px-sm py-xs rounded bg-surface-container border border-outline-variant font-mono text-mono-xs text-on-surface" data-design-text-token="mono-xs">customers v18 · split-3, grouped by account</span>
+
+            <span class="inline-flex items-center px-sm py-xs rounded bg-surface-container border border-outline-variant font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">5 folds</span>
+
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-surface-container-high border border-outline-variant text-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Test set not used here</span>
+            </span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex items-center gap-sm shrink-0">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center h-8 px-md rounded bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Fill in missing values</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-8 px-md rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Add a second parameter</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Controls Bar -->
+        <div class="flex flex-wrap items-center gap-md px-md py-sm rounded bg-surface-container-low border border-outline-variant">
+          <div class="flex items-center gap-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Parameter:</span>
+            <button type="button" aria-haspopup="listbox" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container border border-outline-variant hover:bg-surface-container-high">
+              <span class="font-mono text-mono-sm text-teal" data-design-text-token="mono-sm">depth</span>
+              <span class="px-xs py-0.5 rounded-sm bg-surface-container-high font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">controls flexibility</span>
+              <span class="material-symbols-outlined text-[15px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Error:</span>
+            <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">log loss</span>
+          </div>
+
+          <div class="flex items-center gap-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Held fixed:</span>
+            <span class="font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">learning rate 0.08 · rounds 210</span>
+          </div>
+        </div>
+
+        <!-- Main Split: 65% Chart / 35% Right Column -->
+        <div class="grid grid-cols-12 gap-md items-start">
+
+          <!-- Left 65% (7 cols): Error against depth Chart -->
+          <section aria-label="Error against depth" class="col-span-12 lg:col-span-8 rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+            <div class="flex items-center justify-between gap-sm">
+              <div class="flex items-center gap-md">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Error against depth</h2>
+                <div class="flex items-center gap-md">
+                  <span class="inline-flex items-center gap-xs">
+                    <span class="w-3 h-0.5 bg-on-surface-variant inline-block"></span>
+                    <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">training</span>
+                  </span>
+                  <span class="inline-flex items-center gap-xs">
+                    <span class="w-3 h-0.5 bg-teal inline-block"></span>
+                    <span class="font-label text-label-sm text-teal" data-design-text-token="label-sm">validation</span>
+                  </span>
+                </div>
+              </div>
+              <button type="button" class="inline-flex items-center gap-xs h-7 px-sm rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">table_chart</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">table</span>
+              </button>
+            </div>
+
+            <!-- SVG Chart: Depth 1..10, Log loss 0..0.6 -->
+            <div class="w-full bg-surface-container-lowest border border-outline-variant rounded p-sm">
+              <svg viewBox="0 0 760 400" class="w-full h-auto" role="img" aria-label="Error against depth chart showing training and validation log loss from depth 1 to 10">
+                <!-- Background regions: too simple (x < depth 4) & too flexible (x > depth 6) -->
+                <!-- Plot box: x from 58 to 680 (width 622), y from 28 to 328 (height 300).
+                     Depth d in [1..10]: x(d) = 58 + (d-1)*(622/9) => step = 69.11
+                     d=1: 58, d=2: 127.1, d=3: 196.2, d=4: 265.3, d=5: 334.4, d=6: 403.6, d=7: 472.7, d=8: 541.8, d=9: 610.9, d=10: 680
+                     Log loss v in [0..0.6]: y(v) = 328 - (v/0.6)*300 = 328 - v*500 -->
+                <rect x="58" y="28" width="207.3" height="300" fill="#151C27" opacity="0.55"></rect>
+                <text x="155" y="52" text-anchor="middle" fill="#A5ABBA" font-family="Commissioner, sans-serif" font-size="11" opacity="0.75">too simple</text>
+
+                <rect x="403.6" y="28" width="276.4" height="300" fill="#151C27" opacity="0.55"></rect>
+                <text x="542" y="52" text-anchor="middle" fill="#A5ABBA" font-family="Commissioner, sans-serif" font-size="11" opacity="0.75">too flexible</text>
+
+                <!-- Horizontal Grid Lines (0 to 0.6) -->
+                <g stroke="#2E3541" stroke-width="1">
+                  <line x1="58" y1="328" x2="680" y2="328"></line>
+                  <line x1="58" y1="278" x2="680" y2="278"></line>
+                  <line x1="58" y1="228" x2="680" y2="228"></line>
+                  <line x1="58" y1="178" x2="680" y2="178"></line>
+                  <line x1="58" y1="128" x2="680" y2="128"></line>
+                  <line x1="58" y1="78" x2="680" y2="78"></line>
+                  <line x1="58" y1="28" x2="680" y2="28"></line>
+                </g>
+
+                <!-- Y-axis Labels -->
+                <g fill="#A5ABBA" font-family="Spline Sans Mono, monospace" font-size="11" text-anchor="end">
+                  <text x="48" y="332">0.0</text>
+                  <text x="48" y="282">0.1</text>
+                  <text x="48" y="232">0.2</text>
+                  <text x="48" y="182">0.3</text>
+                  <text x="48" y="132">0.4</text>
+                  <text x="48" y="82">0.5</text>
+                  <text x="48" y="32">0.6</text>
+                </g>
+                <text x="16" y="180" text-anchor="middle" transform="rotate(-90 16 180)" fill="#A5ABBA" font-family="Commissioner, sans-serif" font-size="11">Log loss</text>
+
+                <!-- Baseline: class shares at 0.583 => y = 328 - 0.583*500 = 36.5 -->
+                <line x1="58" y1="36.5" x2="680" y2="36.5" stroke="#859490" stroke-width="1.5" stroke-dasharray="5 4"></line>
+                <text x="676" y="31" text-anchor="end" fill="#A5ABBA" font-family="Commissioner, sans-serif" font-size="11">baseline: class shares (0.583)</text>
+
+                <!-- Shaded Gap at Depth 8 (x=541.8, val=0.349 -> y=153.5, train=0.168 -> y=244) -->
+                <rect x="526" y="153.5" width="31.6" height="90.5" fill="#FFB95F" opacity="0.16"></rect>
+                <line x1="541.8" y1="28" x2="541.8" y2="328" stroke="#FFB95F" stroke-width="1" stroke-dasharray="3 3"></line>
+                <text x="541.8" y="203" text-anchor="middle" fill="#FFB95F" font-family="Spline Sans Mono, monospace" font-size="11">gap 0.181</text>
+                <text x="541.8" y="72" text-anchor="middle" fill="#FFB95F" font-family="Commissioner, sans-serif" font-size="11" font-weight="500">this model</text>
+
+                <!-- Training Line (grey):
+                     d1(58,122), d2(127.1,142.5), d3(196.2,159), d4(265.3,175), d5(334.4,191), d6(403.6,207.5), [d7 skipped], d8(541.8,244), [d9 skipped], d10(680,279.5) -->
+                <polyline fill="none" stroke="#A5ABBA" stroke-width="2" points="58,122 127.1,142.5 196.2,159 265.3,175 334.4,191 403.6,207.5"></polyline>
+                <line x1="403.6" y1="207.5" x2="541.8" y2="244" stroke="#A5ABBA" stroke-width="1.5" stroke-dasharray="4 3"></line>
+                <line x1="541.8" y1="244" x2="680" y2="279.5" stroke="#A5ABBA" stroke-width="1.5" stroke-dasharray="4 3"></line>
+
+                <g fill="#A5ABBA">
+                  <circle cx="58" cy="122" r="3"></circle>
+                  <circle cx="127.1" cy="142.5" r="3"></circle>
+                  <circle cx="196.2" cy="159" r="3"></circle>
+                  <circle cx="265.3" cy="175" r="3"></circle>
+                  <circle cx="334.4" cy="191" r="3"></circle>
+                  <circle cx="403.6" cy="207.5" r="3"></circle>
+                  <circle cx="541.8" cy="244" r="3.5"></circle>
+                  <circle cx="680" cy="279.5" r="3"></circle>
+                </g>
+                <text x="688" y="283" fill="#A5ABBA" font-family="Commissioner, sans-serif" font-size="11" font-weight="500">training</text>
+
+                <!-- Validation Line (teal) + Fold Spread Error Bars:
+                     d1(58,120.5), d2(127.1,139), d3(196.2,152), d4(265.3,162), d5(334.4,163.5), d6(403.6,162.5), [d7], d8(541.8,153.5), [d9], d10(680,137.5) -->
+                <g stroke="#4FDBC8" stroke-width="1.2" opacity="0.8">
+                  <line x1="58" y1="114.5" x2="58" y2="126.5"></line>
+                  <line x1="127.1" y1="134" x2="127.1" y2="144"></line>
+                  <line x1="196.2" y1="147" x2="196.2" y2="157"></line>
+                  <line x1="265.3" y1="158" x2="265.3" y2="166"></line>
+                  <line x1="334.4" y1="159.5" x2="334.4" y2="167.5"></line>
+                  <line x1="403.6" y1="158.5" x2="403.6" y2="166.5"></line>
+                  <line x1="541.8" y1="148.5" x2="541.8" y2="158.5"></line>
+                  <line x1="680" y1="131.5" x2="680" y2="143.5"></line>
+                </g>
+                <polyline fill="none" stroke="#4FDBC8" stroke-width="2.5" points="58,120.5 127.1,139 196.2,152 265.3,162 334.4,163.5 403.6,162.5"></polyline>
+                <line x1="403.6" y1="162.5" x2="541.8" y2="153.5" stroke="#4FDBC8" stroke-width="2" stroke-dasharray="4 3"></line>
+                <line x1="541.8" y1="153.5" x2="680" y2="137.5" stroke="#4FDBC8" stroke-width="2" stroke-dasharray="4 3"></line>
+
+                <g fill="#4FDBC8">
+                  <circle cx="58" cy="120.5" r="3.5"></circle>
+                  <circle cx="127.1" cy="139" r="3.5"></circle>
+                  <circle cx="196.2" cy="152" r="3.5"></circle>
+                  <circle cx="265.3" cy="162" r="4"></circle>
+                  <circle cx="334.4" cy="163.5" r="4.5"></circle>
+                  <circle cx="403.6" cy="162.5" r="3.5"></circle>
+                  <circle cx="541.8" cy="153.5" r="4" fill="#FFB95F"></circle>
+                  <circle cx="680" cy="137.5" r="3.5"></circle>
+                </g>
+                <text x="688" y="141" fill="#4FDBC8" font-family="Commissioner, sans-serif" font-size="11" font-weight="500">validation</text>
+
+                <!-- Rings on Depth 5 (lowest 0.329) & Depth 4 (simplest within noise) -->
+                <circle cx="334.4" cy="163.5" r="9" fill="none" stroke="#4FDBC8" stroke-width="1.5"></circle>
+                <text x="334.4" y="144" text-anchor="middle" fill="#4FDBC8" font-family="Spline Sans Mono, monospace" font-size="11">lowest 0.329</text>
+
+                <circle cx="265.3" cy="162" r="9" fill="none" stroke="#4FDBC8" stroke-width="1.5" stroke-dasharray="3 2"></circle>
+                <text x="242" y="114" text-anchor="end" fill="#71F8E4" font-family="Commissioner, sans-serif" font-size="10">simplest within noise</text>
+                <line x1="244" y1="116" x2="262" y2="152" stroke="#71F8E4" stroke-width="1" opacity="0.7"></line>
+
+                <!-- Hollow Circles for Not Tried (Depths 7 and 9) -->
+                <circle cx="472.7" cy="328" r="4.5" fill="#070E19" stroke="#A5ABBA" stroke-width="1.5"></circle>
+                <text x="472.7" y="317" text-anchor="middle" fill="#A5ABBA" font-family="Commissioner, sans-serif" font-size="10">not tried</text>
+                <circle cx="610.9" cy="328" r="4.5" fill="#070E19" stroke="#A5ABBA" stroke-width="1.5"></circle>
+                <text x="610.9" y="317" text-anchor="middle" fill="#A5ABBA" font-family="Commissioner, sans-serif" font-size="10">not tried</text>
+
+                <!-- X-axis Depth Labels (1..10) -->
+                <g fill="#DCE3F2" font-family="Spline Sans Mono, monospace" font-size="11" text-anchor="middle">
+                  <text x="58" y="346">1</text>
+                  <text x="127.1" y="346">2</text>
+                  <text x="196.2" y="346">3</text>
+                  <text x="265.3" y="346">4</text>
+                  <text x="334.4" y="346">5</text>
+                  <text x="403.6" y="346">6</text>
+                  <text x="472.7" y="346" fill="#A5ABBA">7</text>
+                  <text x="541.8" y="346" fill="#FFB95F">8</text>
+                  <text x="610.9" y="346" fill="#A5ABBA">9</text>
+                  <text x="680" y="346">10</text>
+                </g>
+
+                <!-- Simpler -> More Flexible Axis Arrow -->
+                <text x="58" y="376" text-anchor="start" fill="#A5ABBA" font-family="Commissioner, sans-serif" font-size="11">simpler</text>
+                <line x1="108" y1="372" x2="594" y2="372" stroke="#859490" stroke-width="1.2"></line>
+                <polygon points="594,368 602,372 594,376" fill="#859490"></polygon>
+                <text x="680" y="376" text-anchor="end" fill="#A5ABBA" font-family="Commissioner, sans-serif" font-size="11">more flexible</text>
+              </svg>
+            </div>
+          </section>
+
+          <!-- Right 35% (4 cols): Three Cards -->
+          <div class="col-span-12 lg:col-span-4 flex flex-col gap-md">
+
+            <!-- Card 1: This model, depth 8 -->
+            <section aria-label="This model reading" class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">This model, depth 8</h2>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-amber-container text-on-amber-container border border-amber">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">warning</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Reading: too flexible</span>
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-xs pt-xs border-t border-outline-variant">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Training</span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.168</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Validation</span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.349 ± 0.006</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Lowest on this split</span>
+                  <span class="font-mono text-mono-sm text-teal tabular-nums" data-design-text-token="mono-sm">0.329 at depth 5</span>
+                </div>
+                <p class="font-mono text-mono-xs text-amber tabular-nums pt-xs" data-design-text-token="mono-xs">Above the lowest by 0.020, four times the noise</p>
+              </div>
+
+              <!-- Bias–Variance Balance -->
+              <div class="rounded bg-surface-container-low border border-outline-variant p-sm flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-xs">
+                  <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Bias–variance balance</span>
+                  <span class="font-mono text-mono-xs text-amber tabular-nums" data-design-text-token="mono-xs">depth 8 · high variance</span>
+                </div>
+                <div class="w-full h-2.5 rounded-sm bg-surface-container-lowest border border-outline-variant relative overflow-hidden">
+                  <div class="absolute top-0 bottom-0 bg-teal-container" style="left: 38%; width: 24%"></div>
+                  <div class="absolute top-0 bottom-0 w-1.5 bg-amber" style="left: 78%"></div>
+                </div>
+                <div class="flex items-center justify-between text-on-surface-variant">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Bias</span>
+                  <span class="font-label text-label-sm text-teal" data-design-text-token="label-sm">Balanced (4–5)</span>
+                  <span class="font-label text-label-sm text-amber" data-design-text-token="label-sm">Variance</span>
+                </div>
+              </div>
+
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">A reading from these figures, not a verdict.</p>
+
+              <div class="flex flex-wrap items-center gap-sm pt-xs">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs h-7 px-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[14px] text-teal" aria-hidden="true">auto_awesome</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Ask what to try</span>
+                </button>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center h-7 px-sm rounded bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">New run at depth 4</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Card 2: Points Table -->
+            <section aria-label="Points" class="rounded bg-surface-container border border-outline-variant flex flex-col">
+              <div class="px-md py-sm border-b border-outline-variant flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Points</h2>
+                <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">8 tried · 2 open</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-outline-variant bg-surface-container-low">
+                      <th class="py-xs px-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Depth</th>
+                      <th class="py-xs px-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Training</th>
+                      <th class="py-xs px-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Validation</th>
+                      <th class="py-xs px-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Spread</th>
+                      <th class="py-xs px-sm font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">From</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    <tr>
+                      <td class="py-xs px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">1</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.412</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">0.415</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">± 0.008</td>
+                      <td class="py-xs px-sm font-body text-body-sm text-on-surface-variant text-right" data-design-text-token="body-sm">study 5 · <a href="#s5-1" class="text-teal hover:underline">Open</a></td>
+                    </tr>
+                    <tr>
+                      <td class="py-xs px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">2</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.371</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">0.378</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">± 0.007</td>
+                      <td class="py-xs px-sm font-body text-body-sm text-on-surface-variant text-right" data-design-text-token="body-sm">study 5 · <a href="#s5-2" class="text-teal hover:underline">Open</a></td>
+                    </tr>
+                    <tr>
+                      <td class="py-xs px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">3</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.338</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">0.352</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">± 0.006</td>
+                      <td class="py-xs px-sm font-body text-body-sm text-on-surface-variant text-right" data-design-text-token="body-sm">study 5 · <a href="#s5-3" class="text-teal hover:underline">Open</a></td>
+                    </tr>
+                    <tr>
+                      <td class="py-xs px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">4</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.306</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">0.332</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">± 0.005</td>
+                      <td class="py-xs px-sm font-body text-body-sm text-on-surface-variant text-right" data-design-text-token="body-sm">study 5 · <a href="#s5-4" class="text-teal hover:underline">Open</a></td>
+                    </tr>
+                    <tr class="bg-teal-container">
+                      <td class="py-xs px-sm font-mono text-mono-xs text-on-teal-container tabular-nums" data-design-text-token="mono-xs">5</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-teal-container tabular-nums" data-design-text-token="mono-xs">0.274</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-teal-container tabular-nums" data-design-text-token="mono-xs">0.329</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-teal-container tabular-nums" data-design-text-token="mono-xs">± 0.005</td>
+                      <td class="py-xs px-sm font-body text-body-sm text-on-teal-container text-right" data-design-text-token="body-sm">study 5 · <a href="#s5-5" class="underline">Open</a></td>
+                    </tr>
+                    <tr>
+                      <td class="py-xs px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">6</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.241</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">0.331</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">± 0.005</td>
+                      <td class="py-xs px-sm font-body text-body-sm text-on-surface-variant text-right" data-design-text-token="body-sm">study 5 · <a href="#s5-6" class="text-teal hover:underline">Open</a></td>
+                    </tr>
+                    <tr class="bg-surface-dim">
+                      <td class="py-xs px-sm font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">7</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">—</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">—</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">—</td>
+                      <td class="py-xs px-sm font-body text-body-sm text-on-surface-variant text-right" data-design-text-token="body-sm">not tried</td>
+                    </tr>
+                    <tr class="bg-surface-container-high">
+                      <td class="py-xs px-sm font-mono text-mono-xs text-amber tabular-nums" data-design-text-token="mono-xs">8</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.168</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-amber tabular-nums" data-design-text-token="mono-xs">0.349</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">± 0.006</td>
+                      <td class="py-xs px-sm font-body text-body-sm text-on-surface-variant text-right" data-design-text-token="body-sm">run · <a href="#run-8" class="text-teal hover:underline">Open</a></td>
+                    </tr>
+                    <tr class="bg-surface-dim">
+                      <td class="py-xs px-sm font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">9</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">—</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">—</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">—</td>
+                      <td class="py-xs px-sm font-body text-body-sm text-on-surface-variant text-right" data-design-text-token="body-sm">not tried</td>
+                    </tr>
+                    <tr>
+                      <td class="py-xs px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">10</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">0.097</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">0.381</td>
+                      <td class="py-xs px-xs font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">± 0.008</td>
+                      <td class="py-xs px-sm font-body text-body-sm text-on-surface-variant text-right" data-design-text-token="body-sm">study 5 · <a href="#s5-10" class="text-teal hover:underline">Open</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Card 3: Why this axis -->
+            <section aria-label="Why this axis" class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-xs">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Why this axis</h2>
+              <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">For gradient boosted trees, deeper trees are more flexible. From the model catalogue.</p>
+              <div>
+                <a href="#catalogue-gbt" class="font-label text-label-sm text-teal hover:underline" data-design-text-token="label-sm">Open the entry</a>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+        <!-- AI Recommendations (between main graph and bottom chart) -->
+        <section aria-label="AI recommendations" class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="material-symbols-outlined text-[18px] text-teal" aria-hidden="true">auto_awesome</span>
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Recommendations</h2>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-surface-container-high border border-outline-variant">
+                <span class="material-symbols-outlined text-[13px] text-success" aria-hidden="true">check_circle</span>
+                <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">AI configured · qwen-rack</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-md">
+              <a href="#settings-assistant" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface" data-design-text-token="label-sm">Configure AI</a>
+              <a href="#open-assistant" class="font-label text-label-sm text-teal hover:underline" data-design-text-token="label-sm">Open in Assistant</a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-md items-stretch">
+            <article class="rounded bg-surface-container-low border border-outline-variant p-md flex flex-col justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-xs">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Try depth 4</h3>
+                  <span class="font-mono text-mono-xs text-teal tabular-nums" data-design-text-token="mono-xs">0.332 val</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Within noise of the lowest (0.329 at depth 5) and the simplest setting that does.</p>
+              </div>
+              <div class="pt-xs">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-7 px-sm rounded bg-surface-container-high text-on-surface border border-teal hover:bg-surface-bright transition-colors duration-state-change">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Run at depth 4</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="rounded bg-surface-container-low border border-outline-variant p-md flex flex-col justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-xs">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Keep depth 8, stop early</h3>
+                  <span class="font-mono text-mono-xs text-amber tabular-nums" data-design-text-token="mono-xs">gap 0.181</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Stop at the best round (wait 20 rounds) to limit overfitting without lowering depth.</p>
+              </div>
+              <div class="pt-xs">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-7 px-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Draft run</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="rounded bg-surface-container-low border border-outline-variant p-md flex flex-col justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center justify-between gap-xs">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Fill in depths 7 and 9</h3>
+                  <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">2 not tried</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Confirm whether validation error rises smoothly past depth 6 before narrowing the range.</p>
+              </div>
+              <div class="pt-xs">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-7 px-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Queue 2 runs</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Suggestions come from your configured AI assistant using this tuning curve and split-3. If AI is not configured, rule-based readings appear here instead.</p>
+        </section>
+
+        <!-- Second Frame: Two-Parameter Grid (Validation error, depth by learning rate) -->
+        <section aria-label="Two-parameter grid" class="rounded bg-surface-container border border-outline-variant p-md flex flex-col gap-sm">
+          <div class="flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Validation error, depth by learning rate</h2>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Second parameter view · darker teal for lower error</span>
+            </div>
+            <span class="font-mono text-mono-xs text-on-surface-variant" data-design-text-token="mono-xs">log loss · 5 folds</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full max-w-2xl text-center border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant">
+                  <th class="py-xs px-sm text-left font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">learning rate \ depth</th>
+                  <th class="py-xs px-md font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">3</th>
+                  <th class="py-xs px-md font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">4</th>
+                  <th class="py-xs px-md font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">5</th>
+                  <th class="py-xs px-md font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">6</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <th class="py-sm px-sm text-left font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">0.02</th>
+                  <td class="py-sm px-md bg-surface-container-low font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.371</td>
+                  <td class="py-sm px-md bg-surface-container-low font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.358</td>
+                  <td class="py-sm px-md bg-surface-container-high font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.349</td>
+                  <td class="py-sm px-md bg-surface-container-high font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.346</td>
+                </tr>
+                <tr>
+                  <th class="py-sm px-sm text-left font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">0.05</th>
+                  <td class="py-sm px-md bg-surface-container-low font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.356</td>
+                  <td class="py-sm px-md bg-surface-container-high font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.339</td>
+                  <td class="py-sm px-md bg-teal-container font-mono text-mono-sm text-on-teal-container tabular-nums" data-design-text-token="mono-sm">0.333</td>
+                  <td class="py-sm px-md bg-teal-container font-mono text-mono-sm text-on-teal-container tabular-nums" data-design-text-token="mono-sm">0.334</td>
+                </tr>
+                <tr>
+                  <th class="py-sm px-sm text-left font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">0.08</th>
+                  <td class="py-sm px-md bg-surface-container-high font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.352</td>
+                  <td class="py-sm px-md bg-teal-container font-mono text-mono-sm text-on-teal-container tabular-nums" data-design-text-token="mono-sm">0.332</td>
+                  <td class="py-sm px-md bg-primary text-on-primary border-2 border-teal font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+                    <div class="flex flex-col items-center">
+                      <span>0.329</span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">lowest</span>
+                    </div>
+                  </td>
+                  <td class="py-sm px-md bg-teal-container font-mono text-mono-sm text-on-teal-container tabular-nums" data-design-text-token="mono-sm">0.331</td>
+                </tr>
+                <tr>
+                  <th class="py-sm px-sm text-left font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">0.15</th>
+                  <td class="py-sm px-md bg-surface-container-low font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.355</td>
+                  <td class="py-sm px-md bg-surface-container-high font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.341</td>
+                  <td class="py-sm px-md bg-surface-container-high font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.340</td>
+                  <td class="py-sm px-md bg-surface-container-high font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.347</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>

@@ -17,6 +17,7 @@ Changes a model's structure in place, safely and reversibly. This is how users d
 - One sequence for every change: describe, validate, snapshot, apply, record.
 - Before-and-after comparison: the model's output on the same inputs before and after a change, at the moment of the change and at any later snapshot. For an inserted block that starts as a no-op the two must be identical; for a replaced head they are not comparable, and the check is that shapes fit and values are finite.
 - Marking added layers so that their training health is watched from the first iteration.
+- Removing whole units, channels, attention heads or layers when [compression](../compression/README.md) plans a structured pruning: the same checks, snapshot and undo as any surgery.
 
 ## Not responsible for
 
@@ -35,6 +36,7 @@ graph, frameworks, timeline, kernel
 | Id | Phase |
 |---|---|
 | SRG-1 to SRG-11 | Model 3 |
+| CPR-2 (removing whole units, channels, heads or layers for pruning) | Refine 3 |
 
 SRG-1 (freeze and unfreeze) could move to phase 2 if needed earlier.
 

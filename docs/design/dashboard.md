@@ -1,7 +1,7 @@
 # Dashboard design
 
 Status: Draft for review
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 
 The frontend had screens for doing things (stepping a run, planning a surgery, approving a gate) but no screen for seeing how everything is going. This note designs that: charts, graphs, health, build statuses and key measures. It describes behaviour and layout, not implementation.
 
@@ -11,9 +11,11 @@ Three dashboards, at three levels, plus the run charts that feed them.
 
 | Dashboard | Question it answers | Who opens it |
 |---|---|---|
-| Project dashboard | Is anything wrong, and what is happening right now? | Everyone, first thing |
+| Project dashboard | Is anything wrong in this project, and what is happening right now? | Everyone, when they want one project's state |
 | Model health | Is this model still good, and is its data still the same? | Whoever owns a model |
 | Run charts | How is this run, or this group of runs, progressing? | Whoever is training |
+
+The screen a user lands on is [home](home.md), not a dashboard. Home is one person's starting point across all their projects, in lists: pick a model, see errors, see what is building. The project dashboard is one project's health, in charts. Each links to the other.
 
 Each is built from the same parts: a row of filters, a row of headline tiles, a "needs attention" list, then charts. Everything links through to the screen where the user can act.
 
@@ -72,6 +74,8 @@ Model health here is measured inside the product: from evaluation runs, dataset 
 | Compute and system | Per compute target: in use against capacity. Queue length. Storage used against limit. Step delay. Budget used. | Meters and tiles |
 | Recent activity | Promotions, approvals, surgeries, studies adopted, runs parked or restored | List |
 
+The "Cost this month" tile and "Budget used" are estimated spend, and link to the billing dashboard, which has the full picture by tool and service. See [Cost and billing](cost-and-billing.md).
+
 The dashboard leads with what needs attention. A dashboard on which everything looks equally important has failed.
 
 ## Model health dashboard
@@ -114,6 +118,8 @@ The job the reader has to do decides the form.
 | Counts of runs, builds, models by status | Read a few headline numbers | Stat tiles |
 | Budget, storage, compute in use | Read one ratio against a limit | Meter, or a list of meters |
 | Loss, error, reward over steps | See a trend | Line |
+| Training and validation error against a parameter, or over steps | See where they part | Two lines on one scale, labelled at their ends, with the lowest validation point marked |
+| A measure across several seeds | See the middle and how much it varies | One line with a band for the spread; single seeds on request |
 | Many runs, one of interest | See one against the rest | Line, with the selected run in the accent colour and the others grey |
 | Measure across versions against a threshold | Compare with a target | Line with a reference line |
 | Build history | See a pattern of pass and fail | Strip of status marks, newest at the right |
@@ -162,11 +168,13 @@ What the dashboards and run charts show by default.
 | Chain | Measures per stage and for the whole chain | Where in the chain errors arise |
 | Online learning layer | Update size, quality with and without the layer | Change in quality since the layer was attached |
 | Bandit layer | Reward, share of each action, uncertainty per action, share of exploration, rewards pending | Estimated reward gained over the default action |
+| Agent in an environment | Evaluation return with its spread across seeds, episode length, exploration, value expected against return received, loss | Return against the random baseline and, where known, the best possible; share of successes |
 | Pipelines | Stage in progress, time so far | Success rate, duration trend, most frequent failing gate |
 | Compute and system | Runs per target, queue length, step delay | Usage, cost, parked and lost runs |
 
 ## What is not on the dashboard
 
+- Picking a model to work on, the list of errors, and the list of what is building across projects. These are on [home](home.md).
 - Requests per second, response time and uptime of a model serving live traffic. Production serving is out of scope.
 - Custom charts built by the user from arbitrary queries. Users choose from recorded measures; a general chart builder is not planned.
 
@@ -197,6 +205,7 @@ Added to [02 — Requirements](../scope/02-requirements.md).
 
 ## Related
 
+- [The home screen and repositories](home.md): the landing screen, which this does not replace.
 - [Health rules and limits](health-rules.md): the default rules behind every status shown here.
 - [Traditional machine learning models](traditional-ml.md): the evaluation measures and charts shown here.
 - [Stitch prompts](stitch-prompts.md): prompts 22 to 26 generate these screens.

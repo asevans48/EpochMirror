@@ -1,7 +1,7 @@
 # 00 — Vision
 
 Status: Draft for review
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 
 ## What EpochMirror is
 
@@ -40,6 +40,12 @@ Model development today is mostly run-to-completion:
 10. **Use the model**: get predictions from predictive models and chat with language models, with the same step controls available.
 11. **Automate** all of this in pipelines with gates and promotion, where any stage can still be opened, paused and inspected.
 12. **Ask**: put a question to an assistant from any screen, about which model to build, which settings and parameters to use, or why something failed, and let it carry out what the user approves. Behind the question box are agents that help build models, set up and perform CI/CD, and answer questions about models, setup and the documentation. They run on models the team chooses.
+13. **Know the cost**: see an estimate before starting anything that costs money, what has been spent so far, and where the money went, by tool and by service.
+14. **Start from home**: sign in, see the models in the repositories you follow, what has failed and what is building, and pick up where you left off.
+15. **Learn by acting**: train an agent in an environment and step it like any other run. Pause at a timestep, follow a reward back through an episode, rewind and try a different action. Start from Markov chains and small environments that have exact answers, and reach agents whose values and policies are models like any other in the product.
+16. **Refine**: find a learning rate, stop losing trials early, compare the usual models automatically inside a budget, read the cases a model gets wrong, tune a prompt and the passages retrieved for it, and make a model smaller, each time with what it cost in quality shown beside what it gained.
+17. **Account for it**: have a model card drafted from the records, assemble a report of what was tried, see results by group, and run safety checks against the parent model, before a version is promoted.
+18. **Understand**: ask questions of a model, not only look at it. Test whether an idea can be read from a layer, push the model along a direction and watch the output move, find which part carries a fact, see where the time of a run goes and which settings of a search mattered.
 
 The aim is that anything should be possible. These building blocks (addressable models, recorded structural edits, chains, online layers, a tuner) are meant to combine freely.
 

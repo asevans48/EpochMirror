@@ -41,7 +41,7 @@ The question box is part of the shell in [app](../../app/README.md). The panel i
 
 ## Requirements
 
-AST-1 to AST-10, AST-16 to AST-21, AST-25, AST-28, AST-30 to AST-34, AST-36
+AST-1 to AST-10, AST-16 to AST-21, AST-25, AST-28, AST-30 to AST-34, AST-36, AST-40 to AST-45
 
 ## Phase
 

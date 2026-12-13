@@ -11,7 +11,7 @@ The assistant is five agents. Each has its own instructions and is offered only 
 | Agent | For | Tools |
 |---|---|---|
 | Router | Reading each question and handing it to one specialist | None |
-| Model builder | Choosing a model family, settings and parameters; setting up runs, studies and surgery; rescuing a failing run | Reads over datasets, runs, studies and leaderboards; proposals for runs, studies, hyperparameter changes, surgery, breakpoints and rewinds |
+| Model builder | Choosing a model from the catalogue with reasons from the data; reading whether a model is too simple or too flexible; proposing a split; settings and parameters; setting up runs, studies and surgery; rescuing a failing run | Reads over datasets and their profiles, splits and their checks, the model catalogue, runs, studies, tuning views, learning curves and leaderboards; proposals for runs, studies, hyperparameter changes, surgery, breakpoints and rewinds |
 | Pipelines | Setting up and performing CI/CD | Reads over builds, pipelines and gate results; proposals for pipeline definitions, triggers, gates, pipeline runs and promotion |
 | Models and setup | Questions about the project's models and how things are set up | Reads over the registry, health, drift, compute targets and settings; showing screens. Nothing that changes a model. |
 | Documentation | What a term means and how to do something | The documentation index; showing a screen |
@@ -37,8 +37,10 @@ These agents are not the runner's [agent](../../runner/agent/README.md) componen
 - Treating everything a tool returns as data. Only the user's messages, the project's notes and the built-in guidance direct the assistant.
 - What may be sent to an external connection, per project: nothing, names and numbers, or samples too. Removing what is not allowed before a request is sent. Never sending secret values or API tokens to any model. Never sending whole tensors.
 - Conversations: kept per user and project; shortened when they grow past what a model can take.
-- Use: text used, time and cost per reply; totals per connection, project and user; a budget for external connections.
+- Use: text used and time per reply, reported to [billing](../billing/README.md), which prices it and holds the budget for external connections. For a hosted provider, reading its usage and cost report so that billing can show what was billed beside the estimate (BIL-23). The estimate on a proposed action that spends comes from billing.
 - Later: a project's own documents in the index, a project's own agents, project notes, watching a run and reporting, offering the tools to outside assistants over a standard tool protocol, registering a model built in the product as a connection, sharing a conversation.
+- Drafts for the refinement areas, through the same tools as everything else: the prose of a model card's person-owned fields or of an experiment report, with every figure linked; and, from a finder's result, a run's gradient sizes, the error browser or a sensitivity measurement, a proposed rate and schedule, clipping threshold, next thing to look at, or compression plan. All arrive as drafts. Text inside cases is data.
+- For the model builder agent (AST-45): tools that read a study's importance of settings, a run's profile, a calibration chart and cost curve, and the result of a concept probe; explaining each with its cautions; proposing the next step as a draft, never applying it.
 
 ## Not responsible for
 
@@ -56,8 +58,8 @@ api, auth, registry
 
 | Id | Phase |
 |---|---|
-| AST-2 to AST-6, AST-8 to AST-11, AST-13 to AST-16, AST-22, AST-29 to AST-31, AST-34 to AST-37 | Assistant 1 |
-| AST-12, AST-17 to AST-21, AST-23, AST-32 | Assistant 2 |
+| AST-2 to AST-6, AST-8 to AST-11, AST-13 to AST-16, AST-22, AST-29 to AST-31, AST-34 to AST-37, AST-40 to AST-42 | Assistant 1 |
+| AST-12, AST-17 to AST-21, AST-23, AST-32, AST-43 to AST-45 | Assistant 2 |
 | AST-33 | Assistant 3 |
 | AST-24 to AST-28, AST-38, AST-39 | Reach |
 
@@ -71,6 +73,7 @@ Described in [The assistant](../../../../../docs/design/assistant.md).
 - How Claude and OpenAI are each reached: through their own interfaces or a compatible one.
 - Where the documentation comes from at build time, and how passages are cut so that each holds one topic.
 - How requests to the rack are queued when several users ask at once.
+- How the model catalogue reaches the index: as part of the documentation, or read through a tool, so that the agent and the choosing screen never disagree (design question D48).
 - Where each agent's instructions are kept, and how it is versioned and tested against the check sets.
 
 ## Status

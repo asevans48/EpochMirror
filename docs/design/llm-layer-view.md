@@ -198,4 +198,8 @@ Added to [02 — Requirements](../scope/02-requirements.md):
 
 ## Related
 
+- [Neural network views](neural-network-views.md): the counterpart views for convolutional and recurrent networks.
 - [Neural linear bandits on LLM layers](neural-linear-bandits.md): a layer's state used as the features for an online learner.
+- [Prompt and retrieval tuning](prompt-and-retrieval-tuning.md): a case from a prompt evaluation opened in these views.
+- [Compression](compression.md): attention heads and blocks as candidates for pruning; a compressed model compared with its parent block by block.
+- [Interpretability](interpretability.md): experiments on these layers: whether a concept can be read from a block, steering along a direction, and patching activations between two prompts.

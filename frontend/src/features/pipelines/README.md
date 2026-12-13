@@ -11,6 +11,7 @@ Shows model CI/CD.
 - Gate results and the reason a gate failed
 - Approvals waiting for a person
 - Promotion history
+- Gate conditions for a prompt's score, a compressed version's margin from its parent, a complete model card, group differences within limits, and safety checks
 
 ## User actions
 
@@ -23,7 +24,7 @@ The assistant's pipelines agent drafts definitions that open here for review (AS
 
 ## Requirements
 
-PIP-1 to PIP-11
+PIP-1 to PIP-11, PRM-15, CPR-8, GOV-4
 
 ## Phase
 

@@ -1,0 +1,623 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EpochMirror — Gym</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4FDBC8',
+        'on-primary': '#003731',
+        'primary-container': '#005048',
+        'on-primary-container': '#71F8E4',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#3C0091',
+        'secondary-container': '#5516BE',
+        'on-secondary-container': '#E9DDFF',
+        'tertiary': '#FFB95F',
+        'on-tertiary': '#472A00',
+        'tertiary-container': '#653E00',
+        'on-tertiary-container': '#FFDDB8',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'teal': '#4FDBC8',
+        'on-teal': '#003731',
+        'teal-container': '#005048',
+        'on-teal-container': '#71F8E4',
+        'amber': '#FFB95F',
+        'on-amber': '#472A00',
+        'amber-container': '#653E00',
+        'on-amber-container': '#FFDDB8',
+        'violet': '#D0BCFF',
+        'on-violet': '#3C0091',
+        'violet-container': '#5516BE',
+        'on-violet-container': '#E9DDFF',
+        'background': '#0D141E',
+        'on-background': '#DCE3F2',
+        'surface': '#0D141E',
+        'surface-dim': '#070E19',
+        'surface-bright': '#333A45',
+        'surface-container-lowest': '#070E19',
+        'surface-container-low': '#151C27',
+        'surface-container': '#19202B',
+        'surface-container-high': '#232A35',
+        'surface-container-highest': '#2E3541',
+        'on-surface': '#DCE3F2',
+        'surface-variant': '#2A313C',
+        'on-surface-variant': '#A5ABBA',
+        'outline': '#859490',
+        'outline-variant': '#2E3541',
+        'inverse-surface': '#DCE3F2',
+        'inverse-on-surface': '#151C27',
+        'inverse-primary': '#006B5F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-xs': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-toggle': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+
+  <div class="min-h-[1024px] w-full flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Bar (Full Width, matching app shell) -->
+    <header class="h-12 w-full bg-surface-container-low border-b border-outline-variant px-md flex items-center justify-between gap-sm shrink-0">
+      <div class="flex items-center gap-sm shrink-0">
+        <div class="flex items-center gap-xs pr-sm border-r border-outline-variant">
+          <span class="material-symbols-outlined text-[18px] text-teal" aria-hidden="true">deployed_code</span>
+          <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">EpochMirror</span>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Northwind ML · Gym</span>
+      </div>
+
+      <!-- Far Right: Alerts Bell + Assistant Question Box -->
+      <div class="flex items-center gap-xs shrink-0">
+        <button type="button" aria-label="Alerts (3)" class="relative inline-flex items-center justify-center w-7 h-7 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]">notifications</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[16px] h-[16px] px-xs rounded-full bg-error-container text-on-error-container">
+            <span class="font-mono text-mono-xs tabular-nums" data-design-text-token="mono-xs">3</span>
+          </span>
+        </button>
+
+        <button type="button" class="w-[240px] xl:w-[280px] h-7 px-sm rounded bg-surface-container-lowest border border-outline-variant hover:border-outline flex items-center justify-between gap-xs transition-colors duration-state-change">
+          <span class="flex items-center gap-xs text-on-surface-variant min-w-0">
+            <span class="material-symbols-outlined text-[15px] text-teal shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="font-body text-body-sm truncate" data-design-text-token="body-sm">Ask about your models…</span>
+          </span>
+          <kbd class="font-mono text-mono-xs text-on-surface-variant px-xs py-0.5 rounded-sm bg-surface-container border border-outline-variant shrink-0" data-design-text-token="mono-xs">Ctrl K</kbd>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workbench Body -->
+    <div class="flex-1 flex min-h-0">
+
+      <!-- Far Left: 56px Navigation Rail (Gym selected + DO avatar) -->
+      <nav aria-label="Primary navigation" class="w-[56px] shrink-0 bg-surface-container-low border-r border-outline-variant py-sm flex flex-col items-center gap-xs">
+        <a href="#home" title="Home" aria-label="Home" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">home</span>
+        </a>
+        <a href="#dashboard" title="Dashboard" aria-label="Dashboard" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+        </a>
+        <a href="#runs" title="Runs" aria-label="Runs" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">play_circle</span>
+        </a>
+        <a href="#workspace" title="Workspace" aria-label="Workspace" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">account_tree</span>
+        </a>
+        <a href="#playground" title="Playground" aria-label="Playground" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">chat</span>
+        </a>
+        <a href="#gym" title="Gym" aria-label="Gym" aria-current="page" class="w-10 h-10 rounded flex items-center justify-center bg-teal-container text-on-teal-container border border-teal">
+          <span class="material-symbols-outlined text-[20px]">fitness_center</span>
+        </a>
+        <a href="#evaluation" title="Evaluation" aria-label="Evaluation" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">fact_check</span>
+        </a>
+        <a href="#data" title="Data" aria-label="Data" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">database</span>
+        </a>
+        <a href="#registry" title="Registry" aria-label="Registry" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+        </a>
+        <a href="#compute" title="Compute" aria-label="Compute" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">memory</span>
+        </a>
+        <a href="#pipelines" title="Pipelines" aria-label="Pipelines" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">alt_route</span>
+        </a>
+        <a href="#billing" title="Billing" aria-label="Billing" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+        </a>
+        <div class="flex-1"></div>
+        <a href="#settings" title="Settings" aria-label="Settings" class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">settings</span>
+        </a>
+        <button type="button" title="Dana Okafor (Account / Sign out)" aria-label="User account menu" class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant hover:border-teal flex items-center justify-center text-on-surface transition-colors duration-state-change">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">DO</span>
+        </button>
+      </nav>
+
+      <!-- Page Content -->
+      <main class="flex-1 bg-surface p-lg flex flex-col gap-md min-w-0">
+
+        <!-- Header: Title, Tabs, Search, 3 Action Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-md">
+          <div class="flex flex-wrap items-center gap-md">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Gym</h1>
+
+            <!-- Tabs -->
+            <div role="tablist" aria-label="Gym library sections" class="inline-flex items-center h-8 rounded bg-surface-container-lowest border border-outline-variant p-0.5 gap-xs">
+              <button type="button" role="tab" aria-selected="true" class="px-sm h-7 rounded-sm bg-teal-container text-on-teal-container font-label text-label-md inline-flex items-center gap-xs">
+                <span data-design-text-token="label-md">All</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="px-sm h-7 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md inline-flex items-center gap-xs">
+                <span data-design-text-token="label-md">Environments</span>
+                <span class="font-mono text-mono-xs tabular-nums" data-design-text-token="mono-xs">6</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="px-sm h-7 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md inline-flex items-center gap-xs">
+                <span data-design-text-token="label-md">Markov chains</span>
+                <span class="font-mono text-mono-xs tabular-nums" data-design-text-token="mono-xs">1</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="px-sm h-7 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md inline-flex items-center gap-xs">
+                <span data-design-text-token="label-md">Agents</span>
+                <span class="font-mono text-mono-xs tabular-nums" data-design-text-token="mono-xs">4</span>
+              </button>
+            </div>
+
+            <!-- Search Field -->
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant absolute left-sm pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" aria-label="Search environments, chains, and agents" placeholder="Search Gym…" class="w-48 h-8 pl-xl pr-sm rounded bg-surface-container-lowest border border-outline-variant font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-teal focus:ring-0 focus:outline-none">
+            </div>
+          </div>
+
+          <!-- Right Action Buttons -->
+          <div class="flex items-center gap-sm shrink-0">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-xs h-8 px-md rounded bg-primary text-on-primary hover:bg-on-primary-container transition-colors duration-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">New agent</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs h-8 px-md rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Bring in an environment</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-xs h-8 px-md rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">New chain or grid</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Four Stat Tiles -->
+        <section aria-label="Gym summary" class="grid grid-cols-4 gap-md items-stretch">
+          <article class="rounded bg-surface-container border border-outline-variant p-md flex flex-col justify-between gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Environments</span>
+            <div class="flex flex-col gap-xs">
+              <span class="font-mono text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">6</span>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">4 brought in, 2 built as tables</span>
+            </div>
+          </article>
+
+          <article class="rounded bg-surface-container border border-outline-variant p-md flex flex-col justify-between gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Markov chains</span>
+            <span class="font-mono text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">1</span>
+          </article>
+
+          <article class="rounded bg-surface-container border border-outline-variant p-md flex flex-col justify-between gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Agents</span>
+            <span class="font-mono text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">4</span>
+          </article>
+
+          <article class="rounded bg-surface-container border border-outline-variant p-md flex flex-col justify-between gap-xs">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Running now</span>
+            <div class="flex items-center gap-sm">
+              <span class="font-mono text-headline-lg text-teal tabular-nums" data-design-text-token="headline-lg">2</span>
+              <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container border border-success">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">play_arrow</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+              </span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Section 1: Environments -->
+        <section aria-label="Environments" class="rounded bg-surface-container border border-outline-variant flex flex-col">
+          <div class="px-md py-sm border-b border-outline-variant flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Environments</h2>
+              <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">6</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Worlds an agent acts in</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low">
+                  <th class="py-xs px-md font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Name</th>
+                  <th class="py-xs px-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Kind</th>
+                  <th class="py-xs px-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Observations</th>
+                  <th class="py-xs px-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Actions</th>
+                  <th class="py-xs px-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Outcome</th>
+                  <th class="py-xs px-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Replay</th>
+                  <th class="py-xs px-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Rewind</th>
+                  <th class="py-xs px-md font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Used by</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <!-- Row 1: CartPole-v1 -->
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="py-sm px-md font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">CartPole-v1 · version 2</td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Brought in</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">4 numbers</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">2 choices</td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center px-sm py-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Deterministic</span>
+                  </td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center gap-xs text-success">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Exact</span>
+                    </span>
+                  </td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Any timestep</td>
+                  <td class="py-sm px-md font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">2 agents</td>
+                </tr>
+
+                <!-- Row 2: Pendulum-v1 -->
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="py-sm px-md font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">Pendulum-v1 · version 1</td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Brought in</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">3 numbers</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">1 number, −2 to 2</td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center px-sm py-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Deterministic</span>
+                  </td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center gap-xs text-success">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Exact</span>
+                    </span>
+                  </td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Any timestep</td>
+                  <td class="py-sm px-md font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">1 agent</td>
+                </tr>
+
+                <!-- Row 3: LunarLander-v3 -->
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="py-sm px-md font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">LunarLander-v3 · version 1</td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Brought in</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">8 numbers</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">4 choices</td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center px-sm py-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Deterministic</span>
+                  </td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center gap-xs text-success">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Exact</span>
+                    </span>
+                  </td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Any timestep, by repeating actions</td>
+                  <td class="py-sm px-md font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">none yet</td>
+                </tr>
+
+                <!-- Row 4: warehouse-sim (Hovered with Tooltip) -->
+                <tr class="bg-surface-container-high">
+                  <td class="py-sm px-md font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">warehouse-sim · version 4</td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Our own code</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">12 numbers</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">5 choices</td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center px-sm py-xs rounded bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Stochastic</span>
+                  </td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center gap-xs text-amber">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Not promised</span>
+                    </span>
+                  </td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center gap-xs text-amber">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Episode starts only</span>
+                    </span>
+                  </td>
+                  <td class="py-sm px-md font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">none yet</td>
+                </tr>
+                <!-- Tooltip detail band for hovered warehouse-sim row -->
+                <tr class="bg-surface-container-high">
+                  <td colspan="8" class="px-md pb-sm pt-0">
+                    <div role="tooltip" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-surface-container-lowest border border-amber text-on-surface">
+                      <span class="material-symbols-outlined text-[15px] text-amber shrink-0" aria-hidden="true">info</span>
+                      <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">This environment gave different results from the same seed and cannot save its state. Runs in it can be rewound to the start of an episode only.</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 5: ice-grid-4x4, slippery -->
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="py-sm px-md font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">ice-grid-4x4, slippery · version 3</td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Built as a table</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">16 states</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">4 choices</td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center px-sm py-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Stochastic</span>
+                  </td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center gap-xs text-success">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Exact</span>
+                    </span>
+                  </td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Any timestep</td>
+                  <td class="py-sm px-md font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">1 agent</td>
+                </tr>
+
+                <!-- Row 6: ice-grid-4x4, no slip -->
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="py-sm px-md font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">ice-grid-4x4, no slip · version 3</td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Built as a table</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">16 states</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">4 choices</td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center px-sm py-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Deterministic</span>
+                  </td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center gap-xs text-success">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Exact</span>
+                    </span>
+                  </td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Any timestep</td>
+                  <td class="py-sm px-md font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">none yet</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 2: Markov chains -->
+        <section aria-label="Markov chains" class="rounded bg-surface-container border border-outline-variant flex flex-col">
+          <div class="px-md py-sm border-b border-outline-variant flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Markov chains</h2>
+              <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">1</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">State transition models with exact probabilities</span>
+          </div>
+
+          <div class="px-md py-sm flex flex-wrap items-center justify-between gap-md">
+            <div class="flex flex-wrap items-center gap-lg">
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">customer-states · version 2</span>
+              <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">3 states</span>
+              <span class="inline-flex items-center gap-xs font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+                <span>1 cannot be left</span>
+              </span>
+              <span class="inline-flex items-center px-sm py-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm text-teal" data-design-text-token="label-sm">has rewards</span>
+            </div>
+
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-7 px-md rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Open</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Section 3: Agents -->
+        <section aria-label="Agents" class="rounded bg-surface-container border border-outline-variant flex flex-col">
+          <div class="px-md py-sm border-b border-outline-variant flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Agents</h2>
+              <span class="font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">4</span>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Learners that act and improve from reward</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container-low">
+                  <th class="py-xs px-md font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Name</th>
+                  <th class="py-xs px-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Method</th>
+                  <th class="py-xs px-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Environment</th>
+                  <th class="py-xs px-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Model inside</th>
+                  <th class="py-xs px-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Policy</th>
+                  <th class="py-xs px-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Seeds</th>
+                  <th class="py-xs px-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Evaluation return</th>
+                  <th class="py-xs px-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Against</th>
+                  <th class="py-xs px-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Health</th>
+                  <th class="py-xs px-md font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <!-- Agent 1: dqn-cartpole -->
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="py-sm px-md font-mono text-mono-sm text-teal" data-design-text-token="mono-sm">dqn-cartpole</td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Deep Q-network</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">CartPole-v1</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">MLP 4→64→64→2</td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Deterministic, explores by chance</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">5</td>
+                  <td class="py-sm px-sm font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">412 ± 63</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">random 22 · best possible 500</td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center gap-xs text-success">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Healthy</span>
+                    </span>
+                  </td>
+                  <td class="py-sm px-md">
+                    <div class="flex items-center justify-end gap-xs">
+                      <a href="#open-dqn" class="font-label text-label-sm text-teal hover:underline" data-design-text-token="label-sm">Open</a>
+                      <a href="#play-dqn" class="font-label text-label-sm text-on-surface hover:underline" data-design-text-token="label-sm">Play</a>
+                      <a href="#run-dqn" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:underline" data-design-text-token="label-sm">New run</a>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Agent 2: ppo-cartpole -->
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="py-sm px-md font-mono text-mono-sm text-teal" data-design-text-token="mono-sm">ppo-cartpole</td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Proximal policy optimisation</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">CartPole-v1</td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">MLP, policy and value</td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Stochastic</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">5</td>
+                  <td class="py-sm px-sm font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">487 ± 14</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">random 22 · best possible 500</td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center gap-xs text-success">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Healthy</span>
+                    </span>
+                  </td>
+                  <td class="py-sm px-md">
+                    <div class="flex items-center justify-end gap-xs">
+                      <a href="#open-ppo" class="font-label text-label-sm text-teal hover:underline" data-design-text-token="label-sm">Open</a>
+                      <a href="#play-ppo" class="font-label text-label-sm text-on-surface hover:underline" data-design-text-token="label-sm">Play</a>
+                      <a href="#run-ppo" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:underline" data-design-text-token="label-sm">New run</a>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Agent 3: td3-pendulum -->
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="py-sm px-md font-mono text-mono-sm text-teal" data-design-text-token="mono-sm">td3-pendulum</td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Deterministic policy gradient, twin critic</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">Pendulum-v1</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">MLP, policy and 2 values</td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Deterministic, explores by noise</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">5</td>
+                  <td class="py-sm px-sm font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">−152 ± 23</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">random −1,220</td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center gap-xs text-teal">
+                      <span class="material-symbols-outlined text-[15px] animate-spin" aria-hidden="true">progress_activity</span>
+                      <span class="font-mono text-mono-xs tabular-nums" data-design-text-token="mono-xs">Training, seed 4 of 5</span>
+                    </span>
+                  </td>
+                  <td class="py-sm px-md">
+                    <div class="flex items-center justify-end gap-xs">
+                      <a href="#open-td3" class="font-label text-label-sm text-teal hover:underline" data-design-text-token="label-sm">Open</a>
+                      <a href="#play-td3" class="font-label text-label-sm text-on-surface hover:underline" data-design-text-token="label-sm">Play</a>
+                      <a href="#run-td3" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:underline" data-design-text-token="label-sm">New run</a>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Agent 4: q-ice-grid -->
+                <tr class="hover:bg-surface-container-high transition-colors duration-state-change">
+                  <td class="py-sm px-md font-mono text-mono-sm text-teal" data-design-text-token="mono-sm">q-ice-grid</td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Q-learning</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">ice-grid-4x4, slippery</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">Table, 16 by 4</td>
+                  <td class="py-sm px-sm font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Deterministic, explores by chance</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">3</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface tabular-nums" data-design-text-token="mono-xs">reaches the goal 74%</td>
+                  <td class="py-sm px-sm font-mono text-mono-xs text-on-surface-variant tabular-nums" data-design-text-token="mono-xs">random 1% · best possible 82%</td>
+                  <td class="py-sm px-sm">
+                    <span class="inline-flex items-center gap-xs text-amber">
+                      <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+                      <span class="font-label text-label-sm" data-design-text-token="label-sm">Warning: stopped exploring early</span>
+                    </span>
+                  </td>
+                  <td class="py-sm px-md">
+                    <div class="flex items-center justify-end gap-xs">
+                      <a href="#open-q" class="font-label text-label-sm text-teal hover:underline" data-design-text-token="label-sm">Open</a>
+                      <a href="#play-q" class="font-label text-label-sm text-on-surface hover:underline" data-design-text-token="label-sm">Play</a>
+                      <a href="#run-q" class="font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:underline" data-design-text-token="label-sm">New run</a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Grey Footer Line -->
+        <footer class="pt-xs">
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Evaluation return is the average over evaluation episodes with exploration off, shown with its spread across seeds.</p>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>
